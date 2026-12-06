@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  function validate(data, schema) {
+  function validate(data, schema, audit) {
     function check(value, rule, path) {
       if (rule.$ref) return check(value, schema.$defs[rule.$ref.split('/').pop()], path);
       const fail = message => { throw new Error(`${path}: ${message}`); };
@@ -37,14 +37,33 @@
       }
     }
     check(data, schema, 'dataset');
+    if(audit){
+      ['nationals','piaa'].forEach(kind=>{
+        if(!Array.isArray(audit[kind])||audit[kind].length!==data.championshipResearch[kind+'Rows'])throw new Error('Incomplete fixed championship audit');
+        audit[kind].forEach((row,index)=>check(row,schema.$defs.championshipRow,`audit.${kind}[${index}]`));
+        if(new Set(audit[kind].map(row=>JSON.stringify([row.source,row.id]))).size!==audit[kind].length)throw new Error('Duplicate audit source/row identities');
+      });
+    }
     const require = (condition, message) => { if (!condition) throw new Error(message); };
+    function same(a,b){
+      if(a===b)return true;
+      if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+      const keys=Object.keys(a);
+      return keys.length===Object.keys(b).length&&keys.every(key=>Object.hasOwn(b,key)&&same(a[key],b[key]));
+    }
+    const auditRows = audit ? Object.fromEntries(['nationals','piaa'].map(kind => [kind,
+      new Map(audit[kind].map(row => [JSON.stringify([row.source,row.id]),row]))])) : null;
     const map = (items, label) => {
       const result = new Map(items.map(item => [item.id, item]));
       require(result.size === items.length, `Duplicate ${label} IDs`);
       return result;
     };
     const events = map(data.events, 'event'), schools = map(data.schools, 'school');
-    map(data.rows, 'row');
+    const planningEvents = map(data.planning.events, 'planning event');
+    const allSchools = map([...data.schools, ...data.planning.schools], 'all school');
+    const allRows = [...data.rows, ...data.planning.rows];
+    map(allRows, 'row');
+    require(Date.parse(data.planning.asOf) <= Date.parse(data.retrievedAt), 'Planning retrieval follows dataset retrieval');
     require(Date.parse(data.retrievedAt) >= Date.parse(data.asOf), 'Retrieval precedes snapshot');
     const easternDay = timestamp => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(timestamp));
     const checkpoint = data.resultsRefresh;
@@ -65,6 +84,37 @@
         require(attempt.attemptedAt !== null && Date.parse(attempt.attemptedAt) <= Date.parse(data.retrievedAt), 'Research attempt follows retrieval');
         require((attempt.status === 'unresolved') === (schools.get(id).identityStatus === 'unresolved'), 'Research attempt identity status mismatch');
       }
+    });
+    const planningAttempts = new Map(data.planning.schoolAttempts.map(attempt => [attempt.schoolId, attempt]));
+    require(planningAttempts.size === data.planning.schoolAttempts.length && planningAttempts.size === data.planning.schools.length, 'Planning research attempt count mismatch');
+    data.planning.schools.forEach(school => {
+      const attempt = planningAttempts.get(school.id);
+      require(Boolean(attempt), 'Planning school lacks research attempt');
+      require(attempt.status === 'retained' ? attempt.attemptedAt === null : attempt.attemptedAt !== null && Date.parse(attempt.attemptedAt) <= Date.parse(data.retrievedAt) && (attempt.status === 'unresolved') === (school.identityStatus === 'unresolved'), 'Invalid planning research attempt');
+    });
+    const planningCounts = new Map();
+    const planningUsed = new Set();
+    data.planning.rows.forEach(row => {
+      require(planningEvents.has(row.eventId) && allSchools.has(row.schoolId), 'Dangling planning observation');
+      require(row.schoolId === `varsity:${row.id.split('-').pop()}`, 'Planning program identity mismatch');
+      require(/\bvarsity\b/i.test(row.division) && !/\bsmall\b|junior|recreational|recreation|non[\s-]*tumbling/i.test(row.division), 'Excluded or duplicated planning division');
+      require(planningEvents.get(row.eventId).divisions.includes(row.division), 'Planning division absent from event');
+      planningUsed.add(row.schoolId);
+      planningCounts.set(row.eventId, (planningCounts.get(row.eventId) || 0) + 1);
+    });
+    data.planning.schools.forEach(school => require(planningUsed.has(school.id), 'Unreferenced planning school'));
+    planningEvents.forEach(event => {
+      const original = events.get(event.id);
+      require(Boolean(original) && ['name', 'date', 'endDate', 'source'].every(key => original[key] === event[key]), 'Planning event differs from retained catalog identity');
+      require(event.entries === original.entries + (planningCounts.get(event.id) || 0), 'Planning event count mismatch');
+      require((event.status === 'collected') === (event.entries > 0), 'Planning event status mismatch');
+      require(original.divisions.every(division => event.divisions.includes(division)), 'Retained Small division absent from planning coverage');
+    });
+    const planningPending = map(data.planning.pendingEvents, 'planning pending event');
+    planningPending.forEach(event => {
+      const original = events.get(event.id);
+      require(Boolean(original) && ['name', 'date', 'endDate', 'source'].every(key => original[key] === event[key]) && !planningEvents.has(event.id) && event.date <= easternDay(data.planning.asOf), 'Invalid planning pending event');
+      require(event.status === (event.endDate >= easternDay(data.planning.asOf) ? 'in-progress' : 'awaiting-results'), 'Stale planning pending availability');
     });
     const eventKey = event => JSON.stringify([event.name.toLowerCase().replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]/g, ''), event.date]);
     const schedule = map(data.scheduleEvents, 'schedule event');
@@ -101,7 +151,7 @@
     });
     data.events.forEach(event => require(event.entries === (counts.get(event.id) || 0) && (event.status === 'collected') === (event.entries > 0), 'Event count/status mismatch'));
     require(used.size === schools.size, 'School model contains unreferenced records');
-    data.schools.forEach(school => {
+    allSchools.forEach(school => {
       require(school.id === `varsity:${school.varsityId}`, 'School identity mismatch');
       if (school.identityStatus !== 'unresolved') require(Boolean(school.identitySource && school.identityName && school.state && school.city), 'Supported identity lacks evidence');
       if (school.identityStatus === 'user-provided') require(Boolean(school.identityEvidence?.source && school.identityEvidence?.basis), 'Explicit school identity lacks provenance');
@@ -109,7 +159,7 @@
         require(school.state === 'PA' && Boolean(school.piaa.source && school.piaa.schoolSource && school.piaa.season), 'Official PIAA lacks PA identity/citation');
         require(school.piaa.femaleEnrollment >= 1 && school.piaa.classification === (school.piaa.femaleEnrollment >= 311 ? '3A' : '2A'), 'PIAA threshold mismatch');
       }
-      const reports = data.rows.filter(row => row.schoolId === school.id).flatMap(row => {
+      const reports = allRows.filter(row => row.schoolId === school.id).flatMap(row => {
         const match = row.division.match(/\bDivision (II|I)\b/);
         return match ? [{division: `D${match[1]}`, label: row.division, source: row.source}] : [];
       });
@@ -124,6 +174,14 @@
         require((match.status === 'not-found') === (match.rows.length === 0), 'Championship match status mismatch');
         require(new Set(match.rows.map(row => JSON.stringify([row.source, row.id]))).size === match.rows.length, 'Duplicate championship source/row identities');
       });
+      if(audit){
+        ['nationals','piaa'].forEach(kind=>{
+          (school[kind==='piaa'?'pastPiaa':'pastNationals']?.rows||[]).forEach(row=>{
+            const original=auditRows[kind].get(JSON.stringify([row.source,row.id]));
+            require(Boolean(original)&&same(original,row), 'Attached championship row differs from fixed audit');
+          });
+        });
+      }
       if (school.pastNationals.status === 'name-match') require(school.identityStatus !== 'unresolved', 'Unresolved Nationals identity claimed as supported');
       if (school.pastPiaa?.status === 'name-match') require(school.state === 'PA' && school.identityStatus !== 'unresolved', 'PIAA match requires supported PA identity');
     });

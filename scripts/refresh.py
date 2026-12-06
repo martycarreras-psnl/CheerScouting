@@ -41,7 +41,7 @@ def validate(data):
         rows = {(row["source"], row["id"]): row for row in audit[kind]}
         if len(rows) != len(audit[kind]) or data["championshipResearch"][kind + "Rows"] != len(rows):
             raise ValueError("Championship audit count/identity mismatch")
-        for school in data["schools"]:
+        for school in [*data["schools"], *data["planning"]["schools"]]:
             for row in (school[field] or {}).get("rows", []):
                 if rows.get((row["source"], row["id"])) != row:
                     raise ValueError("Historical championship record differs from retained audit")
@@ -101,17 +101,23 @@ def reconcile(previous, regional, audit, research_new=False):
         raise ValueError("Refresh lost previously collected events")
     if not {row["id"] for row in previous["rows"]} <= {row["id"] for row in regional["rows"]}:
         raise ValueError("Refresh lost previously collected standings; source correction requires review")
+    for key in ("events", "rows"):
+        if not {item["id"] for item in previous["planning"][key]} <= {item["id"] for item in regional["planning"][key]}:
+            raise ValueError("Refresh lost previously collected planning observations; correction requires review")
     result = copy.deepcopy(regional)
-    result["schemaVersion"] = 3
+    result["schemaVersion"] = 4
     result["resultsRefresh"] = copy.deepcopy(regional["resultsRefresh"])
     result["resultsRange"] = collect_results.RESULTS_RANGE.copy()
     result["scheduleEvents"] = copy.deepcopy(regional["scheduleEvents"])
     result["scheduleResearch"] = copy.deepcopy(previous.get("scheduleResearch", {}))
     result["schoolResearch"] = copy.deepcopy(previous["schoolResearch"])
     result["championshipResearch"] = copy.deepcopy(previous["championshipResearch"])
-    existing = {school["id"]: school for school in previous["schools"]}
+    existing = {school["id"]: school for school in [*previous["schools"], *previous["planning"]["schools"]]}
+    main_ids = set()
     by_school = collections.defaultdict(list)
     for row in result["rows"]:
+        main_ids.add("varsity:" + row["id"].rsplit("-", 1)[-1])
+    for row in [*result["rows"], *result["planning"]["rows"]]:
         program_id = row["id"].rsplit("-", 1)[-1]
         if not program_id.isdigit():
             raise ValueError("Results row lacks a numeric Varsity program ID")
@@ -132,12 +138,12 @@ def reconcile(previous, regional, audit, research_new=False):
                 index = research_schools.load_index()
             school, reason, sources = research_schools.enrich(
                 school, index, audit, duplicate_names[research_schools.normalize(school["name"])] > 1)
-            result["resultsRefresh"]["schoolAttempts"].append({
+            result["resultsRefresh" if school_id in main_ids else "planning"]["schoolAttempts"].append({
                 "schoolId": school_id, "status": "unresolved" if school["identityStatus"] == "unresolved" else "resolved",
                 "attemptedAt": regional["asOf"], "reason": reason, "sources": sources,
             })
         elif school_id not in existing:
-            result["resultsRefresh"]["schoolAttempts"].append({
+            result["resultsRefresh" if school_id in main_ids else "planning"]["schoolAttempts"].append({
                 "schoolId": school_id, "status": "retained", "attemptedAt": None,
                 "reason": "Unresearched replacement record; no external lookup was requested.", "sources": [],
             })
@@ -154,7 +160,14 @@ def reconcile(previous, regional, audit, research_new=False):
                     school[field]["status"] = override["past" + kind + "Status"]
         school["uca"] = uca_for(rows, school["uca"]["estimatedDivision"])
         schools.append(school)
-    result["schools"] = sorted(schools, key=lambda school: (school["name"], school["state"] or "", school["city"] or "", school["id"]))
+    ordering = lambda school: (school["name"], school["state"] or "", school["city"] or "", school["id"])
+    result["schools"] = sorted((school for school in schools if school["id"] in main_ids), key=ordering)
+    result["planning"]["schools"] = sorted((school for school in schools if school["id"] not in main_ids), key=ordering)
+    # A previously planning-only ID may later enter the Small main view.
+    moved_attempts = [attempt for attempt in result["planning"]["schoolAttempts"] if attempt["schoolId"] in main_ids]
+    result["planning"]["schoolAttempts"] = [attempt for attempt in result["planning"]["schoolAttempts"] if attempt["schoolId"] not in main_ids]
+    result["resultsRefresh"]["schoolAttempts"].extend(moved_attempts)
+    schools = result["schools"]
     research = result["schoolResearch"]
     research.update({
         "programs": len(schools), "matched": sum(s["identityStatus"] != "unresolved" for s in schools),
@@ -207,6 +220,9 @@ def incremental(previous, as_of=None, backfill=False):
     candidate = copy.deepcopy(previous)
     candidate["events"].extend(delta["events"])
     candidate["rows"].extend(delta["rows"])
+    candidate["planning"]["events"].extend(delta["planningEvents"])
+    candidate["planning"]["rows"].extend(delta["planningRows"])
+    candidate["planning"]["pendingEvents"] = delta["planningPendingEvents"]
     candidate["resultsRefresh"]["pendingEvents"] = delta["pendingEvents"]
     candidate["scheduleEvents"] = collect_schedule.reconcile_status(
         candidate["scheduleEvents"], candidate["events"], delta["asOf"])
@@ -218,6 +234,7 @@ def incremental(previous, as_of=None, backfill=False):
     candidate = reconcile(previous, candidate, read(AUDIT), research_new=True)
     candidate["retrievedAt"] = dt.datetime.now(collect_results.EASTERN).isoformat()
     candidate["resultsRefresh"]["checkedThrough"] = delta["asOf"]
+    candidate["planning"]["asOf"] = delta["asOf"]
     through = dt.datetime.fromisoformat(delta["asOf"]).strftime("%B %d, %Y")
     candidate["scope"] = (
         f"Events whose titles contain UCA and Regional, October 2026–January 2027, through {through} Eastern. "
@@ -231,16 +248,36 @@ def incremental(previous, as_of=None, backfill=False):
     return candidate
 
 
+def planning_backfill(previous):
+    delta = collect_results.collect_planning_backfill(previous)
+    candidate = copy.deepcopy(previous)
+    candidate["planning"]["events"].extend(delta["events"])
+    candidate["planning"]["rows"].extend(delta["rows"])
+    candidate["planning"]["pendingEvents"] = delta["pendingEvents"]
+    if candidate == previous:
+        return previous
+    candidate["planning"]["asOf"] = delta["asOf"]
+    # School research was performed now, but this job did not check new results.
+    snapshot = candidate["asOf"]
+    candidate["asOf"] = delta["asOf"]
+    candidate = reconcile(previous, candidate, read(AUDIT), research_new=True)
+    candidate["asOf"] = snapshot
+    candidate["retrievedAt"] = dt.datetime.now(collect_results.EASTERN).isoformat()
+    return candidate
+
+
 def retry_school(previous, school_id):
-    school = next((school for school in previous["schools"] if school["id"] == school_id), None)
+    all_schools = [*previous["schools"], *previous["planning"]["schools"]]
+    school = next((school for school in all_schools if school["id"] == school_id), None)
     if school is None or school["identityStatus"] != "unresolved" or school_id in read(OVERRIDES):
         raise ValueError("Manual research retry requires an existing unresolved, non-overridden Varsity ID")
     candidate = copy.deepcopy(previous)
-    duplicate = sum(research_schools.normalize(s["name"]) == research_schools.normalize(school["name"]) for s in previous["schools"]) > 1
+    duplicate = sum(research_schools.normalize(s["name"]) == research_schools.normalize(school["name"]) for s in all_schools) > 1
     school, reason, sources = research_schools.enrich(school, research_schools.load_index(), read(AUDIT), duplicate)
     candidate["schools"] = [school if s["id"] == school_id else s for s in candidate["schools"]]
+    candidate["planning"]["schools"] = [school if s["id"] == school_id else s for s in candidate["planning"]["schools"]]
     attempted_at = dt.datetime.now(collect_results.EASTERN).isoformat()
-    for attempt in candidate["resultsRefresh"]["schoolAttempts"]:
+    for attempt in [*candidate["resultsRefresh"]["schoolAttempts"], *candidate["planning"]["schoolAttempts"]]:
         if attempt["schoolId"] == school_id:
             attempt.update(status="unresolved" if school["identityStatus"] == "unresolved" else "resolved",
                            attemptedAt=attempted_at, reason=reason, sources=sources)
@@ -255,9 +292,12 @@ def main():
     parser.add_argument("--check-live", action="store_true", help="Collect and validate live candidate without replacing data")
     parser.add_argument("--backfill", action="store_true", help="Manually collect missing historical event IDs; never re-fetch complete events")
     parser.add_argument("--research-school", metavar="varsity:ID", help="Explicitly retry one unresolved school only; no results/schedule fetch")
+    parser.add_argument("--planning-backfill", action="store_true", help="One-time broader Varsity planning collection for missing completed event IDs; retained Small tables are not fetched")
     args = parser.parse_args()
     if args.research_school and args.backfill:
         parser.error("Research retry and results backfill are separate operations")
+    if args.planning_backfill and (args.research_school or args.backfill):
+        parser.error("Planning backfill is a separate manual operation")
     if args.validate:
         validate(read(DATA))
         return
@@ -265,7 +305,7 @@ def main():
         original = DATA.read_bytes()
         previous = read(DATA)
         validate(previous)
-        candidate = retry_school(previous, args.research_school) if args.research_school else incremental(previous, backfill=args.backfill)
+        candidate = planning_backfill(previous) if args.planning_backfill else retry_school(previous, args.research_school) if args.research_school else incremental(previous, backfill=args.backfill)
         validate(candidate)
         if candidate == previous:
             print("Successful no-op: no new results or availability changes; JSON/checkpoint unchanged.")

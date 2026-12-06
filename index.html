@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-THESIS: A regional scouting desk: complete standings, past championship results, and source coverage in one offline file.
+THESIS: A JSON-backed regional scouting desk: complete standings, CV category outlook, past championships, and source coverage.
 OWN-WORLD: Cumberland Valley red, black, and white; compact system typography; crisp score tables.
 STORY: Filter the field, inspect a school, check its previous championship divisions, and verify official results.
 FIRST VIEWPORT: Black masthead, event rail at left, full-width search and standings at right.
@@ -75,6 +75,10 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
   .scroll-hint.mobile-list-hint{display:none}
 }
 @media print{.mobile-results-controls,.mobile-result-list{display:none!important}#regional-panel #results-table{display:table}}
+.outlook-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.outlook-controls button{min-height:44px}.outlook-controls button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.outlook-heading{font-size:22px;margin:0 0 8px}.outlook-coverage{color:var(--muted);font-size:12px;max-width:100ch}.outlook-search{max-width:440px;margin:20px 0}.outlook-groups{display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0}.outlook-group{scroll-margin-top:16px;margin:28px 0}.outlook-group h3{font-size:18px;margin:0 0 12px}.outlook-group h3 span{color:var(--muted);font-size:13px;font-weight:500}
+.outlook-entry{background:white;border:1px solid var(--line);margin:8px 0;overflow-wrap:anywhere}.outlook-entry.cv-reference{background:var(--tint);border-color:#dfc5c9}.outlook-entry>summary{cursor:pointer;padding:16px;display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:20px;list-style:none}.outlook-entry>summary::-webkit-details-marker{display:none}.outlook-entry h4{font-size:16px;margin:0 0 4px}.outlook-entry .comparison-label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:650;color:var(--muted)}.outlook-entry .comparison-result{margin-top:7px;font-size:13px}.outlook-entry .comparison-result strong{font-variant-numeric:tabular-nums}.outlook-entry .comparison-uncertainty{color:var(--red-dark);font-size:12px;margin-top:8px}.outlook-entry .comparison-more{font-size:12px;color:var(--red-dark);font-weight:650;margin-top:12px}.outlook-entry[open] .comparison-more{display:none}.outlook-history{padding:0 16px 16px;border-top:1px solid var(--line)}.outlook-history h5{font-size:14px;margin:18px 0 7px}.outlook-history ul{padding-left:20px;margin:8px 0}.outlook-history li{padding:5px 0;font-size:13px}.outlook-history .past-links button{min-height:44px}.outlook-entry p{margin:7px 0;font-size:13px}
+@media(max-width:760px){.outlook-entry>summary{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:16px 12px}.outlook-school{grid-column:1/-1}.outlook-controls{display:grid;grid-template-columns:1fr}.outlook-entry h4{font-size:17px}.outlook-history{padding:0 14px 14px}.outlook-groups a{min-height:44px;display:inline-flex;align-items:center}.outlook-entry .comparison-result{font-size:12px}}
 .multi-trigger{min-height:40px;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font-weight:400}.multi-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.division-popover{position:fixed;inset:auto;margin:0;width:360px;max-width:calc(100vw - 24px);max-height:min(440px,calc(100dvh - 24px));overflow-y:auto;background:white;color:var(--ink);border:1px solid #c8cbd1;border-radius:7px;box-shadow:0 8px 28px #0002;padding:0;z-index:30}.division-popover::backdrop{background:transparent}.multi-toolbar{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}.multi-toolbar strong{font-size:14px}.multi-toolbar div{display:flex;gap:10px}.multi-options{padding:8px}.multi-options label{display:flex;gap:9px;align-items:center;padding:8px;border-radius:4px;font-size:13px;cursor:pointer;line-height:1.4}.multi-options label:hover{background:var(--ground)}.multi-options input{min-height:0;flex-shrink:0;accent-color:var(--red);width:16px;height:16px}.multi-options label:has(input:checked){background:var(--tint)}.multi-bottom{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:white;position:sticky;bottom:0}.multi-bottom button{font-size:12px}.multi-caption{margin:0;color:var(--muted);font-size:11px}.result-panel .scroll-table:last-child{border-radius:0 0 7px 7px}
 @media print{.column-head,.division-popover{display:none!important}.body-head,.body-head tr,.body-head th{height:auto!important;padding:8px!important;line-height:normal}.body-head .sr-only{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
 @media print{.masthead{background:white;color:black}.brand-note,.snapshot{color:black}.rail,.filters,.filter-bottom,.tabs,.quick-actions,.pin,.pager,.compare-pick,.team-chips,.toast{display:none!important}.workspace{display:block}.content{padding:15px}.scroll-table{max-height:none;overflow:visible}.team-cell{position:static}.result-panel{border:0}thead th{position:static}.view[hidden]{display:none!important}a{color:black}}
@@ -107,6 +111,7 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
   <div class="totals" id="totals"></div>
   <nav class="tabs" role="tablist" aria-label="Explorer views">
     <button id="tab-results" class="tab" role="tab" aria-selected="true" aria-controls="view-results" type="button">All results</button>
+    <button id="tab-outlook" class="tab" role="tab" aria-selected="false" aria-controls="view-outlook" tabindex="-1" type="button">CV competition outlook</button>
     <button id="tab-coverage" class="tab" role="tab" aria-selected="false" aria-controls="view-coverage" tabindex="-1" type="button">Coverage</button>
     <button id="tab-method" class="tab" role="tab" aria-selected="false" aria-controls="view-method" tabindex="-1" type="button">Data notes</button>
   </nav>
@@ -129,20 +134,6 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
     <div id="results-notice" class="notice hidden"></div>
     <p class="designation-note"><strong>School size, not entry confirmation.</strong> UCA labels distinguish regional reporting from historical enrollment estimates; PIAA classes are official 2026–2028 classifications. Click a school for enrollment evidence, or use its small <strong>2026 States / Nationals</strong> links for last season's results and exact divisions. A question mark flags an unconfirmed identity.</p>
     <p class="scroll-hint">Scroll the page to browse rows. Swipe the header or table sideways for more columns.</p>
-    <dialog id="school-details" class="school-details" aria-labelledby="detail-title">
-      <div class="detail-heading"><h2 id="detail-title" tabindex="-1"></h2><button id="close-school-details" type="button">Close details</button></div>
-      <div class="detail-content">
-      <p id="detail-note" class="detail-note"></p>
-      <div id="school-evidence" class="school-facts"></div>
-      <div id="past-standings" class="result-panel">
-        <div class="scroll-table"><table id="past-table" class="past-table" aria-label="2026 championship results">
-          <thead><tr><th class="past-division" scope="col">Championship / division</th><th class="past-round" scope="col">Round / group</th><th class="place" scope="col">Place</th><th class="num" scope="col">Base / raw</th><th class="num" scope="col">Deductions</th><th class="num" scope="col">Published score</th><th class="source-cell" scope="col">Source</th></tr></thead>
-          <tbody id="past-body"></tbody>
-        </table><div id="past-empty" class="empty hidden"></div></div>
-      </div>
-      <p id="past-sources" class="past-sources"></p>
-      </div>
-    </dialog>
     <div class="result-panel" id="regional-panel" data-mobile-view="list">
       <div class="table-tools"><div><h2 id="results-title">The regional field</h2><p id="result-count" role="status" aria-live="polite"></p></div><button id="clear-event" class="hidden" type="button">Show all events</button></div>
       <div class="mobile-results-controls" aria-label="Mobile results controls">
@@ -167,6 +158,21 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
       <div class="pager"><span id="page-label"></span><div class="pager-actions"><button id="prev-page" type="button">Previous</button><button id="next-page" type="button">Next</button></div></div>
     </div>
     <p class="footer-note">Place is within the listed event, division, and round. Sorting across competitions is for exploration—not a unified ranking. Regional divisions may combine DI and DII; an unlabeled division does not establish a school's Nationals enrollment status. See Data notes for the States/Nationals distinction. Raw = raw score; Ded. = deductions; Perf. = performance score.</p>
+  </section>
+  <section id="view-outlook" class="view" role="tabpanel" aria-labelledby="tab-outlook" hidden>
+    <h2 class="outlook-heading">CV competition outlook</h2>
+    <p class="subhead">Last season's category beside this season's regional evidence. Size movement, not a cross-event ranking.</p>
+    <div class="notice"><strong>Planning projection, not registration or qualification:</strong> this season's regional category is used for upcoming Nationals. CV targets Small Traditional and non-coed Small Game Day (DI), and 3A Small States. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas.</div>
+    <div class="outlook-controls" role="group" aria-label="CV championship field">
+      <button type="button" data-outlook-segment="traditional" aria-pressed="true">Nationals Traditional · Small DI</button>
+      <button type="button" data-outlook-segment="gameday" aria-pressed="false">Nationals Game Day · Small DI · non-coed</button>
+      <button type="button" data-outlook-segment="states" aria-pressed="false">PA States · 3A Small</button>
+    </div>
+    <nav id="outlook-groups" class="outlook-groups" aria-label="Category movement groups"></nav>
+    <div id="outlook-reference"></div>
+    <p id="outlook-coverage" class="outlook-coverage"></p>
+    <div class="field outlook-search"><label for="outlook-search">Find a school in this outlook</label><input id="outlook-search" type="search" autocomplete="off" placeholder="Try Owasso or Oak Ridge"></div>
+    <div id="outlook-content"></div>
   </section>
   <section id="view-coverage" class="view" role="tabpanel" aria-labelledby="tab-coverage" hidden>
     <p class="coverage-intro">Every matching event found in the results catalog is listed here, including competitions with no qualifying Small Varsity entries. Shared UCA/NCA/USA and UCA/UDA events are included because their names match your criteria.</p>
@@ -215,14 +221,29 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
 </main>
 </div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<dialog id="school-details" class="school-details" aria-labelledby="detail-title">
+  <div class="detail-heading"><h2 id="detail-title" tabindex="-1"></h2><button id="close-school-details" type="button">Close details</button></div>
+  <div class="detail-content">
+  <p id="detail-note" class="detail-note"></p>
+  <div id="school-evidence" class="school-facts"></div>
+  <div id="past-standings" class="result-panel">
+    <div class="scroll-table"><table id="past-table" class="past-table" aria-label="2026 championship results">
+      <thead><tr><th class="past-division" scope="col">Championship / division</th><th class="past-round" scope="col">Round / group</th><th class="place" scope="col">Place</th><th class="num" scope="col">Base / raw</th><th class="num" scope="col">Deductions</th><th class="num" scope="col">Published score</th><th class="source-cell" scope="col">Source</th></tr></thead>
+      <tbody id="past-body"></tbody>
+    </table><div id="past-empty" class="empty hidden"></div></div>
+  </div>
+  <p id="past-sources" class="past-sources"></p>
+  </div>
+</dialog>
 <noscript><p class="notice">JavaScript is required to load and validate repository JSON. Enable JavaScript and reload.</p></noscript>
 <script src="scripts/model.js"></script>
+<script src="scripts/outlook.js"></script>
 <script>
 'use strict';
-function initializeExplorer(DATA){
+function initializeExplorer(DATA,AUDIT){
 const $=id=>document.getElementById(id);
 const eventMap=new Map(DATA.events.map(e=>[e.id,e]));
-const schoolMap=new Map(DATA.schools.map(s=>[s.id,s]));
+const schoolMap=new Map([...DATA.schools,...DATA.planning.schools].map(s=>[s.id,s]));
 const schoolNameCounts=new Map();
 DATA.schools.forEach(s=>schoolNameCounts.set(s.name,(schoolNameCounts.get(s.name)||0)+1));
 const locationText=s=>s.city?`${s.city}, ${s.state}`:'City unresolved';
@@ -399,8 +420,40 @@ function setupDivisions(triggerId,key,onChange){
 }
 function setView(view){
   state.view=view;
-  ['results','coverage','method'].forEach(name=>{const active=name===view;$('view-'+name).hidden=!active;$('tab-'+name).setAttribute('aria-selected',String(active));$('tab-'+name).tabIndex=active?0:-1});
+  ['results','outlook','coverage','method'].forEach(name=>{const active=name===view;$('view-'+name).hidden=!active;$('tab-'+name).setAttribute('aria-selected',String(active));$('tab-'+name).tabIndex=active?0:-1});
+  if(view==='outlook')renderOutlook();
   requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
+}
+let outlookSegment='traditional';
+const outlookCache=new Map();
+const movementGroups=['Moving into Small','Staying in Small','Moving out of Small','Unconfirmed'];
+function priorComparison(row,links=false){
+  return `<div class="comparison-result">${esc(row.division)}<span class="sub">${esc(row.round)} · Place ${esc(row.rank)}${row.tie?' (tie)':''}</span><strong>${esc(row.scoreLabel)} ${score(row.score)}</strong><span class="sub">${esc(row.date)} · ${esc(row.team)}</span>${links?`<span class="sub">Raw ${score(row.raw)} (${esc(row.rawLabel)}) · Deductions ${score(row.deductions)} · ${sourceLink(row.source,'Published championship source ↗')}</span>`:''}</div>`;
+}
+function currentComparison(row,links=false){
+  const event=eventMap.get(row.eventId);
+  return `<div class="comparison-result">${esc(row.division)}<span class="sub">${esc(row.round)} · Place ${esc(row.rank)}</span><strong>Regional performance ${score(row.performance)}</strong><span class="sub">${esc(shortEvent(event.name))} · ${esc(event.date)}${event.endDate!==event.date?'–'+esc(event.endDate):''}</span>${links?`<span class="sub">Raw ${score(row.raw)} · Deductions ${score(row.deductions)} · Event score ${score(row.score)} · ${sourceLink(row.source,'Complete regional source ↗')}</span>`:''}</div>`;
+}
+function outlookEntry(record,reference=false){
+  return `<details class="outlook-entry${reference?' cv-reference':''}" data-outlook-school="${esc(record.id)}"><summary aria-expanded="false">
+    <div class="outlook-school"><h4>${esc(record.name)}${reference?' <span class="badge cv">CV reference</span>':''}</h4><span class="sub">${record.school?esc(locationText(record.school))+' · Varsity #'+esc(record.school.varsityId):'Prior championship entrant · no assigned current program'}</span><p><strong>${esc(record.group)}</strong></p>${record.changes.map(change=>`<p>${esc(change)}</p>`).join('')}${record.reasons.length?`<div class="comparison-uncertainty">${record.reasons.map(esc).join(' ')}</div>`:''}<div class="comparison-more">Round history, sources &amp; evidence +</div></div>
+    <div><span class="comparison-label">Prior championship · 2026</span>${record.prior.length?record.prior.map(row=>priorComparison(row)).join(''):'<p>Prior corresponding record not found.</p>'}</div>
+    <div><span class="comparison-label">Latest regional evidence</span>${record.current.length?record.current.map(row=>currentComparison(row)).join('')+`<span class="sub">Projected school class: ${record.currentClasses.map(esc).join(' / ')} · ${outlookSegment==='states'?'official PIAA evidence':'regional / historical evidence, not registration'}</span>`:'<p>No current qualifying observation.</p>'}</div>
+    </summary><div class="outlook-history"><p>${esc(record.projection)}</p>${record.school?`<p>Current UCA: ${ucaCell(record.school)} · Current PIAA: ${piaaCell(record.school)}</p><div class="past-links"><button class="past-link" type="button" data-school="${esc(record.id)}">School evidence</button>${championshipLinks(record.school)}</div>`:''}
+    <h5>All corresponding prior championship rounds</h5>${record.priorHistory.length?'<ul>'+record.priorHistory.map(row=>'<li>'+priorComparison(row,true)+'</li>').join('')+'</ul>':'<p>Not found in the retained audit. PIAA covers Finals only, not all participants.</p>'}
+    <h5>All current regional observations for this routine</h5>${record.currentHistory.length?'<ul>'+[...record.currentHistory].sort((a,b)=>eventMap.get(b.eventId).date.localeCompare(eventMap.get(a.eventId).date)).map(row=>'<li>'+currentComparison(row,true)+'</li>').join('')+'</ul>':'<p>Not observed. This is not evidence of departure or nonparticipation.</p>'}</div></details>`;
+}
+function renderOutlook(){
+  if(!outlookCache.has(outlookSegment))outlookCache.set(outlookSegment,CheerOutlook.build(DATA,AUDIT,outlookSegment));
+  const records=outlookCache.get(outlookSegment),query=$('outlook-search').value.trim().toLowerCase();
+  const reference=records.find(record=>record.id==='varsity:28567');
+  $('outlook-reference').innerHTML=reference?outlookEntry(reference,true):'<p class="notice">CV reference is unavailable in this segment; inspect the source evidence.</p>';
+  const shown=records.filter(record=>record!==reference&&(!query||[record.name,record.school?.city,record.school?.state,record.id].join(' ').toLowerCase().includes(query)));
+  $('outlook-coverage').textContent=`Broader Varsity: ${DATA.planning.events.length} of ${DATA.events.length} events checked; ${DATA.planning.pendingEvents.length} pending. ${DATA.planning.rows.length} other-size + ${DATA.rows.length} Small observations; main results stay Small-only. Checked ${new Date(DATA.planning.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York'})} Eastern. Prior audit: ${AUDIT.nationals.length} Nationals / ${AUDIT.piaa.length} PA Finals rows. Finals-only coverage is not a participant list; absence is not departure. Coed/Intermediate and conflicting categories stay distinct. Groups count rivals; CV is shown separately.`;
+  $('outlook-groups').innerHTML=movementGroups.map((group,index)=>`<a href="#outlook-group-${index}">${esc(group)} (${shown.filter(record=>record.group===group).length})</a>`).join('');
+  $('outlook-content').innerHTML=movementGroups.map((group,index)=>{const entries=shown.filter(record=>record.group===group);return `<section class="outlook-group" id="outlook-group-${index}"><h3>${esc(group)} <span>${entries.length} schools</span></h3>${entries.length?entries.map(record=>outlookEntry(record)).join(''):'<p class="outlook-coverage">No schools with this evidence in the selected field/search.</p>'}</section>`}).join('');
+  document.querySelectorAll('[data-outlook-segment]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outlookSegment===outlookSegment)));
+  $('view-outlook').querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>details.querySelector('summary').setAttribute('aria-expanded',String(details.open))));
 }
 function matches(row){
   const e=eventMap.get(row.eventId);
@@ -546,6 +599,9 @@ $('school-research-summary').textContent=`${research.programs} Varsity program i
 $('collection-details').textContent=`${DATA.events.length} completed results events. ${DATA.events.filter(e=>e.status==='collected').length} contain qualifying entries; ${DATA.events.filter(e=>e.status==='no-matching-divisions').length} have no qualifying divisions. ${DATA.resultsRefresh.pendingEvents.length} discovered events pending. Incremental results checkpoint ${new Date(DATA.resultsRefresh.checkedThrough).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. Complete event IDs are not re-fetched; the dated schedule inventory is retained. Snapshot retrieved ${new Date(DATA.retrievedAt).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern.`;
 document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setView(tab.id.replace('tab-','')));tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.tab')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click();list[next].focus()})});
 $('search').addEventListener('input',changeFilter);
+$('outlook-search').addEventListener('input',renderOutlook);
+document.querySelectorAll('[data-outlook-segment]').forEach(button=>button.addEventListener('click',()=>{outlookSegment=button.dataset.outlookSegment;renderOutlook()}));
+$('view-outlook').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
 $('toggle-events').addEventListener('click',()=>{
   const collapsed=$('workspace').classList.toggle('rail-collapsed');
   const label=collapsed?'Expand competitions':'Collapse competitions';
@@ -586,15 +642,16 @@ renderResults();renderCoverage();
 (async()=>{
   const status=document.getElementById('data-status');
   try{
+    if(typeof CheerOutlook==='undefined')throw new Error('Outlook projection module is unavailable');
     async function load(url){
       const response=await fetch(url,{cache:'no-store'});
       if(!response.ok)throw new Error(`${url}: HTTP ${response.status}`);
       return response.json();
     }
-    const [data,schema]=await Promise.all([load('data/scouting.json'),load('data/scouting.schema.json')]);
-    CheerModel.validate(data,schema);
+    const [data,schema,audit]=await Promise.all([load('data/scouting.json'),load('data/scouting.schema.json'),load('data/championships-2026.json')]);
+    CheerModel.validate(data,schema,audit);
     document.getElementById('workspace').style.removeProperty('display');
-    initializeExplorer(data);
+    initializeExplorer(data,audit);
     status.hidden=true;
   }catch(error){
     document.getElementById('workspace').style.display='none';

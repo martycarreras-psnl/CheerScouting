@@ -4,10 +4,11 @@ Cumberland Valley red/black/white explorer of official 2026 UCA regional Small
 Varsity standings, curated school evidence and previous 2026 championships.
 Original snapshot: **29 events, 472 entries, 335 distinct Varsity programs**.
 Published refresh: **31 results events, 507 entries, 362 programs**. The separate
-official December 2026–January 2027 schedule is retained in JSON contract v3.
+official December 2026–January 2027 schedule is retained in JSON contract v4.
 
 `index.html` loads `data/scouting.json` by relative URL and validates it against
-`data/scouting.schema.json` before rendering. Replace valid JSON and reload:
+`data/scouting.schema.json` before rendering, alongside the validated fixed
+`data/championships-2026.json` audit used by the outlook. Replace valid JSON and reload:
 no HTML rebuild or duplicate embedded dataset. Loading/missing/malformed data
 has an explicit status/error; no stale fallback. Source links remain authoritative.
 
@@ -40,7 +41,9 @@ cutoff, seeded from the verified December 5, 2026 collection—not an unrelated
 research or schedule timestamp. Newly elapsed events whose Eastern end date
 overlaps that cutoff are fetched. End dates are inclusive: a competition is
 eligible after its final Eastern calendar day, including multi-day events that
-started before the cutoff.
+started before the cutoff. Each new event is collected once for all permitted
+Varsity sizes, then partitioned into the unchanged Small-only main results and
+separate other-size planning observations.
 
 Discovered events still in progress or awaiting published standings persist in
 `pendingEvents` and retry even if they disappear from the catalog. Retained
@@ -82,6 +85,8 @@ python scripts/refresh.py --backfill --check-live  # missing older IDs, not comp
 python scripts/refresh.py --backfill
 python scripts/refresh.py --research-school varsity:12345 --check-live
 python scripts/refresh.py --research-school varsity:12345
+python scripts/refresh.py --planning-backfill --check-live
+python scripts/refresh.py --planning-backfill
 ```
 
 Research retry accepts only one existing unresolved, non-overridden ID and does
@@ -90,6 +95,57 @@ complete historical tables or updated reviewed identities, prepare a reviewed
 replacement JSON/override and use the validation instructions below. Events
 entirely absent from both catalogs and retained schedule cannot be discovered;
 late first-listed events older than the cutoff need explicit `--backfill`.
+
+### CV competition outlook
+
+The separate **CV competition outlook** tab has Nationals Traditional Small DI,
+Nationals Game Day Small DI (non-coed), and PA States 3A Small fields. Each leads
+with Moving into Small, Staying in Small, Moving out of Small, and Unconfirmed.
+CV stays visible as a reference; school search and expandable comparisons retain
+every corresponding prior round and current observation, source links and school
+evidence/championship dialogs. Main filters, results totals and CSV remain Small-only.
+
+The explicit planning assumption projects this season's regional category to
+Nationals; it is **not verified registration or qualification**. States combines
+supported PA identity, official current PIAA class and observed squad size. Coed,
+Game Day, Traditional and Intermediate are distinct. Deepest prior round, not the
+highest score, is compared with the latest regional performance score. Original
+championship labels/ties remain intact; there are no cross-rubric score deltas.
+CV's Game Day reference is Super DI Semi-Finals 22, Performance score 83.00 last
+season, versus current Small Game Day performance 86.50.
+
+`planning` stores only the extra non-Small observations, broader event inventory
+and planning-only school records/attempts; it reuses Small rows from the main model.
+The one-time `--planning-backfill` checks only missing broader inventories for
+already collected events and **does not advance the main results checkpoint**.
+It reuses published Small rows rather than fetching those tables again. It is
+never scheduled. The default incremental command subsequently collects both
+partitions in one pass for new/pending events, plus retries previously pending
+broader inventories without re-fetching complete Small results. Only newly found
+program IDs trigger school research; explicit single-school retry also supports
+planning-only unresolved IDs. Source failure leaves the whole good model intact.
+NCES requests are paced; HTTP 429 gets at most two bounded retries before failure.
+For a rate-limited grade endpoint, the checked official NCES school locator is
+an alternate source: exact ID/name/location, 2024–2025 enrollment year and the
+individual grade table are required. Its actual citation is retained; absent or
+suppressed grade values remain unknown, and a changed year/layout fails.
+
+Coverage is shown per retained regional event, including pending broader
+inventories. Prior target-category entrants without a current observation remain
+Unconfirmed: absence from a Small-only table or regional inventory is not a
+departure. Unknown DI, possible historical identity and conflicting categories
+also remain Unconfirmed. PIAA's five Finals PDFs are not a participant list.
+
+The initial broader backfill checked all **31** retained regional inventories:
+**741** additional non-Small observations and **384** planning-only program IDs
+(216 supported identities, 168 unresolved attempts). It reused approved dated
+2024 public-directory records and checked official NCES grade pages for new
+public identities, plus targeted private/PIAA evidence; existing programs were
+not re-researched. No Owasso observation was found in these qualifying regionals,
+so its prior Traditional Small DI Finals win remains **Unconfirmed**, not outgoing.
+Oak Ridge `varsity:76812` has current Small performance 79.80 versus a possible
+prior Medium DI Finals Event score 92.80; its unresolved identity and DI evidence
+keep it **Unconfirmed**, not a confirmed incoming DI competitor.
 
 ### Scheduled regionals and Springfield
 
@@ -159,7 +215,8 @@ Publishing setup:
    a source refresh, or let a push to `main` publish it. Check the successful
    deployment's actual page URL; files alone do not prove a live site.
 
-Deployment stages only HTML, model validator, schema and authoritative JSON.
+Deployment stages only HTML, model/projection scripts, schema, authoritative JSON
+and the fixed championship audit.
 No nationwide directories, private caches, Python collectors or test fixtures
 are included in the Pages artifact.
 

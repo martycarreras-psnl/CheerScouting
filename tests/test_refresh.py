@@ -50,6 +50,9 @@ class ModelTests(unittest.TestCase):
         regional["rows"].append(row)
         event = next(e for e in regional["events"] if e["id"] == row["eventId"])
         event["entries"] += 1
+        for planning_event in regional["planning"]["events"]:
+            if planning_event["id"] == event["id"]:
+                planning_event["entries"] += 1
         result = refresh.reconcile(self.data, regional, self.audit)
         school = next(s for s in result["schools"] if s["id"] == "varsity:999999999")
         self.assertIsNone(school["city"])
@@ -318,7 +321,7 @@ class IncrementalTests(unittest.TestCase):
             "status": "pending", "entries": 0, "divisions": [], "issues": [],
         }
 
-    def collect(self, event, program=None, team=None):
+    def collect(self, event, program=None, team=None, **kwargs):
         row = copy.deepcopy(self.data["rows"][0])
         program = program or row["schoolId"].split(":")[1]
         row.update(eventId=event["id"], id=f"{event['id']}:Small Varsity:Finals:row-0-{program}",
@@ -388,7 +391,7 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(delta["pendingEvents"][0]["status"], "in-progress")
 
     def test_late_posting_retries_even_if_id_disappears_from_catalog_and_noop_is_stable(self):
-        def unavailable(event):
+        def unavailable(event, **kwargs):
             event.update(status="unavailable", issues=["Results page has no structured division filters."])
             return event, []
         inventory = {"55555": self.event()}
@@ -447,7 +450,7 @@ class IncrementalTests(unittest.TestCase):
 
     def test_new_program_enriched_once_targeted_only_and_retained_on_next_run(self):
         event = self.event()
-        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e: self.collect(e, "999999999", "Test Academy High School")), patch.object(research, "load_index", return_value=self.index()), patch.object(research, "get_json", side_effect=self.school_response) as sources:
+        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e, **kw: self.collect(e, "999999999", "Test Academy High School")), patch.object(research, "load_index", return_value=self.index()), patch.object(research, "get_json", side_effect=self.school_response) as sources:
             result = refresh.incremental(self.data, self.as_of)
             again = refresh.incremental(result, self.as_of + dt.timedelta(hours=1))
         self.assertEqual(sources.call_count, 5)
@@ -466,7 +469,7 @@ class IncrementalTests(unittest.TestCase):
     def test_unresolved_duplicate_ids_are_attempted_once_without_name_merges(self):
         name = self.data["schools"][0]["name"]
         event = self.event()
-        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e: self.collect(e, "999999999", name)), patch.object(research, "get_json") as sources:
+        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e, **kw: self.collect(e, "999999999", name)), patch.object(research, "get_json") as sources:
             result = refresh.incremental(self.data, self.as_of)
             again = refresh.incremental(result, self.as_of + dt.timedelta(hours=1))
         sources.assert_not_called()
@@ -486,7 +489,7 @@ class IncrementalTests(unittest.TestCase):
                 data_path.write_text(json.dumps(self.data))
                 original = data_path.read_bytes()
                 event = self.event()
-                collect = (lambda e: (_ for _ in ()).throw(TimeoutError("results failed"))) if kind == "results" else (lambda e: self.collect(e, "999999999", "Test Academy High School"))
+                collect = (lambda e, **kw: (_ for _ in ()).throw(TimeoutError("results failed"))) if kind == "results" else (lambda e, **kw: self.collect(e, "999999999", "Test Academy High School"))
                 with patch.object(refresh, "DATA", data_path), patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=collect), patch.object(research, "load_index", return_value=self.index()), patch.object(research, "get_json", side_effect=TimeoutError("NCES failed")):
                     with self.assertRaises(TimeoutError):
                         refresh.main()

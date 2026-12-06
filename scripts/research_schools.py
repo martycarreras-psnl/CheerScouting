@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -32,8 +34,18 @@ def load_index():
 
 def get_json(url):
     request = urllib.request.Request(url, headers={"User-Agent": "CheerScouting/3.0"})
-    with urllib.request.urlopen(request, timeout=45) as response:
-        return json.load(response)
+    for attempt in range(3):
+        time.sleep(1.1)
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 2:
+                raise
+            retry_after = error.headers.get("Retry-After", "")
+            delay = min(int(retry_after), 120) if retry_after.isdigit() else 60
+            print(f"NCES source rate limited; retrying in {delay}s: {url}", flush=True)
+            time.sleep(delay)
 
 
 def targeted_rows(path, school_id, **filters):
@@ -78,7 +90,48 @@ class ProfileParser(HTMLParser):
 def get_profile(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 CheerScouting"})
     with urllib.request.urlopen(request, timeout=45) as response:
-        return response.read().decode("utf-8")
+        raw = response.read()
+        declared = re.search(br"charset\s*=\s*[\"']?([\w-]+)", raw, re.I)
+        charset = response.headers.get_content_charset() or (declared[1].decode("ascii") if declared else "utf-8")
+        try:
+            return raw.decode(charset)
+        except UnicodeDecodeError:
+            if urllib.parse.urlsplit(url).hostname != "nces.ed.gov":
+                raise
+            print("Decoding legacy NCES school page as Windows-1252: " + url, flush=True)
+            return raw.decode("windows-1252")
+
+
+def nces_public_grades(source):
+    """Read the official locator's dated grade table, not its all-grade total."""
+    page = html.unescape(get_profile(source["source"]))
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
+    name = re.search(r"School Name:\s*(.*?)\s*NCES School ID:\s*(\d+)", text)
+    address = re.search(r"Physical Address:\s*(.*?)\s*Phone:", text)
+    if (not name or name[2] != source["ncesId"] or normalize(name[1]) != normalize(source["name"])
+            or not address or normalize(source["city"]) not in normalize(address[1])
+            or not re.search(r"\b" + re.escape(source["state"]) + r"\b", address[1])):
+        raise ValueError("Official NCES locator identity/location mismatch")
+    if not re.search(r"Enrollment Characteristics \(2024[–-]2025 school year\)", text):
+        raise ValueError("Official NCES locator enrollment year changed; review required")
+    if "Enrollment by Grade:" not in page or "Enrollment by Gender:" not in page:
+        raise ValueError("Official NCES locator lacks the grade enrollment table")
+    section = page.split("Enrollment by Grade:", 1)[1].split("Enrollment by Gender:", 1)[0]
+    rows = [
+        [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", cell)).strip()
+         for cell in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.I | re.S)]
+        for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", section, re.I | re.S)
+    ]
+    if len(rows) != 2 or len(rows[0]) != len(rows[1]) or rows[1][0] != "Students":
+        raise ValueError("Official NCES grade table has an unexpected layout")
+    counts = {}
+    for grade, value in zip(rows[0][1:], rows[1][1:]):
+        if grade in counts:
+            raise ValueError("Duplicate official NCES grade")
+        if not re.fullmatch(r"[\d,]+|[–—‡†*-]", value):
+            raise ValueError("Unexpected official NCES grade value")
+        counts[grade] = int(value.replace(",", "")) if re.fullmatch(r"[\d,]+", value) else None
+    return {str(grade): counts.get(str(grade)) for grade in range(9, 13)}, source["source"]
 
 
 def piaa_for(source, index, program_name=None):
@@ -144,7 +197,16 @@ def enrich(school, index, audit, duplicate_name=False):
             raise ValueError("Targeted NCES identity differs from frozen index")
         source.update(lowGrade=row["lowest_grade_offered"], highGrade=row["highest_grade_offered"])
         for grade in range(9, 13):
-            records, url = targeted_rows(f"enrollment/2024/grade-{grade}/race/sex/", source["ncesId"], race=99, sex=99)
+            try:
+                records, url = targeted_rows(f"enrollment/2024/grade-{grade}/race/sex/", source["ncesId"], race=99, sex=99)
+            except urllib.error.HTTPError as error:
+                if error.code != 429:
+                    raise
+                print("Urban NCES grade endpoint rate limited; checking official NCES locator: " + source["source"], flush=True)
+                grades, url = nces_public_grades(source)
+                grade_sources = [url] * 4
+                source["enrollmentSource"] = url
+                break
             if records and records[0]["grade"] != grade:
                 raise ValueError("NCES returned the wrong grade")
             value = records[0]["enrollment"] if records else None
@@ -178,7 +240,8 @@ def enrich(school, index, audit, duplicate_name=False):
             "gradeSources": grade_sources, "caveat": caveat,
         },
     )
-    school["uca"]["estimatedDivision"] = ("DI" if school["enrollment"]["total"] >= 1400 else "DII") if complete else None
+    usable_estimate = complete and not source.get("singleGender") and not source.get("imputed")
+    school["uca"]["estimatedDivision"] = ("DI" if school["enrollment"]["total"] >= 1400 else "DII") if usable_estimate else None
     school["piaa"], piaa_sources = piaa_for(source, index, school["name"])
     nationals = [row for row in audit["nationals"] if normalize(row["team"]) in {normalize(school["name"]), normalize(source["name"])}]
     school["pastNationals"] = {"status": "possible" if nationals else "not-found", "rows": copy.deepcopy(nationals)}

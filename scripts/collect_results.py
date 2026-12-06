@@ -142,9 +142,17 @@ def parse_rows(table, event, division, round_name, source):
     return parsed
 
 
-def collect_event(event):
+def permitted_division(division, broad=False):
+    return bool(
+        re.search(r"\bVarsity\b", division, re.I)
+        and not re.search(r"junior|recreational|recreation|non[\s-]*tumbling", division, re.I)
+        and (broad or re.search(r"\bSmall\b", division, re.I))
+    )
+
+
+def collect_event(event, broad=False, existing_rows=None):
     base = f"/api/experiences/web/event-hub/{event['id']}/results"
-    rows = []
+    rows = copy.deepcopy(existing_rows or [])
     try:
         overview = get(base, {"facets": '{"class":"Cheer"}'})
         filters = overview["container"].get("filters")
@@ -163,13 +171,12 @@ def collect_event(event):
         choices = [
             option["title"]
             for option in options
-            if "small" in option["title"].lower()
-            and "varsity" in option["title"].lower()
-            and "junior" not in option["title"].lower()
-            and not re.search(r"non[\s-]*tumbling", option["title"], re.I)
+            if permitted_division(option["title"], broad)
         ]
-        event["divisions"] = list(dict.fromkeys(choices))
+        event["divisions"] = list(dict.fromkeys([*choices, *(row["division"] for row in rows)]))
         for division in event["divisions"]:
+            if existing_rows is not None and permitted_division(division):
+                continue
             summary = get(base, {"facets": json.dumps({"class": "Cheer", "division": division})})
             items = summary["container"]["content"]["items"]
             groups = 0
@@ -301,19 +308,21 @@ def collect_incremental(previous, as_of=None, backfill=False):
         raise ValueError("Catalog returned no qualifying events; refusing incomplete discovery")
     known = {event["id"] for event in previous["events"]}
     pending = {event["id"]: copy.deepcopy(event) for event in checkpoint["pendingEvents"]}
+    planning_pending = {event["id"]: copy.deepcopy(event) for event in previous.get("planning", {}).get("pendingEvents", [])}
+    pending.update(planning_pending)
     scheduled_keys = {
         (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"])
         for event in previous["scheduleEvents"] if not event["resultsEventId"]
     }
     selected = {}
     for event_id, event in (pending | inventory).items():
-        if event_id in known:
+        if event_id in known and event_id not in planning_pending:
             continue
         event_key = (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"])
         if event_id in pending or backfill or event["endDate"] >= through.date().isoformat() or event_key in scheduled_keys:
             if event["date"] <= AS_OF.date().isoformat():
                 selected[event_id] = copy.deepcopy(event)
-    events, rows = [], []
+    events, rows, planning_events, planning_rows = [], [], [], []
     for event_id, event in sorted(selected.items()):
         # End dates are inclusive Eastern calendar days. Wait until the whole
         # event has elapsed; overlap with the checkpoint catches multi-day events.
@@ -323,23 +332,57 @@ def collect_incremental(previous, as_of=None, backfill=False):
             pending[event_id] = event
             continue
         event.update(status="pending", entries=0, divisions=[], issues=[])
-        event, entries = collect_event(event)
+        broad = "planning" in previous
+        retained = [row for row in previous["rows"] if row["eventId"] == event_id] if event_id in known else None
+        event, entries = collect_event(event, broad=True, existing_rows=retained) if broad else collect_event(event)
         if event["status"] == "error":
             raise ValueError("Incremental event failed: " + "; ".join(event["issues"]))
         if event["status"] == "unavailable":
             event.update(status="awaiting-results", entries=None, divisions=None)
             pending[event_id] = event
         else:
-            events.append(event)
-            rows.extend(entries)
+            if broad:
+                planning_events.append(copy.deepcopy(event))
+                planning_rows.extend(row for row in entries if not permitted_division(row["division"]))
+                entries = [row for row in entries if permitted_division(row["division"])]
+                event = copy.deepcopy(event)
+                event.update(entries=len(entries), divisions=[division for division in event["divisions"] if permitted_division(division)],
+                             status="collected" if entries else "no-matching-divisions")
+            if event_id not in known:
+                events.append(event)
+                rows.extend(entries)
             pending.pop(event_id, None)
     print(f"Incremental: {len(inventory)} catalog IDs; {len(events)} newly completed; "
           f"{len(pending)} pending; {request_count} source requests.", flush=True)
     return {
         "events": events, "rows": rows,
-        "pendingEvents": sorted(pending.values(), key=lambda event: (event["date"], event["id"])),
-        "asOf": AS_OF.isoformat(),
+        "pendingEvents": sorted((event for event in pending.values() if event["id"] not in known), key=lambda event: (event["date"], event["id"])),
+        "planningPendingEvents": sorted((event for event in pending.values() if event["id"] in known), key=lambda event: (event["date"], event["id"])),
+        "asOf": AS_OF.isoformat(), "planningEvents": planning_events, "planningRows": planning_rows,
     }
+
+
+def collect_planning_backfill(previous):
+    """One-time missing broader sizes; reuse published Small rows, never re-fetch them."""
+    as_of = dt.datetime.now(EASTERN)
+    complete = {event["id"] for event in previous["planning"]["events"]}
+    selected = [event for event in previous["events"] if event["id"] not in complete]
+    def collect(event):
+        retained = [row for row in previous["rows"] if row["eventId"] == event["id"]]
+        return collect_event(copy.deepcopy(event), broad=True, existing_rows=retained)
+    events, rows, pending = [], [], []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+        for event, entries in executor.map(collect, selected):
+            if event["status"] == "error":
+                raise ValueError("Planning backfill failed: " + "; ".join(event["issues"]))
+            if event["status"] == "unavailable":
+                event.update(status="in-progress" if event["endDate"] >= as_of.date().isoformat() else "awaiting-results", entries=None, divisions=None)
+                pending.append(event)
+            else:
+                events.append(event)
+                rows.extend(row for row in entries if not permitted_division(row["division"]))
+    return {"events": events, "rows": rows, "pendingEvents": pending,
+            "asOf": as_of.isoformat()}
 
 
 if __name__ == "__main__":

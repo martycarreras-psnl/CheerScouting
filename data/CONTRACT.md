@@ -1,6 +1,6 @@
-# CheerScouting JSON contract v3
+# CheerScouting JSON contract v4
 
-`scouting.json` is the entire authoritative UI model. `schemaVersion: 3` selects
+`scouting.json` is the authoritative current UI model. `schemaVersion: 4` selects
 `scouting.schema.json` (JSON Schema draft 2020-12). The browser validates both
 shape and relationships with `scripts/model.js`; the refresh/publish command
 also uses Python `jsonschema` and checks every attached championship row against
@@ -19,6 +19,7 @@ require a new version and a corresponding renderer/validator update.
 | `events[]` | Original catalog ID/title, date/endDate, location, source URLs, included division labels, status and verified row count. |
 | `rows[]` | Original row ID, eventId, `schoolId`, division, round, team/detail, published rank and raw/deductions/performance/event score, source and optional replay URL. Null scores are unknown, never zero. |
 | `schools[]` | One per distinct Varsity program ID: identity, city/state, identity citation and candidates, historical enrollment, UCA evidence, PIAA evidence, prior championship matches. |
+| `planning` | Separate broader Varsity scope/asOf, complete event inventories, extra non-Small rows, planning-only schools, pending inventories and per-ID schoolAttempts. Small rows are reused from the main partition, never duplicated. |
 | `schoolResearch` | Retained public/private source years and PIAA season plus recomputed identity/evidence counts. This is not a new research certification date. |
 | `championshipResearch` | Fixed January/February 2026 (2025–2026) audit metadata/citations, complete source counts, current supported/possible match counts. |
 | `catalogChecks`, `catalogCrossCheckAdded`, `themeSource`, `notes` | Discovery provenance, coverage boundaries and theme citation. |
@@ -58,6 +59,34 @@ is pending availability, not a zero-entry completed event. A verified division
 inventory with no qualifying divisions may be `no-matching-divisions`.
 Pending retries and retained schedule matching cover late postings. Entirely
 undiscovered older events require explicit missing-ID backfill.
+
+For v4, new/pending events fetch all permitted Varsity sizes once, then partition
+Small rows into main results and non-Small rows into planning. Both exclude
+Junior High/Junior Varsity, recreational and Non Tumbling. `planning.events`
+uses the same event identity/date/source as the main inventory; its entry count
+equals main Small entries plus additional observations. Planning-only schools
+and attempts use the same ID/evidence contract and must not duplicate main schools.
+An ID moving into the Small main view retains its researched record and attempt
+without a new external lookup.
+
+`planning.pendingEvents` retries unavailable broader inventories for retained
+main event IDs without re-fetching their Small tables. The explicit one-time
+`--planning-backfill` populates only missing broader inventories, preserving all
+main events/rows, external old-school evidence and the successful results cutoff.
+Its own dated coverage/retrieval metadata is separate from the main results check.
+Failed collection/enrichment/validation publishes neither partition.
+
+`scripts/outlook.js` derives the three CV fields from main + planning observations
+and the fixed full `championships-2026.json` audit, also loaded/validated by the
+browser. No second matched-results copy or fabricated rankings are stored. Prior
+target-category entrants plus current target possibilities form the field; absent
+current evidence never proves departure. Prior deepest rounds are selected per
+division without choosing a highest score, and all relevant category conflicts,
+rounds, ties and original score labels remain available. Regional category is a
+planning projection to Nationals, not registration. Supported current official
+PIAA class and PA identity are required for States. Unknown eligibility or possible
+historical identities remain Unconfirmed. Enrollment class is not squad size;
+routine/coed/intermediate categories remain distinct. Main counts/CSV are unchanged.
 
 The JSON and checkpoint are one atomic unit: local writers lock, validate the
 candidate and fixed audit, check the original bytes for external edits, then

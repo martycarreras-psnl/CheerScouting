@@ -1,11 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://martycarreras-psnl.github.io/CheerScouting/data/scouting.schema.json",
-  "title": "CheerScouting model v3",
+  "title": "CheerScouting model v4",
   "type": "object",
-  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "resultsRange", "resultsRefresh", "scheduleEvents", "scheduleResearch", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
+  "required": ["schemaVersion", "planning", "asOf", "retrievedAt", "year", "months", "resultsRange", "resultsRefresh", "scheduleEvents", "scheduleResearch", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
   "properties": {
-    "schemaVersion": {"const": 3},
+    "schemaVersion": {"const": 4},
+    "planning": {
+      "type": "object", "required": ["asOf", "scope", "events", "rows", "schools", "pendingEvents", "schoolAttempts"],
+      "properties": {
+        "asOf": {"type": "string", "format": "date-time"},
+        "scope": {"$ref": "#/$defs/text"},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "rows": {"type": "array", "items": {"$ref": "#/$defs/regionalRow"}},
+        "schools": {"type": "array", "items": {"$ref": "#/$defs/school"}},
+        "pendingEvents": {"type": "array", "items": {"$ref": "#/$defs/pendingEvent"}},
+        "schoolAttempts": {"type": "array", "items": {"$ref": "#/$defs/schoolAttempt"}}
+      }
+    },
     "asOf": {"type": "string", "format": "date-time"},
     "retrievedAt": {"type": "string", "format": "date-time"},
     "year": {"const": 2026},
@@ -80,6 +92,15 @@
     "score": {"type": ["number", "null"]},
     "count": {"type": "integer", "minimum": 0},
     "size": {"enum": ["DI", "DII", null]},
+    "schoolAttempt": {
+      "type": "object", "required": ["schoolId", "status", "attemptedAt", "reason", "sources"],
+      "properties": {
+        "schoolId": {"type": "string", "pattern": "^varsity:[0-9]+$"},
+        "status": {"enum": ["retained", "resolved", "unresolved"]},
+        "attemptedAt": {"anyOf": [{"type": "null"}, {"type": "string", "format": "date-time"}]},
+        "reason": {"$ref": "#/$defs/text"}, "sources": {"type": "array", "items": {"$ref": "#/$defs/url"}}
+      }
+    },
     "pendingEvent": {
       "type": "object",
       "required": ["id", "name", "date", "endDate", "location", "url", "source", "status", "divisions", "entries", "issues"],
