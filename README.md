@@ -168,23 +168,66 @@ directory identities or official registration:
   Medium DI Finals remains Event score 92.80. The two methods select these
   respective candidates without changing either source.
 - Traditional identity matches: Arapahoe #11802 (regional Small DI), Canyon
-  #22496, Cardinal Gibbons #22785 and Carmel #19362 (current DI/DII unknown).
+  #22496, Cardinal Gibbons #22785 and Carmel #19362. Their initially unknown
+  current class now has a separately labeled **user-reported DI** decision from
+  the later review; source-backed enrollment data remains unchanged.
 - Game Day: Clarksville #20749 (returning Small DI), Eastern #38278 (Large to
   Small DI). These confirmations do not confirm their Traditional identities.
 - PA States: Thomas Jefferson #119054, with **user-provided PIAA 3A**. Its regional
   UCA DII evidence remains distinct; no official PIAA citation is invented.
 
-Unknown classifications stay unknown; confirming identity does not certify
-eligibility. Several second-batch Nationals records ended in Prelims or
+Confirming identity alone does not certify eligibility. Several second-batch
+Nationals records ended in Prelims or
 Semi-Finals, not Finals: those scores never become Finals fallbacks. Other
 same-name programs cannot acquire these bindings. Conflicting future observations
 retain the override and require review instead of silently restoring, excluding
 or ranking the team. Overrides remain outside refreshed JSON, so reordering,
 program-name updates and valid weekly/replacement datasets preserve the binding.
 
+The complete review is preserved in the same deployed override source:
+**172 numbered decisions**, the separate classification decisions and two
+user-directed policies. The original bindings were reconciled, not duplicated.
+Precise audit row IDs **and source URLs** distinguish repeated CMS IDs and
+same-name Franklin, Chiles, Central, Lafayette, Bowie and Chaparral records.
+Only the selected historical entity/category/round history binds to a program;
+unselected categories do not become confirmed just because the names match.
+
+**User-confirmed** means the historical/program match was confirmed;
+**user-reported** identifies an explicit category/class statement;
+**user-assumed** identifies a planning assumption, not verification. Source-backed
+school fields, raw observations, citations and historical rounds remain untouched.
+The classification decisions include reported DI for the specified schools,
+assumed PIAA 2A for Forest Hills #31799, Hampton #45195 and Hickory #57120, and
+reported PIAA 2A for Richland #98870. UCA and PIAA evidence are never interchangeable.
+
+For a known, unambiguous matched 2026 Nationals identity and DI/DII class, an
+unknown current class may use that historical class as **user-assumed** planning
+eligibility. Stronger current regional/official evidence and explicit school-level
+decisions take precedence. Conflicting historical classes, ambiguous identity,
+multiple current categories and conflicting regional class labels stay unresolved.
+The explicitly reviewed no-match cohort retains its user-assumed DII class;
+missing history is not proof of nonparticipation.
+
+Without a qualifying current regional observation, an unambiguous historical
+category is shown as **user-assumed**, alongside unconfirmed participation and
+registration. This policy cannot confirm a name-only program match or override
+an explicit category such as Owasso's Coed move. Actual Finals can remain a score
+candidate; historical Prelims/Semi-Finals never supply a Finals fallback.
+Historical non-Finals entrants with no usable score appear unranked, not at zero.
+Confirmed returning schools can use eligible regional performance without being
+misidentified as new arrivals.
+
+The user explicitly confirmed **Oak Grove #76648 and #76649 are the same school**.
+Outlook/scenario uses one school reference with both IDs visibly retained; the
+main regional results and source records remain separate. Traditional uses only
+Traditional observations, not Game Day performance. The combined Game Day
+observations contain both Medium and Small categories and remain in review;
+the same-school link does not pick one category or certify attendance.
+
 The **Traditional placement simulation** view starts with every published 2026
 Small Varsity D1 Traditional Finals entrant, adds supported moves from other prior
-Nationals divisions, and excludes supported current departures. Missing current
+Nationals divisions and confirmed returning non-Finalists, and excludes supported
+current departures or explicitly labeled outside-DI assumptions. Missing current
 observations are not departures: those finalists retain their actual Finals score
 with current participation/category explicitly unconfirmed. Missing or uncertain
 current identity/DI evidence alone does not block that baseline fallback; uncertain

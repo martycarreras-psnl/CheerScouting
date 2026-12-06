@@ -23,10 +23,13 @@ test('actual observations support incoming/staying/outgoing; absence never prove
   absent.data.schools=[];
   expect(build(absent)[0].school).toBeNull();
 });
-test('possible identities, unknown DI, conflicting current categories and multiple prior categories stay unconfirmed',()=>{
+test('possible identities and category conflicts stay unconfirmed; unambiguous 2026 class may be assumed',()=>{
   const possible=sample('Small Varsity');possible.school.pastNationals.status='possible';
   expect(build(possible)[0].group).toBe('Unconfirmed');
   const unknown=sample('Small Varsity');unknown.school.uca.division=null;
+  expect(build(unknown)[0].group).toBe('Moving into Small');
+  expect(build(unknown)[0].planningClass).toMatchObject({classification:'DI',provenance:'user-assumed'});
+  unknown.prior.date='2025-02-01';
   expect(build(unknown)[0].group).toBe('Unconfirmed');
   const conflicting=sample('Small Varsity');conflicting.data.rows.push({...conflicting.row,id:'other',division:'Medium Varsity'});
   expect(build(conflicting)[0].reasons.join(' ')).toContain('Multiple regional');

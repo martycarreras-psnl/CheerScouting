@@ -30,8 +30,12 @@ test('complete actual Small DI Finals baseline includes CV and preserves inputs'
     }
     if(result.review.includes(record))expect(record.status).toContain('Possible departure');
   }
-  for(const name of ['Bartram Trail High School','Jefferson High School','Springfield High School','Oak Grove High School']){
+  for(const name of ['Bartram Trail High School']){
     expect(result.ranked.find(record=>record.name===name).scoreSource.kind).toBe('finals');
+  }
+  for(const name of ['Jefferson High School','Springfield High School','Oak Grove High School']){
+    expect(result.ranked.find(record=>record.name===name).scoreSource.kind).toBe('regional');
+    expect(result.ranked.find(record=>record.name===name).manualOverride.provenance).toBe('user-confirmed');
   }
   expect(result.ranked.some(row=>row.id==='varsity:28567')).toBeTruthy();
   expect(JSON.stringify({data,audit})).toBe(before);
@@ -131,7 +135,9 @@ test('scoring methods select regional first or highest candidate with missing, z
     expect(get('highest').candidateTie).toBe(regional!==null&&finals!==null&&regional===finals);
   }
   const f=fixture(undefined,undefined,80);f.prior.round='Semi-Finals';
-  expect(outlook.simulate(f.data,f.audit,'highest').ranked).toEqual([]);
+  const returning=outlook.simulate(f.data,f.audit,'highest').ranked[0];
+  expect(returning).toMatchObject({score:80,scoreSource:{kind:'regional'}});
+  expect(returning.scoreCandidates.finals).toBeNull();
   const incoming=fixture('Medium Varsity D1',undefined,null);incoming.prior.round='Semi-Finals';
   expect(outlook.simulate(incoming.data,incoming.audit,'highest').unranked[0].scoreCandidates.finals).toBeNull();
   expect(()=>outlook.simulate(data,audit,'invalid')).toThrow('Unknown simulation scoring method');

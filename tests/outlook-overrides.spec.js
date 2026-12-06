@@ -66,14 +66,14 @@ test('missing checked-in override source fails visibly instead of restoring Owas
   await expect(page.locator('#data-status')).toContainText('Unable to load scouting data');
   await expect(page.locator('#workspace')).toBeHidden();
 });
-const confirmations=overrides.filter(manual=>manual.kind==='identity');
+const confirmations=overrides.filter(manual=>manual.kind==='identity'&&!manual.identityOnly);
 const expectedGroups={
   '54051':'Moving out of Small','107154':'Moving out of Small','79368':'Moving out of Small',
   '30101':'Moving out of Small','49755':'Moving out of Small','76812':'Moving into Small',
-  '11802':'Staying in Small','22496':'Unconfirmed','22785':'Unconfirmed','19362':'Unconfirmed',
+  '11802':'Staying in Small','22496':'Moving into Small','22785':'Staying in Small','19362':'Staying in Small',
   '20749':'Staying in Small','38278':'Moving into Small','119054':'Staying in Small'
 };
-test('all 13 user confirmations bind exact historical scopes, preserve unknown classes and raw evidence',()=>{
+test('original 13 user confirmations retain scopes while later explicit classes update planning only',()=>{
   const before=JSON.stringify({data,audit,overrides});
   expect(confirmations).toHaveLength(13);
   for(const manual of confirmations){
@@ -90,8 +90,9 @@ test('all 13 user confirmations bind exact historical scopes, preserve unknown c
   }
   for(const id of ['22496','22785','19362']){
     const record=outlook.build(data,audit,'traditional').find(item=>item.id==='varsity:'+id);
-    expect(record.currentClasses).toEqual(['Unknown']);
-    expect(record.reasons).toContain('DI/DII eligibility is not established.');
+    expect(record.currentClasses).toEqual(['DI']);
+    expect(record.planningClass.provenance).toBe('user-reported');
+    expect(record.school.uca.division).toBeNull();
   }
   const states=outlook.build(data,audit,'states').find(item=>item.id==='varsity:119054');
   expect(states.currentClasses).toEqual(['3A']);
