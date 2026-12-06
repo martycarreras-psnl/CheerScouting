@@ -47,6 +47,25 @@
     map(data.rows, 'row');
     require(Date.parse(data.retrievedAt) >= Date.parse(data.asOf), 'Retrieval precedes snapshot');
     const easternDay = timestamp => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(timestamp));
+    const checkpoint = data.resultsRefresh;
+    require(Date.parse(checkpoint.checkedThrough) <= Date.parse(data.asOf), 'Results checkpoint follows snapshot');
+    const pending = map(checkpoint.pendingEvents, 'pending event');
+    pending.forEach(event => {
+      require(!events.has(event.id), 'Complete event is also pending');
+      require(/\bUCA\b/i.test(event.name) && /\bRegional\b/i.test(event.name), 'Out-of-scope pending title');
+      require(event.date >= data.resultsRange.startDate && event.date <= data.resultsRange.endDate && event.endDate >= event.date && event.date <= easternDay(checkpoint.checkedThrough), 'Invalid pending date range');
+      require(event.status === (event.endDate >= easternDay(checkpoint.checkedThrough) ? 'in-progress' : 'awaiting-results'), 'Stale pending availability');
+    });
+    const attempts = new Map(checkpoint.schoolAttempts.map(attempt => [attempt.schoolId, attempt]));
+    require(attempts.size === checkpoint.schoolAttempts.length && attempts.size === schools.size, 'School research attempt count/identity mismatch');
+    attempts.forEach((attempt, id) => {
+      require(schools.has(id), 'Research attempt references unknown program');
+      if (attempt.status === 'retained') require(attempt.attemptedAt === null, 'Retained evidence must not invent a research date');
+      else {
+        require(attempt.attemptedAt !== null && Date.parse(attempt.attemptedAt) <= Date.parse(data.retrievedAt), 'Research attempt follows retrieval');
+        require((attempt.status === 'unresolved') === (schools.get(id).identityStatus === 'unresolved'), 'Research attempt identity status mismatch');
+      }
+    });
     const eventKey = event => JSON.stringify([event.name.toLowerCase().replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]/g, ''), event.date]);
     const schedule = map(data.scheduleEvents, 'schedule event');
     require(data.scheduleResearch.pagesChecked === Math.ceil(data.scheduleResearch.sessionsChecked / 100), 'Schedule coverage page count mismatch');
@@ -61,7 +80,8 @@
       } else {
         require(event.resultsEventId === null && event.entries === null && event.divisions === null, 'Unplayed or unmatched schedule must not imply zero entries/divisions');
         require(['scheduled', 'awaiting-results', 'no-longer-listed'].includes(event.status), 'Missing schedule result reference');
-        if (event.status !== 'no-longer-listed') require(event.status === (event.date > easternDay(data.scheduleResearch.asOf) ? 'scheduled' : 'awaiting-results'), 'Stale scheduled event state');
+        const statusDay = easternDay(Date.parse(checkpoint.checkedThrough) > Date.parse(data.scheduleResearch.asOf) ? checkpoint.checkedThrough : data.scheduleResearch.asOf);
+        if (event.status !== 'no-longer-listed') require(event.status === (event.endDate >= statusDay ? 'scheduled' : 'awaiting-results'), 'Stale scheduled event state');
       }
     });
     const counts = new Map(), used = new Set();

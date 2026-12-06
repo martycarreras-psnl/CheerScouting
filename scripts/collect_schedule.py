@@ -55,7 +55,7 @@ def reconcile_status(schedule, results, as_of):
             result = matching[0]
             event.update(status=result["status"], resultsEventId=result["id"], divisions=result["divisions"], entries=result["entries"])
         elif event["status"] != "no-longer-listed":
-            event["status"] = "scheduled" if event["date"] > today else "awaiting-results"
+            event["status"] = "scheduled" if event["endDate"] >= today else "awaiting-results"
     return schedule
 
 

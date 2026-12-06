@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       revision: ${{ steps.save.outputs.revision }}
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,10 +43,14 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Refresh regional results" -m "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   publish:
     needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml
     with:
       revision: ${{ needs.refresh.outputs.revision }}

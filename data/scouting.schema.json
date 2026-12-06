@@ -1,16 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://martycarreras-psnl.github.io/CheerScouting/data/scouting.schema.json",
-  "title": "CheerScouting model v2",
+  "title": "CheerScouting model v3",
   "type": "object",
-  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "resultsRange", "scheduleEvents", "scheduleResearch", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
+  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "resultsRange", "resultsRefresh", "scheduleEvents", "scheduleResearch", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
   "properties": {
-    "schemaVersion": {"const": 2},
+    "schemaVersion": {"const": 3},
     "asOf": {"type": "string", "format": "date-time"},
     "retrievedAt": {"type": "string", "format": "date-time"},
     "year": {"const": 2026},
     "months": {"const": [10, 11, 12]},
     "resultsRange": {"const": {"startDate": "2026-10-01", "endDate": "2027-01-31"}},
+    "resultsRefresh": {
+      "type": "object", "required": ["checkedThrough", "pendingEvents", "schoolAttempts"],
+      "properties": {
+        "checkedThrough": {"type": "string", "format": "date-time"},
+        "pendingEvents": {"type": "array", "items": {"$ref": "#/$defs/pendingEvent"}},
+        "schoolAttempts": {"type": "array", "items": {
+          "type": "object", "required": ["schoolId", "status", "attemptedAt", "reason", "sources"],
+          "properties": {
+            "schoolId": {"type": "string", "pattern": "^varsity:[0-9]+$"},
+            "status": {"enum": ["retained", "resolved", "unresolved"]},
+            "attemptedAt": {"anyOf": [{"type": "null"}, {"type": "string", "format": "date-time"}]},
+            "reason": {"$ref": "#/$defs/text"},
+            "sources": {"type": "array", "items": {"$ref": "#/$defs/url"}}
+          }
+        }}
+      }
+    },
     "scheduleEvents": {"type": "array", "items": {"$ref": "#/$defs/scheduleEvent"}},
     "scheduleResearch": {
       "type": "object",
@@ -63,6 +80,18 @@
     "score": {"type": ["number", "null"]},
     "count": {"type": "integer", "minimum": 0},
     "size": {"enum": ["DI", "DII", null]},
+    "pendingEvent": {
+      "type": "object",
+      "required": ["id", "name", "date", "endDate", "location", "url", "source", "status", "divisions", "entries", "issues"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9]+$"}, "name": {"$ref": "#/$defs/text"},
+        "date": {"type": "string", "format": "date"}, "endDate": {"type": "string", "format": "date"},
+        "location": {"type": "string"}, "url": {"$ref": "#/$defs/url"}, "source": {"$ref": "#/$defs/url"},
+        "status": {"enum": ["in-progress", "awaiting-results"]},
+        "divisions": {"type": "null"}, "entries": {"type": "null"},
+        "issues": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}
+      }
+    },
     "scheduleEvent": {
       "type": "object",
       "required": ["id", "name", "date", "endDate", "city", "state", "location", "source", "status", "entries", "divisions", "resultsEventId", "lastSeenAt"],

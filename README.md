@@ -4,7 +4,7 @@ Cumberland Valley red/black/white explorer of official 2026 UCA regional Small
 Varsity standings, curated school evidence and previous 2026 championships.
 Original snapshot: **29 events, 472 entries, 335 distinct Varsity programs**.
 Published refresh: **31 results events, 507 entries, 362 programs**. The separate
-official December 2026–January 2027 schedule is included in JSON contract v2.
+official December 2026–January 2027 schedule is retained in JSON contract v3.
 
 `index.html` loads `data/scouting.json` by relative URL and validates it against
 `data/scouting.schema.json` before rendering. Replace valid JSON and reload:
@@ -13,7 +13,8 @@ has an explicit status/error; no stale fallback. Source links remain authoritati
 
 ## Local preview and refresh
 
-Requires Python 3.12+ and Node 22+:
+Requires Python 3.12+ and Node 22+ on macOS/Linux (the local writer lock uses
+`flock`; GitHub Actions uses Ubuntu):
 
 ```sh
 python3 -m venv .venv
@@ -27,23 +28,68 @@ Open `http://127.0.0.1:8080/`. Fetching local JSON through `file://` is not
 supported; use HTTP. Stop the server with Ctrl-C.
 
 ```sh
-python scripts/refresh.py --check-live  # bounded, non-writing live source check
-python scripts/refresh.py               # collect, reconcile, validate, atomic replace
+python scripts/refresh.py --check-live  # non-writing incremental source check
+python scripts/refresh.py               # new/pending events and new programs only
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-The results collector searches both catalog queries, paginates with a safety bound and
-follows complete-results links. Unexpected pagination/layouts fail rather than
-publishing previews. Network/parser/validation failures leave the good JSON
-unchanged and fail Actions. Automatic refresh rejects disappearing old event or
-row IDs, including legitimate source corrections requiring human review.
+The default refresh is **incremental**. Both paginated catalog queries discover
+metadata, but complete event IDs and all their original rows are skipped and
+preserved exactly. `resultsRefresh.checkedThrough` is the successful results
+cutoff, seeded from the verified December 5, 2026 collection—not an unrelated
+research or schedule timestamp. Newly elapsed events whose Eastern end date
+overlaps that cutoff are fetched. End dates are inclusive: a competition is
+eligible after its final Eastern calendar day, including multi-day events that
+started before the cutoff.
 
-School reconciliation uses only Varsity program IDs, retains historical
-identity/enrollment/PIAA evidence and source years, and updates regional UCA
-labels. New programs are honest unknowns, with conservative possible Nationals
-matches, not guessed cities/classes. Championships remain January/February 2026
-and use the complete retained audit; the refresh does not fetch/recertify NCES or
-PIAA evidence or roll the historical season. See [the JSON contract](data/CONTRACT.md).
+Discovered events still in progress or awaiting published standings persist in
+`pendingEvents` and retry even if they disappear from the catalog. Retained
+scheduled events also retry unique title/date matching when results appear.
+Missing division filters or empty selected standings mean **awaiting results**,
+not nonparticipation. Complete-results links are followed, never three-row
+previews. HTTP/parser/pagination/enrichment/validation failures leave both the
+good JSON and its checkpoint untouched. A no-op leaves JSON byte-for-byte
+unchanged, including the older cutoff; complete IDs still prevent re-fetching.
+Local writers serialize using `data/.refresh.lock`, and an external edit aborts
+replacement rather than being overwritten.
+
+School reconciliation uses only Varsity program IDs. Existing school identity,
+enrollment, PIAA evidence, candidates, citations and championship records remain
+unchanged; only regional UCA reports/review may change with added rows.
+**Only new IDs are researched.** `data/school-lookup.json.gz` is a frozen, compact
+lookup from the already-researched NCES public 2024–2025, PSS private 2023–2024,
+and PIAA 2026–2028 caches, including reviewed aliases. It avoids repeated nationwide
+downloads and is not deployed to Pages. Unique public-school candidates receive
+one targeted 2024 directory request and four grade 9–12 requests through the
+Urban Institute's NCES API. Unique private candidates reuse retained per-grade
+PSS counts and check only their NCES locator. PA candidates reuse cached official
+Competitive Spirit/profile evidence; only missing needed profiles are fetched.
+
+Duplicate names/IDs remain distinct and unresolved; no city/class is guessed.
+Absent records or suppressed grades are explicitly unknown/partial; network and
+malformed-response failures abort publication. `schoolAttempts` records retained
+or resolved/unresolved attempts, actual retrieval dates and citations; unresolved
+new IDs are not researched repeatedly. The dated lookup can miss newer schools,
+and the PIAA server may deny a targeted profile request; that denial is a failure,
+not evidence of absence. Historical UCA estimates are not registration confirmations.
+Championships use the fixed January/February 2026 audit without source re-fetch;
+new name-only Nationals matches remain possible. See [the JSON contract](data/CONTRACT.md).
+
+Deliberate manual operations (never scheduled):
+
+```sh
+python scripts/refresh.py --backfill --check-live  # missing older IDs, not complete tables
+python scripts/refresh.py --backfill
+python scripts/refresh.py --research-school varsity:12345 --check-live
+python scripts/refresh.py --research-school varsity:12345
+```
+
+Research retry accepts only one existing unresolved, non-overridden ID and does
+not fetch results/schedule or advance the results cutoff. For corrections to
+complete historical tables or updated reviewed identities, prepare a reviewed
+replacement JSON/override and use the validation instructions below. Events
+entirely absent from both catalogs and retained schedule cannot be discovered;
+late first-listed events older than the cutoff need explicit `--backfill`.
 
 ### Scheduled regionals and Springfield
 
@@ -59,11 +105,11 @@ within the published public catalog, not a guarantee about unpublished events.
 
 Scheduled inventory is separate from standings counts, filters and CSV. Future
 events have null team/division/entry availability, not zero inferred entrants.
-After the date passes, refresh changes them to awaiting published results or
-links a unique matching results event by normalized title/date. Events removed
-from the catalog retain a visible "no longer listed — verify" state rather than
-silently disappearing. HTTP, pagination or parser failures abort the entire
-refresh. The results scope retains October–December 2026 and additionally permits
+After the end date passes, refresh changes them to awaiting published results or
+links a unique matching results event by normalized title/date. **Weekly refresh
+does not re-query the schedule catalog** or change its verified source date;
+the inventory and any existing "no longer listed — verify" evidence are retained.
+The results scope retains October–December 2026 and additionally permits
 January 2027 UCA Regionals as results become available; 2026 championships do not
 move to another year.
 
@@ -97,9 +143,9 @@ Use Actions → **Refresh regional results** → **Run workflow** for manual ref
 The results scope deliberately remains October 2026–January 2027 after New Year;
 the separate schedule range remains December 2026–January 2027.
 
-Successful refreshes commit only validated JSON to `main` and explicitly call
+Changed successful refreshes commit only validated JSON to `main` and explicitly call
 the Pages workflow (GitHub token pushes do not trigger another push workflow).
-An error does not commit or deploy a candidate. The prior good page remains
+No-op runs skip both commits and deployment. An error does not commit or deploy a candidate. The prior good page remains
 published. Concurrent remote changes reject the push instead of overwriting them.
 
 Publishing setup:

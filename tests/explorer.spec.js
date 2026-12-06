@@ -171,6 +171,28 @@ test('scheduled events remain separate from standings and are reachable on mobil
   await expect(page.locator('#schedule-body tr').first()).toContainText('Results collected');
 });
 
+test('incremental pending availability is visible without invented standings or scores', async ({page}) => {
+  const candidate = structuredClone(initial);
+  candidate.resultsRefresh.pendingEvents.push({
+    ...initial.events[0], id: '55555', name: '2026 UCA Pending Test Regional',
+    date: '2026-12-04', endDate: '2026-12-04', status: 'awaiting-results',
+    entries: null, divisions: null, issues: ['Selected standings are not yet published.'],
+  });
+  await page.route('**/data/scouting.json', route => route.fulfill({json: candidate}));
+  await ready(page);
+  await expect(page.locator('#totals')).toContainText(`${initial.rows.length}`);
+  await page.locator('#tab-coverage').click();
+  const pending = page.locator('#coverage-body tr').last();
+  await expect(pending).toContainText('Pending Test Regional');
+  await expect(pending).toContainText('Awaiting results');
+  await expect(pending).toContainText('not yet published');
+  await expect(pending.locator('td.num')).toHaveText('—');
+  await expect(page.locator('#collection-details')).toContainText('1 discovered events pending');
+  candidate.resultsRefresh.pendingEvents[0].entries = 0;
+  await page.reload();
+  await expect(page.locator('#data-status')).toContainText('Unable to load scouting data');
+});
+
 test('native championship dialog retains records, backdrop/Escape and exact row focus', async ({page}) => {
   await ready(page);
   await cv(page);

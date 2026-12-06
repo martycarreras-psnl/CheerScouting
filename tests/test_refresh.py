@@ -1,9 +1,11 @@
 import copy
+import concurrent.futures
 import datetime as dt
 import json
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_results as collector
 import refresh
 import collect_schedule as schedule
+import research_schools as research
 
 
 class ModelTests(unittest.TestCase):
@@ -113,7 +116,7 @@ class ModelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lost previously"):
             refresh.reconcile(self.data, regional, self.audit)
         original = refresh.DATA.read_bytes()
-        with patch.object(sys, "argv", ["refresh.py"]), patch.object(schedule, "collect", return_value=(self.data["scheduleEvents"], self.data["scheduleResearch"])), patch.object(collector, "collect", side_effect=TimeoutError("source unavailable")):
+        with patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "collect_incremental", side_effect=TimeoutError("source unavailable")):
             with self.assertRaises(TimeoutError):
                 refresh.main()
         self.assertEqual(refresh.DATA.read_bytes(), original)
@@ -181,6 +184,19 @@ class CollectorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no qualifying"):
                 collector.collect()
         self.assertLess(abs((dt.datetime.now(collector.EASTERN) - collector.AS_OF).total_seconds()), 10)
+
+    def test_empty_selected_standings_are_pending_not_nonparticipation_and_parser_failure_is_error(self):
+        overview = {"container": {"filters": {"filters": [{"id": "filter-division", "options": [{"title": "Small Varsity"}]}]}}}
+        summary = {"container": {"content": {"items": [
+            {"type": "title-with-action", "title": "Small Varsity Finals"}, {"type": "table", "rows": []},
+        ]}}}
+        with patch.object(collector, "get", side_effect=[overview, summary]):
+            event, rows = collector.collect_event(self.event())
+        self.assertEqual(event["status"], "unavailable")
+        self.assertEqual(rows, [])
+        with patch.object(collector, "get", return_value={"wrong": "shape"}):
+            event, _ = collector.collect_event(self.event())
+        self.assertEqual(event["status"], "error")
 
     def test_catalog_pagination_filters_and_shared_brand_titles(self):
         def card(i, title, date):
@@ -281,10 +297,307 @@ class ScheduleTests(unittest.TestCase):
 
     def test_schedule_network_failure_keeps_published_json(self):
         original = refresh.DATA.read_bytes()
-        with patch.object(sys, "argv", ["refresh.py"]), patch.object(schedule, "request_page", side_effect=TimeoutError("schedule unavailable")):
+        with patch.object(schedule, "request_page", side_effect=TimeoutError("schedule unavailable")):
             with self.assertRaises(TimeoutError):
-                refresh.main()
+                schedule.collect()
         self.assertEqual(refresh.DATA.read_bytes(), original)
+
+
+class IncrementalTests(unittest.TestCase):
+    def setUp(self):
+        self.data = refresh.read(refresh.DATA)
+        self.data["resultsRefresh"]["checkedThrough"] = "2026-12-03T20:00:00-05:00"
+        self.as_of = dt.datetime(2026, 12, 5, 12, tzinfo=collector.EASTERN)
+        self.audit = refresh.read(refresh.AUDIT)
+
+    def event(self, event_id="55555", date="2026-12-04", end=None):
+        return {
+            "id": event_id, "name": "2026 UCA Test Regional", "date": date, "endDate": end or date,
+            "location": "Test arena", "url": f"https://tv.varsity.com/events/{event_id}",
+            "source": f"https://tv.varsity.com/events/{event_id}/results",
+            "status": "pending", "entries": 0, "divisions": [], "issues": [],
+        }
+
+    def collect(self, event, program=None, team=None):
+        row = copy.deepcopy(self.data["rows"][0])
+        program = program or row["schoolId"].split(":")[1]
+        row.update(eventId=event["id"], id=f"{event['id']}:Small Varsity:Finals:row-0-{program}",
+                   schoolId="varsity:" + program, team=team or row["team"])
+        event.update(status="collected", entries=1, divisions=[row["division"]])
+        return event, [row]
+
+    def index(self, pa=False):
+        source = {"id": "nces:420000000001", "ncesId": "420000000001", "name": "Test Academy High School",
+                  "city": "Test Town", "state": "PA" if pa else "NC", "kind": "public",
+                  "year": "2024–2025", "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420000000001"}
+        piaa = {"piaaId": "12345", "name": source["name"], "classification": "AAA", "femaleEnrollment": 400,
+                "district": 1, "classificationSeason": "2026–2027 / 2027–2028",
+                "classSource": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=1",
+                "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=12345"}
+        profile = {"piaaId": "12345", "name": source["name"], "city": source["city"], "classification": "AAA",
+                   "femaleEnrollment": 400, "enrollmentDate": "Monday, October 13, 2025"}
+        return {"version": 1, "schools": [source], "aliases": {}, "piaa": [piaa], "piaaProfiles": [profile]}
+
+    def school_response(self, url):
+        source = self.index()["schools"][0]
+        row = {"ncessch": source["ncesId"], "year": 2024}
+        if "directory" in url:
+            row.update(school_name=source["name"], city_location=source["city"], state_location=source["state"],
+                       lowest_grade_offered=9, highest_grade_offered=12)
+        else:
+            row.update(grade=int(url.split("grade-")[1].split("/")[0]), race=99, sex=99, enrollment=400)
+        return {"results": [row], "count": 1, "next": None}
+
+    def test_only_new_and_pending_ids_fetch_old_tables_and_schools_never_fetch(self):
+        late = self.event("55556", date="2026-11-30")
+        late.update(status="awaiting-results", entries=None, divisions=None, issues=["Not yet published."])
+        self.data["resultsRefresh"]["pendingEvents"] = [late]
+        inventory = {e["id"]: e for e in copy.deepcopy(self.data["events"])}
+        inventory["55555"] = self.event()
+        with patch.object(collector, "discover", return_value=inventory), patch.object(collector, "collect_event", side_effect=self.collect) as tables, patch.object(research, "get_json") as schools, patch.object(research, "get_profile") as profiles, patch.object(schedule, "request_page") as scheduled:
+            result = refresh.incremental(self.data, self.as_of)
+        self.assertEqual({call.args[0]["id"] for call in tables.call_args_list}, {"55555", "55556"})
+        schools.assert_not_called()
+        profiles.assert_not_called()
+        scheduled.assert_not_called()
+        self.assertEqual(result["rows"][:len(self.data["rows"])], self.data["rows"])
+        self.assertEqual(result["events"][:len(self.data["events"])], self.data["events"])
+        self.assertEqual(result["scheduleResearch"], self.data["scheduleResearch"])
+        self.assertEqual(result["schools"], refresh.reconcile(self.data, result, self.audit)["schools"])
+        for old in self.data["schools"]:
+            new = next(s for s in result["schools"] if s["id"] == old["id"])
+            self.assertEqual({k:v for k,v in old.items() if k != "uca"}, {k:v for k,v in new.items() if k != "uca"})
+        refresh.validate(result)
+
+    def test_eastern_end_date_overlap_and_no_ongoing_event_tables(self):
+        inventory = {
+            "55555": self.event(date="2026-12-01", end="2026-12-04"),
+            "55556": self.event("55556", date="2026-12-03", end="2026-12-03"),
+            "55557": self.event("55557", date="2026-12-05", end="2026-12-06"),
+            "55558": self.event("55558", date="2026-12-01", end="2026-12-02"),
+        }
+        with patch.object(collector, "discover", return_value=inventory), patch.object(collector, "collect_event", side_effect=self.collect) as tables:
+            delta = collector.collect_incremental(self.data, self.as_of)
+        self.assertEqual({call.args[0]["id"] for call in tables.call_args_list}, {"55555", "55556"})
+        self.assertEqual(delta["pendingEvents"][0]["id"], "55557")
+        self.assertEqual(delta["pendingEvents"][0]["status"], "in-progress")
+        # 01:00 UTC December 5 is still December 4 in Eastern: no Dec 4 tables.
+        with patch.object(collector, "discover", return_value={"55555": self.event()}), patch.object(collector, "collect_event") as tables:
+            delta = collector.collect_incremental(self.data, dt.datetime(2026, 12, 5, 1, tzinfo=dt.timezone.utc))
+        tables.assert_not_called()
+        self.assertEqual(delta["pendingEvents"][0]["status"], "in-progress")
+
+    def test_late_posting_retries_even_if_id_disappears_from_catalog_and_noop_is_stable(self):
+        def unavailable(event):
+            event.update(status="unavailable", issues=["Results page has no structured division filters."])
+            return event, []
+        inventory = {"55555": self.event()}
+        with patch.object(collector, "discover", return_value=inventory), patch.object(collector, "collect_event", side_effect=unavailable):
+            first = refresh.incremental(self.data, self.as_of)
+            second = refresh.incremental(first, self.as_of + dt.timedelta(hours=1))
+        self.assertEqual(first, second)
+        self.assertEqual(first["resultsRefresh"]["checkedThrough"], self.as_of.isoformat())
+        self.assertIsNone(first["resultsRefresh"]["pendingEvents"][0]["entries"])
+        with patch.object(collector, "discover", return_value={e["id"]: e for e in self.data["events"]}), patch.object(collector, "collect_event", side_effect=self.collect) as tables:
+            posted = refresh.incremental(first, self.as_of + dt.timedelta(hours=2))
+        self.assertEqual(tables.call_count, 1)
+        self.assertEqual(posted["resultsRefresh"]["pendingEvents"], [])
+        self.assertEqual(len(posted["rows"]), len(self.data["rows"]) + 1)
+        with patch.object(collector, "discover", return_value=inventory), patch.object(collector, "collect_event") as tables:
+            again = refresh.incremental(posted, self.as_of + dt.timedelta(hours=3))
+        tables.assert_not_called()
+        self.assertEqual(again, posted)
+        refresh.validate(posted)
+
+    def test_successful_noop_preserves_bytes_watermark_and_no_external_school_or_schedule_calls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data_path = Path(directory) / "scouting.json"
+            data_path.write_bytes(refresh.DATA.read_bytes())
+            original = data_path.read_bytes()
+            with patch.object(refresh, "DATA", data_path), patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "discover", return_value={e["id"]: e for e in self.data["events"]}), patch.object(collector, "collect_event") as tables, patch.object(research, "load_index") as index, patch.object(schedule, "collect") as schedule_fetch:
+                refresh.main()
+                refresh.main()
+            tables.assert_not_called()
+            index.assert_not_called()
+            schedule_fetch.assert_not_called()
+            self.assertEqual(data_path.read_bytes(), original)
+
+    def test_retained_schedule_transitions_without_source_refresh_and_links_new_results(self):
+        self.data["scheduleResearch"]["asOf"] = "2026-12-03T20:00:00-05:00"
+        for event in self.data["scheduleEvents"]:
+            event["lastSeenAt"] = self.data["scheduleResearch"]["asOf"]
+        scheduled = self.data["scheduleEvents"][0]
+        scheduled.update(date="2026-12-04", endDate="2026-12-04")
+        with patch.object(collector, "discover", return_value={e["id"]: e for e in self.data["events"]}), patch.object(schedule, "request_page") as schedule_source, patch.object(collector, "collect_event") as tables:
+            waiting = refresh.incremental(self.data, self.as_of)
+        schedule_source.assert_not_called()
+        tables.assert_not_called()
+        self.assertEqual(waiting["scheduleEvents"][0]["status"], "awaiting-results")
+        self.assertEqual(waiting["scheduleResearch"], self.data["scheduleResearch"])
+        self.assertEqual(waiting["scheduleEvents"][0]["lastSeenAt"], scheduled["lastSeenAt"])
+        refresh.validate(waiting)
+        event = self.event()
+        event["name"] = "2026 " + scheduled["name"]
+        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=self.collect):
+            linked = refresh.incremental(waiting, self.as_of + dt.timedelta(hours=1))
+        self.assertEqual(linked["scheduleEvents"][0]["status"], "collected")
+        self.assertEqual(linked["scheduleEvents"][0]["resultsEventId"], event["id"])
+        self.assertEqual(linked["scheduleResearch"], self.data["scheduleResearch"])
+        refresh.validate(linked)
+
+    def test_new_program_enriched_once_targeted_only_and_retained_on_next_run(self):
+        event = self.event()
+        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e: self.collect(e, "999999999", "Test Academy High School")), patch.object(research, "load_index", return_value=self.index()), patch.object(research, "get_json", side_effect=self.school_response) as sources:
+            result = refresh.incremental(self.data, self.as_of)
+            again = refresh.incremental(result, self.as_of + dt.timedelta(hours=1))
+        self.assertEqual(sources.call_count, 5)
+        self.assertTrue(all("ncessch_num=420000000001" in call.args[0] for call in sources.call_args_list))
+        self.assertEqual(result, again)
+        school = next(s for s in result["schools"] if s["id"] == "varsity:999999999")
+        self.assertEqual(school["enrollment"]["total"], 1600)
+        self.assertEqual(school["enrollment"]["year"], "2024–2025")
+        self.assertEqual(school["uca"]["estimatedDivision"], "DI")
+        self.assertEqual(school["piaa"]["status"], "outside-pa")
+        self.assertEqual(len(school["enrollment"]["gradeSources"]), 4)
+        self.assertEqual(result["resultsRefresh"]["schoolAttempts"][-1]["status"], "resolved")
+        self.assertEqual(next(s for s in result["schools"] if s["id"] == "varsity:110035"), next(s for s in self.data["schools"] if s["id"] == "varsity:110035"))
+        refresh.validate(result)
+
+    def test_unresolved_duplicate_ids_are_attempted_once_without_name_merges(self):
+        name = self.data["schools"][0]["name"]
+        event = self.event()
+        with patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=lambda e: self.collect(e, "999999999", name)), patch.object(research, "get_json") as sources:
+            result = refresh.incremental(self.data, self.as_of)
+            again = refresh.incremental(result, self.as_of + dt.timedelta(hours=1))
+        sources.assert_not_called()
+        self.assertEqual(result, again)
+        school = next(s for s in result["schools"] if s["id"] == "varsity:999999999")
+        self.assertEqual(school["identityStatus"], "unresolved")
+        self.assertIsNone(school["enrollment"])
+        self.assertEqual(result["resultsRefresh"]["schoolAttempts"][-1]["status"], "unresolved")
+        self.assertTrue(school["candidates"])
+        refresh.validate(result)
+        self.assertNotEqual(research.normalize("Freedom High School"), research.normalize("Freedom Area High School"))
+
+    def test_fetch_and_enrichment_failures_leave_bytes_and_checkpoint_unchanged(self):
+        for kind in ("results", "school"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                data_path = Path(directory) / "scouting.json"
+                data_path.write_text(json.dumps(self.data))
+                original = data_path.read_bytes()
+                event = self.event()
+                collect = (lambda e: (_ for _ in ()).throw(TimeoutError("results failed"))) if kind == "results" else (lambda e: self.collect(e, "999999999", "Test Academy High School"))
+                with patch.object(refresh, "DATA", data_path), patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "discover", return_value={event["id"]: event}), patch.object(collector, "collect_event", side_effect=collect), patch.object(research, "load_index", return_value=self.index()), patch.object(research, "get_json", side_effect=TimeoutError("NCES failed")):
+                    with self.assertRaises(TimeoutError):
+                        refresh.main()
+                self.assertEqual(data_path.read_bytes(), original)
+
+    def test_concurrent_external_edit_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scouting.json"
+            original = refresh.DATA.read_bytes()
+            path.write_bytes(original + b" ")
+            with self.assertRaisesRegex(ValueError, "concurrent"):
+                refresh.atomic_replace(path, self.data, expected=original)
+            self.assertEqual(path.read_bytes(), original + b" ")
+            self.assertEqual([p.name for p in Path(directory).iterdir()], ["scouting.json"])
+
+    def test_local_writer_lock_serializes_independent_invocations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scouting.json"
+            attempted, acquired = threading.Event(), threading.Event()
+            def writer():
+                attempted.set()
+                with refresh.refresh_lock(path):
+                    acquired.set()
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+                with refresh.refresh_lock(path):
+                    future = executor.submit(writer)
+                    self.assertTrue(attempted.wait(timeout=5))
+                    self.assertFalse(acquired.wait(timeout=0.1))
+                future.result(timeout=5)
+            self.assertTrue(acquired.is_set())
+
+    def test_manual_backfill_only_missing_ids_and_manual_research_never_advances_results_checkpoint(self):
+        old = self.event(date="2026-11-01")
+        inventory = {old["id"]: old, **{e["id"]: e for e in self.data["events"]}}
+        with patch.object(collector, "discover", return_value=inventory), patch.object(collector, "collect_event", side_effect=self.collect) as tables:
+            self.assertEqual(collector.collect_incremental(self.data, self.as_of)["events"], [])
+            delta = collector.collect_incremental(self.data, self.as_of, backfill=True)
+        self.assertEqual(tables.call_count, 1)
+        self.assertEqual(delta["events"][0]["id"], old["id"])
+        unresolved = next(s for s in self.data["schools"] if s["identityStatus"] == "unresolved")
+        with patch.object(research, "enrich", return_value=(unresolved, "Explicit unresolved retry.", [])):
+            retried = refresh.retry_school(self.data, unresolved["id"])
+        self.assertEqual(retried["resultsRefresh"]["checkedThrough"], self.data["resultsRefresh"]["checkedThrough"])
+        refresh.validate(retried)
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            refresh.retry_school(self.data, "varsity:110035")
+
+    def test_missing_evidence_is_unknown_but_truncated_wrong_id_and_bad_grade_fail(self):
+        school = refresh.unknown_school("999999999", "Test Academy High School", self.audit)
+        with patch.object(research, "get_json", return_value={"results": [], "count": 0, "next": None}):
+            result, reason, sources = research.enrich(school, self.index(), self.audit)
+        self.assertIsNone(result["enrollment"])
+        self.assertIn("no 2024", reason)
+        for payload in [
+            {"results": [], "count": 1, "next": None},
+            {"results": [{"ncessch": "wrong", "year": 2024}], "count": 1, "next": None},
+            {"results": [], "count": 0, "next": "https://example.com/next"},
+        ]:
+            with patch.object(research, "get_json", return_value=payload):
+                with self.assertRaises(ValueError):
+                    research.enrich(school, self.index(), self.audit)
+        def missing_grade(url):
+            return {"results": [], "count": 0, "next": None} if "grade-10" in url else self.school_response(url)
+        with patch.object(research, "get_json", side_effect=missing_grade):
+            result, _, _ = research.enrich(school, self.index(), self.audit)
+        self.assertFalse(result["enrollment"]["complete"])
+        self.assertIsNone(result["uca"]["estimatedDivision"])
+        def wrong_value(url):
+            result = self.school_response(url)
+            if "grade-" in url:
+                result["results"][0]["enrollment"] = "400"
+            return result
+        with patch.object(research, "get_json", side_effect=wrong_value), self.assertRaisesRegex(ValueError, "integer"):
+            research.enrich(school, self.index(), self.audit)
+
+    def test_official_piaa_uses_cached_profile_and_fixed_audit_without_network_refetch(self):
+        source = self.index(pa=True)["schools"][0]
+        with patch.object(research, "get_profile") as profiles:
+            piaa, sources = research.piaa_for(source, self.index(pa=True))
+        profiles.assert_not_called()
+        self.assertEqual(piaa["classification"], "3A")
+        self.assertEqual(piaa["femaleEnrollment"], 400)
+        self.assertEqual(len(sources), 2)
+        index = self.index(pa=True)
+        index["piaaProfiles"] = []
+        with patch.object(research, "get_profile", side_effect=TimeoutError("PIAA unavailable")):
+            with self.assertRaises(TimeoutError):
+                research.piaa_for(source, index)
+        # This row/label shape is from the inspected official Springfield profile.
+        html = "<h1>Test Academy High School</h1><p>Test Town PA</p><p>Female Enrollment 400</p><table><tr><td>Girls Competitive Spirit</td><td>AAA</td><td></td></tr></table>"
+        with patch.object(research, "get_profile", return_value=html):
+            piaa, _ = research.piaa_for(source, index)
+        self.assertEqual(piaa["classification"], "3A")
+        with patch.object(research, "get_profile", return_value=html.replace("AAA", "AA")), self.assertRaisesRegex(ValueError, "Spirit class"):
+            research.piaa_for(source, index)
+        self.assertEqual(research.normalize("Abington Senior High School"), research.normalize("Abington SHS"))
+
+    def test_pending_schema_rejects_fabricated_entries_complete_ids_and_future_checkpoint(self):
+        for mutation in ("entries", "complete", "checkpoint"):
+            candidate = copy.deepcopy(self.data)
+            event = self.event(date="2026-12-02")
+            event.update(status="awaiting-results", entries=None, divisions=None, issues=["Pending."])
+            candidate["resultsRefresh"]["pendingEvents"] = [event]
+            if mutation == "entries":
+                event["entries"] = 0
+            elif mutation == "complete":
+                event["id"] = candidate["events"][0]["id"]
+            else:
+                candidate["resultsRefresh"]["checkedThrough"] = "2027-01-01T12:00:00-05:00"
+            with self.subTest(mutation=mutation), self.assertRaises(Exception):
+                refresh.validate(candidate)
 
 
 if __name__ == "__main__":

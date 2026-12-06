@@ -1,4 +1,5 @@
 import concurrent.futures
+import copy
 import datetime as dt
 import json
 import math
@@ -81,13 +82,15 @@ def discover(search):
             start = dt.datetime.fromisoformat(raw_start).astimezone(EASTERN)
             dates.append(start)
             title = card["title"]
-            if not (RESULTS_RANGE["startDate"] <= start.date().isoformat() <= RESULTS_RANGE["endDate"] and start <= AS_OF):
+            if not (RESULTS_RANGE["startDate"] <= start.date().isoformat() <= RESULTS_RANGE["endDate"] and start.date() <= AS_OF.date()):
                 continue
             if not (re.search(r"\bUCA\b", title, re.I) and re.search(r"\bRegional\b", title, re.I)):
                 continue
             action = card["action"]
             eid = str(action["analytics"]["nodeId"])
             end = dt.datetime.fromisoformat(card["label1Parts"]["endDateTime"]).astimezone(EASTERN)
+            if end < start:
+                raise ValueError("Catalog end precedes start: " + title)
             found[eid] = {
                 "id": eid, "name": title, "date": start.date().isoformat(),
                 "endDate": end.date().isoformat(), "location": card.get("subtitle1") or "",
@@ -149,10 +152,17 @@ def collect_event(event):
             event["status"] = "unavailable"
             event["issues"].append("Results page has no structured division filters.")
             return event, rows
+        division_filters = [field for field in filters["filters"] if field.get("id") == "filter-division"]
+        if len(division_filters) != 1 or not isinstance(division_filters[0].get("options"), list):
+            raise ValueError("Unexpected structured division inventory")
+        options = division_filters[0]["options"]
+        if not options:
+            event["status"] = "unavailable"
+            event["issues"].append("Division inventory is not yet published.")
+            return event, rows
         choices = [
             option["title"]
-            for field in filters["filters"] if field.get("id") == "filter-division"
-            for option in field.get("options", [])
+            for option in options
             if "small" in option["title"].lower()
             and "varsity" in option["title"].lower()
             and "junior" not in option["title"].lower()
@@ -191,6 +201,10 @@ def collect_event(event):
                         raise ValueError("Unexpected results layout: " + title)
                     tables = [items[index + 1]]
                 for table in tables:
+                    if not table["rows"]:
+                        event.update(status="unavailable", entries=0)
+                        event["issues"].append("Selected division standings are not yet published.")
+                        return event, []
                     rows.extend(parse_rows(table, event, division, round_name, source))
             if not groups:
                 raise ValueError("Selected division returned no results groups: " + division)
@@ -265,6 +279,67 @@ def collect(pending_schedule=()):
     }
     print(f"Collected {len(events)} events, {len(rows)} entries; {request_count} requests; {time.monotonic()-started:.1f}s", flush=True)
     return payload
+
+
+def collect_incremental(previous, as_of=None, backfill=False):
+    """Discover metadata, but request tables only for new elapsed or pending IDs."""
+    global AS_OF, request_count
+    AS_OF = as_of or dt.datetime.now(EASTERN)
+    AS_OF = AS_OF.astimezone(EASTERN)
+    request_count = 0
+    checkpoint = previous["resultsRefresh"]
+    through = dt.datetime.fromisoformat(checkpoint["checkedThrough"]).astimezone(EASTERN)
+    if AS_OF < through:
+        raise ValueError("Current cutoff precedes successful results checkpoint")
+    inventory = discover("UCA Regional")
+    cross_check = discover("Regional")
+    for event_id in inventory.keys() & cross_check.keys():
+        if inventory[event_id] != cross_check[event_id]:
+            raise ValueError("Catalog queries disagree on event metadata")
+    inventory.update(cross_check)
+    if not inventory:
+        raise ValueError("Catalog returned no qualifying events; refusing incomplete discovery")
+    known = {event["id"] for event in previous["events"]}
+    pending = {event["id"]: copy.deepcopy(event) for event in checkpoint["pendingEvents"]}
+    scheduled_keys = {
+        (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"])
+        for event in previous["scheduleEvents"] if not event["resultsEventId"]
+    }
+    selected = {}
+    for event_id, event in (pending | inventory).items():
+        if event_id in known:
+            continue
+        event_key = (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"])
+        if event_id in pending or backfill or event["endDate"] >= through.date().isoformat() or event_key in scheduled_keys:
+            if event["date"] <= AS_OF.date().isoformat():
+                selected[event_id] = copy.deepcopy(event)
+    events, rows = [], []
+    for event_id, event in sorted(selected.items()):
+        # End dates are inclusive Eastern calendar days. Wait until the whole
+        # event has elapsed; overlap with the checkpoint catches multi-day events.
+        if event["endDate"] >= AS_OF.date().isoformat():
+            event.update(status="in-progress", entries=None, divisions=None,
+                         issues=["Event has not ended; results will be checked after its end date."])
+            pending[event_id] = event
+            continue
+        event.update(status="pending", entries=0, divisions=[], issues=[])
+        event, entries = collect_event(event)
+        if event["status"] == "error":
+            raise ValueError("Incremental event failed: " + "; ".join(event["issues"]))
+        if event["status"] == "unavailable":
+            event.update(status="awaiting-results", entries=None, divisions=None)
+            pending[event_id] = event
+        else:
+            events.append(event)
+            rows.extend(entries)
+            pending.pop(event_id, None)
+    print(f"Incremental: {len(inventory)} catalog IDs; {len(events)} newly completed; "
+          f"{len(pending)} pending; {request_count} source requests.", flush=True)
+    return {
+        "events": events, "rows": rows,
+        "pendingEvents": sorted(pending.values(), key=lambda event: (event["date"], event["id"])),
+        "asOf": AS_OF.isoformat(),
+    }
 
 
 if __name__ == "__main__":

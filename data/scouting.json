@@ -8699,7 +8699,7 @@
     "Coverage stops at December 05, 2026 Eastern; future competitions and events absent from the source catalog are not included.",
     "Team identity uses the exact program name supplied by Varsity. Team aliases are not automatically merged."
   ],
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "scheduleEvents": [
     {
       "id": "myvarsity:7361",
@@ -42341,5 +42341,2545 @@
       },
       "pastPiaa": null
     }
-  ]
+  ],
+  "resultsRefresh": {
+    "checkedThrough": "2026-12-05T22:14:46.129363-05:00",
+    "pendingEvents": [],
+    "schoolAttempts": [
+      {
+        "schoolId": "varsity:4128",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:44",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:52",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:57",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:60",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:224",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11632",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:4851",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:770",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:842",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11767",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11802",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11888",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11936",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11944",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11953",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:8502",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:8760",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:8829",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:5267",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:12205",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:12292",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:12630",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:9188",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:9237",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:9365",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:6079",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:9479",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:6358",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:2236",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:2297",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:13185",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:10032",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:10126",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:2721",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:13989",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14002",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14105",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:10484",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:10508",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:7172",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:7320",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:3023",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14170",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14467",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:10945",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:11174",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:18835",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:19126",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:3595",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14907",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:14933",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:22496",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:22785",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:22904",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:19362",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:19684",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:15348",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:15361",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:15379",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:26446",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:23192",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:23250",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:23256",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:19757",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:20107",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:15544",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:26753",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:26888",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:15990",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:16231",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:27158",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:20669",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:20749",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:16746",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:16764",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:21229",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:17039",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:17167",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:17228",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:28156",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:28216",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:21780",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:17480",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:28567",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:34016",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:25262",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:22295",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29245",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29415",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:25755",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:26045",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:18345",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:18513",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:18540",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29519",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29656",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29822",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29831",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:29841",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:30063",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:41399",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:41502",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:38278",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:34721",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:35105",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:30797",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:38466",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:38597",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:38715",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:38732",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:35346",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:30931",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:31154",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:39287",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:39369",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:31658",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:39455",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:36229",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:36409",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:31799",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:31872",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:31910",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:32142",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:43247",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:39955",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40017",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40253",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40289",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:43946",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:44031",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:44046",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40363",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40716",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:40758",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:37190",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49004",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:33258",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:33421",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:33466",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:44696",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:44822",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49528",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49671",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49717",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49723",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:45195",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:45260",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:56702",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:56733",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:49798",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:45662",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:45716",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:45920",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:57120",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53570",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53704",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53722",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53761",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53850",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:53979",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:50510",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:50681",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:46077",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:57395",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:57546",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:58224",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:51220",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:47368",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:58381",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:55181",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:55297",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:150630",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:52044",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:47519",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:47636",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:48087",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:56172",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:56299",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:64396",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:71856",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:68522",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:65002",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:65092",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:65200",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:60682",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:60942",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:61011",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:71923",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:65298",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:61472",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:72477",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:72677",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:69037",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:69176",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:69217",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:61792",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:61881",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:61981",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:69620",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:66472",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:66590",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:62144",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:73620",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:62531",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:62635",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:62645",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:73969",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:74052",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:74130",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:70477",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:63048",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:63147",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:63177",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:71241",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:74976",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:82785",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:79382",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:75230",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:75284",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:75447",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:75596",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:86253",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:86282",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:86376",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:83086",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:79806",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:75745",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:86809",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:87094",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:87155",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:83606",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:83645",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:83806",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80255",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80496",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:87267",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80789",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80869",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80929",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:80956",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:76648",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:76649",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:76724",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:76755",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:76812",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:84543",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:88190",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:60113",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:88523",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:88526",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85140",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:88800",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85316",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85351",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85458",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85521",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85545",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:82153",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:89133",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:89171",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:85880",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:93784",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:78713",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:97830",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:97974",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:94524",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:94555",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:90028",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:90186",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:90207",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:90391",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:98257",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:98266",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:94728",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:94917",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:94976",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:90683",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:101965",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:102320",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:98870",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:95282",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:95523",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:91346",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:98980",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:99367",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:95893",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:91500",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:91656",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:99557",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:99626",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:99720",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:99872",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:96232",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:96477",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:96578",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:96613",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:96944",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:100557",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:100563",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:97388",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:104703",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:100977",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:109268",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:93732",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:104903",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:104940",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:104988",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:112730",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:105329",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:116529",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:116687",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:116870",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:109876",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:110035",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:105836",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:117342",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:113873",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:106134",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:114501",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:110836",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:111175",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:118019",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:111360",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:111362",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:111602",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:107037",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:107160",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:119054",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:115971",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:123656",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:108761",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:108902",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:130940",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:124835",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:131067",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:125206",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:125240",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:121365",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:121609",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:128823",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:128828",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:128903",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:129113",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:125793",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:132016",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:132137",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:129573",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:125940",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:125969",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126119",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126235",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:122356",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:129914",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:129937",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126370",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126386",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126472",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:122738",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:122834",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:126979",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:127173",
+        "status": "retained",
+        "attemptedAt": null,
+        "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
+        "sources": []
+      }
+    ]
+  }
 }
