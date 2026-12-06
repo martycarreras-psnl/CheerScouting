@@ -1,5 +1,9 @@
 const {test,expect}=require('@playwright/test');
 const data=require('../data/scouting.json');
+const audit=require('../data/championships-2026.json');
+const outlook=require('../scripts/outlook.js');
+const reference=segment=>outlook.build(data,audit,segment).find(record=>record.id==='varsity:28567');
+const published=value=>value===null?'—':value.toFixed(2);
 
 async function open(page){
   await page.goto('/');
@@ -11,10 +15,10 @@ async function open(page){
 test('outlook segments, movement groups, CV scores, round/source disclosure and exact popup focus',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await open(page);
-  await expect(page.locator('#outlook-reference')).toContainText('Staying in Small');
+  await expect(page.locator('#outlook-reference')).toContainText(reference('traditional').group);
   await expect(page.locator('#outlook-reference')).toContainText('Event score 87.60');
   await expect(page.locator('#outlook-reference')).toContainText('Place 6 (tie)');
-  await expect(page.locator('#outlook-reference')).toContainText('Regional performance 89.35');
+  await expect(page.locator('#outlook-reference')).toContainText(`Regional performance ${published(reference('traditional').current[0].performance)}`);
   await expect(page.locator('#outlook-groups a')).toHaveCount(4);
   await page.locator('#outlook-reference summary').click();
   await expect(page.locator('#outlook-reference summary')).toHaveAttribute('aria-expanded','true');
@@ -27,10 +31,10 @@ test('outlook segments, movement groups, CV scores, round/source disclosure and 
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
   await page.locator('[data-outlook-segment=gameday]').click();
-  await expect(page.locator('#outlook-reference')).toContainText('Moving into Small');
+  await expect(page.locator('#outlook-reference')).toContainText(reference('gameday').group);
   await expect(page.locator('#outlook-reference')).toContainText('Super Varsity D1 Game Day');
   await expect(page.locator('#outlook-reference')).toContainText('Performance score 83.00');
-  await expect(page.locator('#outlook-reference')).toContainText('Regional performance 86.50');
+  await expect(page.locator('#outlook-reference')).toContainText(`Regional performance ${published(reference('gameday').current[0].performance)}`);
   await page.locator('[data-outlook-segment=states]').click();
   await expect(page.locator('#outlook-reference')).toContainText('3A Small');
   await expect(page.locator('#outlook-reference')).toContainText('Total 90.00');

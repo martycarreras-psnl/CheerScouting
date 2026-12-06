@@ -28,7 +28,7 @@ class PlanningTests(unittest.TestCase):
 
     def refresh_at(self, previous, as_of):
         with patch.object(refresh.dt, "datetime", wraps=fixtures.dt.datetime) as clock:
-            clock.now.return_value = as_of + fixtures.dt.timedelta(minutes=1)
+            clock.now.return_value = max(as_of + fixtures.dt.timedelta(minutes=1), fixtures.dt.datetime.fromisoformat(previous["retrievedAt"]))
             return refresh.incremental(previous, as_of)
 
     def seed(self):
@@ -162,6 +162,27 @@ class PlanningTests(unittest.TestCase):
             mutate(invalid)
             with self.assertRaises(Exception):
                 refresh.validate(invalid)
+
+    def test_boundary_fixture_stays_valid_after_future_main_and_planning_additions(self):
+        future = copy.deepcopy(self.data)
+        event = self.event("55555", date="2026-12-10")
+        event, rows = self.collect(event)
+        future["events"].append(event)
+        future["rows"].extend(rows)
+        future["planning"]["events"].append(copy.deepcopy(event))
+        future["asOf"] = future["resultsRefresh"]["checkedThrough"] = "2026-12-11T12:00:00-05:00"
+        future["retrievedAt"] = max(fixtures.dt.datetime.fromisoformat(future["retrievedAt"]), fixtures.dt.datetime.fromisoformat(future["asOf"])).isoformat()
+        future["scheduleEvents"] = fixtures.schedule.reconcile_status(future["scheduleEvents"], future["events"], future["asOf"])
+        refresh.validate(future)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "future.json"
+            path.write_text(json.dumps(future))
+            with patch.object(refresh, "DATA", path):
+                fixture = fixtures.incremental_fixture()
+        self.assertFalse(any(item["id"] == "55555" for item in fixture["events"]))
+        self.assertFalse(any(item["id"] == "55555" for item in fixture["planning"]["events"]))
+        self.assertEqual(fixture["rows"], self.data["rows"])
+        refresh.validate(fixture)
 
     def test_legacy_nces_encoding_and_bounded_rate_limit_retry(self):
         response = io.BytesIO(b'<meta charset="windows-1252">School\x92s profile')

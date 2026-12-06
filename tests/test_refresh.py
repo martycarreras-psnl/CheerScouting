@@ -16,6 +16,32 @@ import collect_schedule as schedule
 import research_schools as research
 
 
+def incremental_fixture():
+    # Boundary tests model December 3–5, regardless of later weekly additions.
+    data = refresh.read(refresh.DATA)
+    data["events"] = [event for event in data["events"] if event["date"] <= "2026-12-05"]
+    events = {event["id"] for event in data["events"]}
+    data["rows"] = [row for row in data["rows"] if row["eventId"] in events]
+    for key in ("events", "rows"):
+        data["planning"][key] = [item for item in data["planning"][key] if item["id" if key == "events" else "eventId"] in events]
+    main_ids = {row["schoolId"] for row in data["rows"]}
+    planning_ids = {row["schoolId"] for row in data["planning"]["rows"]} - main_ids
+    schools = [*data["schools"], *data["planning"]["schools"]]
+    attempts = [*data["resultsRefresh"]["schoolAttempts"], *data["planning"]["schoolAttempts"]]
+    data["schools"] = [school for school in schools if school["id"] in main_ids]
+    data["planning"]["schools"] = [school for school in schools if school["id"] in planning_ids]
+    data["resultsRefresh"]["schoolAttempts"] = [attempt for attempt in attempts if attempt["schoolId"] in main_ids]
+    data["planning"]["schoolAttempts"] = [attempt for attempt in attempts if attempt["schoolId"] in planning_ids]
+    data["asOf"] = "2026-12-05T22:14:46.129363-05:00"
+    data["resultsRefresh"].update(checkedThrough="2026-12-03T20:00:00-05:00", pendingEvents=[])
+    data["planning"]["pendingEvents"] = []
+    for event in data["scheduleEvents"]:
+        if event["resultsEventId"] not in events:
+            event.update(resultsEventId=None, entries=None, divisions=None)
+    schedule.reconcile_status(data["scheduleEvents"], data["events"], data["asOf"])
+    return refresh.reconcile(data, data, refresh.read(refresh.AUDIT))
+
+
 class ModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -308,7 +334,7 @@ class ScheduleTests(unittest.TestCase):
 
 class IncrementalTests(unittest.TestCase):
     def setUp(self):
-        self.data = refresh.read(refresh.DATA)
+        self.data = incremental_fixture()
         self.data["resultsRefresh"]["checkedThrough"] = "2026-12-03T20:00:00-05:00"
         self.as_of = dt.datetime(2026, 12, 5, 12, tzinfo=collector.EASTERN)
         self.audit = refresh.read(refresh.AUDIT)
@@ -415,9 +441,10 @@ class IncrementalTests(unittest.TestCase):
     def test_successful_noop_preserves_bytes_watermark_and_no_external_school_or_schedule_calls(self):
         with tempfile.TemporaryDirectory() as directory:
             data_path = Path(directory) / "scouting.json"
-            data_path.write_bytes(refresh.DATA.read_bytes())
+            data_path.write_text(json.dumps(self.data))
             original = data_path.read_bytes()
-            with patch.object(refresh, "DATA", data_path), patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "discover", return_value={e["id"]: e for e in self.data["events"]}), patch.object(collector, "collect_event") as tables, patch.object(research, "load_index") as index, patch.object(schedule, "collect") as schedule_fetch:
+            with patch.object(refresh.dt, "datetime", wraps=dt.datetime) as clock, patch.object(refresh, "DATA", data_path), patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "discover", return_value={e["id"]: e for e in self.data["events"]}), patch.object(collector, "collect_event") as tables, patch.object(research, "load_index") as index, patch.object(schedule, "collect") as schedule_fetch:
+                clock.now.return_value = self.as_of
                 refresh.main()
                 refresh.main()
             tables.assert_not_called()

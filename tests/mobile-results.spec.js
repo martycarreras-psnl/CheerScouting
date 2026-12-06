@@ -77,7 +77,7 @@ test('mobile entries expand scores, uncertain identity and championships without
   await ready(page, 320);
   await page.locator('#search').fill('Cumberland Valley');
   const entries = page.locator('.mobile-entry');
-  await expect(entries).toHaveCount(2);
+  await expect(entries).toHaveCount(Math.min(100,data.rows.filter(row=>row.schoolId==='varsity:28567').length));
   const entry = entries.nth(1);
   const id = await entry.getAttribute('data-entry');
   const row = data.rows.find(row => row.id === id);

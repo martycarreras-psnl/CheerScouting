@@ -11,7 +11,7 @@ async function ready(page) {
 async function cv(page) {
   await page.locator('#reset').click();
   await page.locator('#search').fill('Cumberland Valley');
-  await expect(page.locator('#result-body tr')).toHaveCount(2);
+  await expect(page.locator('#result-body tr')).toHaveCount(initial.rows.filter(row=>row.schoolId==='varsity:28567').length);
 }
 
 test('JSON-only replacement changes data and metadata; HTML remains identical', async ({page}) => {
@@ -21,8 +21,9 @@ test('JSON-only replacement changes data and metadata; HTML remains identical', 
   await ready(page);
   await expect(page.locator('#totals')).toContainText(String(initial.rows.length));
   const candidate = structuredClone(initial);
-  candidate.asOf = '2026-12-06T10:00:00-05:00';
-  candidate.retrievedAt = '2026-12-06T10:01:00-05:00';
+  const later = Math.max(Date.parse(initial.asOf),Date.parse(initial.retrievedAt)) + 24 * 60 * 60 * 1000;
+  candidate.asOf = new Date(later).toISOString();
+  candidate.retrievedAt = new Date(later + 60 * 1000).toISOString();
   candidate.scope = 'Replacement JSON test snapshot, current regional scope.';
   const target = candidate.rows[0];
   target.score = 12.34;
@@ -30,7 +31,7 @@ test('JSON-only replacement changes data and metadata; HTML remains identical', 
     fs.writeFileSync(datasetPath, JSON.stringify(candidate));
     await page.reload();
     await expect(page.locator('#data-status')).toBeHidden();
-    await expect(page.locator('#snapshot')).toContainText('December 6, 2026');
+    await expect(page.locator('#snapshot')).toContainText(new Date(candidate.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'}));
     await page.locator('#search').fill(target.team);
     await expect(page.locator('#result-body')).toContainText('12.34');
     await page.locator('#tab-method').click();
@@ -101,7 +102,7 @@ test('approved sidebar, filters, sorting, CSV and coverage remain available', as
   const source = page.locator('#result-body td.source-cell a').first();
   await expect(source).toHaveAttribute('href', /^https:\/\/tv.varsity.com/);
   await page.locator('#view-results .column-head [data-sort="score"]').click();
-  await expect(page.locator('#result-body tr')).toHaveCount(2);
+  await expect(page.locator('#result-body tr')).toHaveCount(Math.min(100,initial.rows.filter(row=>row.schoolId==='varsity:28567').length));
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#export').click();
   const download = await downloadPromise;

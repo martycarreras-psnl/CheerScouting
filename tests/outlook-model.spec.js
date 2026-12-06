@@ -74,9 +74,14 @@ test('States uses supported current official class; missing Finals is not an inc
   expect(build(fixture,'states')[0].reasons.join(' ')).toContain('official current PIAA class');
 });
 test('CV reference preserves all three projections and exact prior score meanings',()=>{
-  const traditional=outlook.build(data,audit,'traditional').find(r=>r.id==='varsity:28567');
-  const gameday=outlook.build(data,audit,'gameday').find(r=>r.id==='varsity:28567');
-  const states=outlook.build(data,audit,'states').find(r=>r.id==='varsity:28567');
+  const fixture=structuredClone(data);
+  const historicalEvents=new Set(fixture.events.filter(event=>event.date<='2026-12-05').map(event=>event.id));
+  fixture.rows=fixture.rows.filter(row=>historicalEvents.has(row.eventId));
+  fixture.planning.rows=fixture.planning.rows.filter(row=>historicalEvents.has(row.eventId));
+  fixture.schools.find(school=>school.id==='varsity:28567').uca.division='DI';
+  const traditional=outlook.build(fixture,audit,'traditional').find(r=>r.id==='varsity:28567');
+  const gameday=outlook.build(fixture,audit,'gameday').find(r=>r.id==='varsity:28567');
+  const states=outlook.build(fixture,audit,'states').find(r=>r.id==='varsity:28567');
   expect(traditional.group).toBe('Staying in Small');
   expect(traditional.prior[0]).toMatchObject({rank:'6',tie:true,score:87.6,scoreLabel:'Event score'});
   expect(traditional.current[0]).toMatchObject({raw:90.1,deductions:0.75,performance:89.35});
