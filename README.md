@@ -100,7 +100,7 @@ late first-listed events older than the cutoff need explicit `--backfill`.
 
 The approved **CV-first, mobile-first** workspace has four destinations: **CV,
 Results, Competitions, More**. CV opens with its actual current regional planning
-categories, evidence-backed changes and a Traditional Nationals scenario action.
+categories, evidence-backed changes and a championship scenario action.
 Overview scores, dates, counts, availability and highlights derive from the loaded
 validated model; the review prototype's frozen snapshot is never embedded.
 
@@ -140,8 +140,9 @@ restore their originating control on Close, Escape or backdrop dismissal.
 ### CV competition outlook
 
 CV's **Explore field** actions open a guided **CV competition** selector for
-Traditional, Game Day and PA States. **Try a Nationals scenario** is a separate
-Traditional-only experience, not a competing second selected navigation row.
+Traditional, Game Day and PA States. **Try a championship scenario** is a separate
+experience with the same three competition scopes, not a competing second
+selected navigation row.
 Both preserve school search, evidence access and field/group context.
 
 `scripts/outlook-overrides.js` is a checked-in, deployed planning-override source,
@@ -223,6 +224,38 @@ main regional results and source records remain separate. Traditional uses only
 Traditional observations, not Game Day performance. The combined Game Day
 observations contain both Medium and Small categories and remain in review;
 the same-school link does not pick one category or certify attendance.
+
+**How would CV line up?** now offers a **Scenario competition** selector for
+Nationals Traditional Small DI, non-coed Nationals Game Day Small DI, and
+PIAA State Championships 3A Small. All three reuse the same scoring methods,
+identity/eligibility safeguards, ranked/review/unranked/excluded groups,
+source disclosures, ties and planning labels. Traditional behavior is unchanged.
+
+Game Day starts with all **13 actual 2026 Small DI non-coed Game Day Finals
+entrants** and uses only Game Day regional observations and Nationals Game Day
+Finals. CV has regional performance **86.50**; its previous Super Game Day round
+was Semi-Finals, so it has **no Finals candidate**. Traditional scores and Coed
+Game Day results cannot silently substitute for the selected routine.
+
+PIAA starts with all **13 actual 2026 3A Small Finals entrants**, uses corresponding
+PIAA Finals (original **Total** score label), and projects only qualifying regional
+Traditional Small observations with official or separately labeled user-provided
+PIAA class evidence. UCA DI/DII is not used as PIAA 3A/2A. CV's candidates are UCA
+regional performance **89.35** and actual PIAA Finals **Total 90.00**.
+
+**These are uncalibrated numeric scenarios, not predictions.** In particular,
+UCA regional performance and PIAA Finals Total use different rubrics. Neither
+method normalizes, converts or predicts a PIAA Total. This limitation stays
+visible under both methods. Current identity/category, attendance, qualification,
+bid and registration uncertainty remain labeled; missing current evidence alone
+does not erase a historical finalist's actual Finals fallback.
+
+Shareable scenario links retain the competition and method:
+`#simulation?field=gameday`, `#simulation?field=states&method=highest` and group
+links such as `#simulation-review?field=states&method=highest`. Existing
+`#simulation`, `#simulation-review`, and `#scenario-*` links without a field
+continue to open Traditional. Changing the scenario preserves school search and
+scoring method; it does not mutate source observations or overrides.
 
 The **Traditional placement simulation** view starts with every published 2026
 Small Varsity D1 Traditional Finals entrant, adds supported moves from other prior

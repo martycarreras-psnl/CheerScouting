@@ -223,10 +223,14 @@
     }
     return records.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
   }
-  function simulate(data,audit,method='regional'){
+  function simulate(data,audit,method='regional',segmentId='traditional'){
     if(!['regional','highest'].includes(method))throw new Error('Unknown simulation scoring method');
-    const records=build(data,audit,'traditional');
-    const finals=audit.nationals.filter(row=>depth(row.round)===3&&target(category(row.division),segments.traditional));
+    const segment=segments[segmentId];
+    if(!segment)throw new Error('Unknown simulation field');
+    const championship=segmentId==='states'?'PIAA States':'Nationals';
+    const field=segmentId==='states'?'PIAA 3A Small':segmentId==='gameday'?'non-coed Game Day Small DI':'Traditional Small DI';
+    const records=build(data,audit,segmentId);
+    const finals=(segmentId==='states'?audit.piaa:audit.nationals).filter(row=>depth(row.round)===3&&target(category(row.division),segment));
     const groups=new Map(),handled=new Set();
     const ranked=[],review=[],unranked=[],excluded=[];
     const key=row=>JSON.stringify([row.source,row.id]);
@@ -236,7 +240,7 @@
       rows.push(row);groups.set(name,rows);
     });
     function entry(record,baseline,incoming,finalRows,useRegional=true){
-      const eligible=useRegional&&record.school?record.currentHistory.filter(row=>target(projected(row,record.school,segments.traditional,record.planningClass),segments.traditional)&&Number.isFinite(row.performance)):[];
+      const eligible=useRegional&&record.school?record.currentHistory.filter(row=>target(projected(row,record.school,segment,record.planningClass),segment)&&Number.isFinite(row.performance)):[];
       const maximum=eligible.length?Math.max(...eligible.map(row=>row.performance)):null;
       const best=eligible.filter(row=>row.performance===maximum);
       const fallback=finalRows.filter(row=>depth(row.round)===3);
@@ -246,15 +250,15 @@
       const source=method==='highest'&&finals&&(!regional||finals.score>regional.score)?finals:regional||finals;
       return {...record,baseline,incoming,rank:null,tie:false,
         score:source?.score??null,scoreSource:source,scoreCandidates:{regional,finals},candidateTie,
-        status:incoming?'Supported move into Small DI; projected, not registration'
+        status:incoming?'Supported move into '+(segmentId==='states'?'3A Small':'Small DI')+'; projected, not registration'
           :record.currentHistory.length?'Regional category projection; not verified registration'
             :'Current participation/category unconfirmed; retained Finals baseline',
         scoreNote:source?(candidateTie?'Regional and Finals candidates tie; regional source selected deterministically. '
           :'')+(source.kind==='regional'?'Highest available relevant regional performance, not necessarily latest.'
-          :regional?'Actual 2026 Nationals Finals score is higher than the regional candidate; its published score type is retained.'
-          :'Actual 2026 Nationals Finals fallback; its published score type is retained.')
+          :regional?'Actual 2026 '+championship+' Finals score is higher than the regional candidate; its published score type is retained.'
+          :'Actual 2026 '+championship+' Finals fallback; its published score type is retained.')
           :fallback.length>1?'Multiple published Finals scores; no fallback is chosen.'
-            :'No usable relevant regional performance or published 2026 Nationals Finals score; unranked.'};
+            :'No usable relevant regional performance or published 2026 '+championship+' Finals score; unranked.'};
     }
     groups.forEach((rows,name)=>{
       const matches=records.filter(record=>record.priorHistory.some(row=>rows.some(final=>key(final)===key(row))));
@@ -268,8 +272,8 @@
         candidatePrograms:matches.map(record=>record.school).filter(Boolean)
       };
       const item=entry(record,true,false,rows,record.group==='Staying in Small');
-      const currentCategories=record.currentHistory.map(row=>projected(row,record.school,segments.traditional,record.planningClass));
-      const possibleDeparture=currentCategories.some(cat=>cat.size!=='small'||cat.coed||cat.level!=='standard'||cat.classification&&cat.classification!=='DI');
+      const currentCategories=record.currentHistory.map(row=>projected(row,record.school,segment,record.planningClass));
+      const possibleDeparture=currentCategories.some(cat=>cat.size!=='small'||cat.coed||cat.level!=='standard'||cat.classification&&cat.classification!==segment.classification);
       const conflict=new Set(currentCategories.map(({classification,...cat})=>JSON.stringify(cat))).size>1
         ||new Set(currentCategories.map(cat=>cat.classification).filter(Boolean)).size>1;
       if(rows.length>1){
@@ -277,7 +281,7 @@
         review.push({...item,status:'Ambiguous Finals identity; not assigned a simulated rank'});
       }else if(record.group==='Moving out of Small'){
         excluded.push({...item,excluded:true,exclusionBasis:record.manualOverride?'manual':'departure',
-          status:record.manualOverride?'Manual override · '+record.manualOverride.provenance+' '+record.manualOverride.division+'; excluded from the non-coed Traditional field':'Observed outside Traditional Small DI; excluded by the planning assumption',
+          status:record.manualOverride?'Manual override · '+record.manualOverride.provenance+' '+record.manualOverride.division+'; excluded from the '+(segmentId==='traditional'?'non-coed Traditional':field)+' field':'Observed outside '+field+'; excluded by the planning assumption',
           scoreNote:'Excluded from simulation; displayed Finals score is historical reference only.'});
       }else if(record.manualConflict){
         review.push({...item,status:'Manual override conflicts with possible regional evidence; not assigned a simulated rank',
@@ -295,11 +299,12 @@
     records.filter(record=>!handled.has(record.id)&&(record.currentHistory.length||record.manualOverride?.kind==='identity'||record.categoryAssumption)).forEach(record=>{
       const item=entry(record,false,record.group==='Moving into Small',record.priorHistory);
       if(record.manualConflict)review.push({...item,status:'Manual planning evidence conflicts with current observations; not ranked'});
-      else if(record.group==='Moving out of Small'||record.planningClass&&record.currentClasses.every(value=>value==='DII')){
+      else if(record.group==='Moving out of Small'||record.planningClass&&record.currentClasses.length
+        &&record.currentClasses.every(value=>value!=='Unknown'&&value!==segment.classification)){
         excluded.push({...item,excluded:true,exclusionBasis:record.group==='Moving out of Small'?'departure':'planning-class',status:record.group==='Moving out of Small'
-          ?'Observed outside Traditional Small DI; historical non-Finals entrant'
-          :record.planningClass.provenance+' DII planning class; outside the DI scenario, not an observed departure',
-          scoreNote:'Excluded from this DI planning scenario; no participation or registration is inferred.'});
+          ?'Observed outside '+field+'; historical non-Finals entrant'
+          :record.planningClass.provenance+' '+record.currentClasses.join(' / ')+' planning class; outside the '+segment.classification+' scenario, not an observed departure',
+          scoreNote:'Excluded from this '+segment.classification+' planning scenario; no participation or registration is inferred.'});
       }else if(item.incoming||record.group==='Staying in Small'){
         (item.score===null?unranked:ranked).push(item);
       }else if(record.categoryAssumption&&!record.currentHistory.length&&record.hasTarget){

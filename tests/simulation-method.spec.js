@@ -21,7 +21,7 @@ for(const width of [1440,320]){
     await expect(row().locator('.simulation-source')).toContainText('Highest regional · Performance score');
     await method.selectOption('highest');
     const expected=highest.ranked.find(record=>record.id===changed.id);
-    await expect(page.locator('#outlook-title')).toHaveText('Try a Nationals scenario');
+    await expect(page.locator('#outlook-title')).toHaveText('How would CV line up?');
     await expect(page.locator('#outlook-search')).toHaveValue(changed.name);
     await expect(row().locator('.simulation-score')).toHaveText(precision(expected.score));
     await expect(row().locator('.simulation-rank')).toContainText(String(expected.rank));
