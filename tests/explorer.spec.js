@@ -19,7 +19,7 @@ test('JSON-only replacement changes data and metadata; HTML remains identical', 
   const originalJson = fs.readFileSync(datasetPath);
   const html = fs.readFileSync(path.join(root, 'index.html'));
   await ready(page);
-  await expect(page.locator('#totals')).toContainText('472');
+  await expect(page.locator('#totals')).toContainText(String(initial.rows.length));
   const candidate = structuredClone(initial);
   candidate.asOf = '2026-12-06T10:00:00-05:00';
   candidate.retrievedAt = '2026-12-06T10:01:00-05:00';
@@ -105,7 +105,7 @@ test('approved sidebar, filters, sorting, CSV and coverage remain available', as
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#export').click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('uca-regionals-2026-results.csv');
+  expect(download.suggestedFilename()).toBe('uca-regionals-2026–2027-results.csv');
   const stream = await download.createReadStream();
   const chunks = [];
   for await (const chunk of stream) chunks.push(chunk);
@@ -113,9 +113,62 @@ test('approved sidebar, filters, sorting, CSV and coverage remain available', as
   expect(csv).toContain('Varsity program ID');
   expect(csv).toContain('Cumberland Valley');
   await page.locator('#tab-coverage').click();
-  await expect(page.locator('#coverage-body tr')).toHaveCount(29);
+  await expect(page.locator('#coverage-body tr')).toHaveCount(initial.events.length);
   await expect(page.locator('#coverage-notice')).toContainText('December 5, 2026');
   expect(errors).toEqual([]);
+});
+
+test('Springfield override exposes NCES grades and official PIAA, not current registration', async ({page}) => {
+  await ready(page);
+  await page.locator('#search').fill('Springfield High School');
+  await expect(page.locator('#result-body')).toContainText('Springfield, PA');
+  await expect(page.locator('#result-body')).toContainText('DI');
+  await expect(page.locator('#result-body')).toContainText('estimate');
+  await expect(page.locator('#result-body')).toContainText('3A');
+  await expect(page.locator('#result-body')).toContainText('578');
+  await page.locator('#result-body .team-name').first().click();
+  await expect(page.locator('#school-evidence')).toContainText('1,434');
+  await expect(page.locator('#school-evidence')).toContainText('Grade 9: 396');
+  await expect(page.locator('#school-evidence')).toContainText('User-provided NCES identity');
+  await expect(page.locator('#school-evidence')).toContainText('not a verified Varsity registration');
+  await expect(page.locator('#school-evidence a[href*="422260001950"]').first()).toBeVisible();
+  await page.locator('#close-school-details').click();
+  await page.locator('#result-body [data-past="nationals"]').first().click();
+  await expect(page.locator('#detail-note')).toContainText('Possible name matches only');
+});
+
+test('scheduled events remain separate from standings and are reachable on mobile', async ({page}) => {
+  await ready(page);
+  const upcoming = initial.scheduleEvents.filter(event => event.status === 'scheduled');
+  await expect(page.locator('#schedule-list a')).toHaveCount(upcoming.length);
+  const january = upcoming.filter(event => event.date.startsWith('2027-01')).length;
+  await expect(page.locator('#schedule-rail-note')).toContainText(`${january} matching January`);
+  await expect(page.locator('#totals')).toContainText(`${initial.events.length} results events`);
+  await page.locator('#tab-coverage').click();
+  await expect(page.locator('#schedule-body tr')).toHaveCount(initial.scheduleEvents.length);
+  await expect(page.locator('#schedule-body')).toContainText('Teams / divisions / entries not supplied');
+  await expect(page.locator('#schedule-coverage')).toContainText(`${initial.scheduleResearch.sessionsChecked} sessions across ${initial.scheduleResearch.pagesChecked} pages`);
+  await expect(page.locator('#schedule-body')).not.toContainText('Nationals');
+  await expect(page.locator('#schedule-body')).not.toContainText('Challenge');
+  await page.setViewportSize({width: 390, height: 700});
+  await page.locator('#tab-results').click();
+  await page.locator('#event-select').selectOption('schedule');
+  await expect(page.locator('#schedule-title')).toBeFocused();
+  await expect(page.locator('#view-coverage')).toBeVisible();
+  const linked = structuredClone(initial);
+  const event = linked.scheduleEvents[0];
+  linked.events.push({...initial.events[0], id: 'test-event', name: '2026 ' + event.name, date: event.date, endDate: event.endDate});
+  linked.rows.push(...initial.rows.filter(row => row.eventId === initial.events[0].id).map(row => ({...row, id: 'test-event:' + row.id, eventId: 'test-event'})));
+  event.status = 'collected';
+  event.resultsEventId = 'test-event';
+  event.entries = linked.events.at(-1).entries;
+  event.divisions = linked.events.at(-1).divisions;
+  linked.asOf = linked.retrievedAt = event.date + 'T23:00:00-05:00';
+  await page.route('**/data/scouting.json', route => route.fulfill({json: linked}));
+  await page.reload();
+  await expect(page.locator('#data-status')).toBeHidden();
+  await page.locator('#tab-coverage').click();
+  await expect(page.locator('#schedule-body tr').first()).toContainText('Results collected');
 });
 
 test('native championship dialog retains records, backdrop/Escape and exact row focus', async ({page}) => {

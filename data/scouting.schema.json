@@ -1,15 +1,28 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://martycarreras-psnl.github.io/CheerScouting/data/scouting.schema.json",
-  "title": "CheerScouting model v1",
+  "title": "CheerScouting model v2",
   "type": "object",
-  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
+  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "resultsRange", "scheduleEvents", "scheduleResearch", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
   "properties": {
-    "schemaVersion": {"const": 1},
+    "schemaVersion": {"const": 2},
     "asOf": {"type": "string", "format": "date-time"},
     "retrievedAt": {"type": "string", "format": "date-time"},
     "year": {"const": 2026},
     "months": {"const": [10, 11, 12]},
+    "resultsRange": {"const": {"startDate": "2026-10-01", "endDate": "2027-01-31"}},
+    "scheduleEvents": {"type": "array", "items": {"$ref": "#/$defs/scheduleEvent"}},
+    "scheduleResearch": {
+      "type": "object",
+      "required": ["asOf", "startDate", "endDate", "catalogSource", "apiSource", "brandSource", "sessionsChecked", "pagesChecked", "coverage"],
+      "properties": {
+        "asOf": {"type": "string", "format": "date-time"},
+        "startDate": {"const": "2026-12-01"}, "endDate": {"const": "2027-01-31"},
+        "catalogSource": {"$ref": "#/$defs/url"}, "apiSource": {"$ref": "#/$defs/url"}, "brandSource": {"$ref": "#/$defs/url"},
+        "sessionsChecked": {"type": "integer", "minimum": 1}, "pagesChecked": {"type": "integer", "minimum": 1},
+        "coverage": {"$ref": "#/$defs/text"}
+      }
+    },
     "scope": {"type": "string", "minLength": 1},
     "catalogChecks": {"type": "array", "items": {"type": "string"}, "minItems": 2},
     "catalogCrossCheckAdded": {"type": "array", "items": {"type": "string"}},
@@ -50,6 +63,22 @@
     "score": {"type": ["number", "null"]},
     "count": {"type": "integer", "minimum": 0},
     "size": {"enum": ["DI", "DII", null]},
+    "scheduleEvent": {
+      "type": "object",
+      "required": ["id", "name", "date", "endDate", "city", "state", "location", "source", "status", "entries", "divisions", "resultsEventId", "lastSeenAt"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^myvarsity:[0-9]+$"},
+        "name": {"$ref": "#/$defs/text"},
+        "date": {"type": "string", "format": "date"}, "endDate": {"type": "string", "format": "date"},
+        "city": {"$ref": "#/$defs/text"}, "state": {"$ref": "#/$defs/text"}, "location": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/url"},
+        "status": {"enum": ["scheduled", "awaiting-results", "collected", "no-matching-divisions", "no-longer-listed"]},
+        "entries": {"anyOf": [{"$ref": "#/$defs/count"}, {"type": "null"}]},
+        "divisions": {"type": ["array", "null"], "items": {"$ref": "#/$defs/text"}},
+        "resultsEventId": {"$ref": "#/$defs/nullableText"},
+        "lastSeenAt": {"type": "string", "format": "date-time"}
+      }
+    },
     "event": {
       "type": "object",
       "required": ["id", "name", "date", "endDate", "location", "url", "source", "status", "divisions", "entries", "issues"],
@@ -102,7 +131,15 @@
       "properties": {
         "id": {"type": "string", "pattern": "^varsity:[0-9]+$"}, "varsityId": {"type": "string", "pattern": "^[0-9]+$"},
         "name": {"$ref": "#/$defs/text"}, "city": {"$ref": "#/$defs/nullableText"}, "state": {"$ref": "#/$defs/nullableText"},
-        "cityType": {"$ref": "#/$defs/text"}, "identityStatus": {"enum": ["unresolved", "directory", "reviewed-alias"]},
+        "cityType": {"$ref": "#/$defs/text"}, "identityStatus": {"enum": ["unresolved", "directory", "reviewed-alias", "user-provided"]},
+        "identityEvidence": {
+          "type": "object", "required": ["basis", "reviewedAt", "directoryYear", "address", "county", "source"],
+          "properties": {
+            "basis": {"$ref": "#/$defs/text"}, "reviewedAt": {"type": "string", "format": "date"},
+            "directoryYear": {"$ref": "#/$defs/text"}, "address": {"$ref": "#/$defs/text"},
+            "county": {"$ref": "#/$defs/text"}, "source": {"$ref": "#/$defs/url"}
+          }
+        },
         "identityName": {"$ref": "#/$defs/nullableText"}, "identitySource": {"$ref": "#/$defs/nullableUrl"},
         "candidates": {
           "type": "array", "items": {

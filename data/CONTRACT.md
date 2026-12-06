@@ -1,6 +1,6 @@
-# CheerScouting JSON contract v1
+# CheerScouting JSON contract v2
 
-`scouting.json` is the entire authoritative UI model. `schemaVersion: 1` selects
+`scouting.json` is the entire authoritative UI model. `schemaVersion: 2` selects
 `scouting.schema.json` (JSON Schema draft 2020-12). The browser validates both
 shape and relationships with `scripts/model.js`; the refresh/publish command
 also uses Python `jsonschema` and checks every attached championship row against
@@ -10,7 +10,9 @@ require a new version and a corresponding renderer/validator update.
 | Field | Meaning |
 | --- | --- |
 | `asOf`, `retrievedAt` | Offset-bearing timestamps; current collection cutoff and retrieval completion in Eastern time. Historical snapshot initially remains December 5, 2026. |
-| `year`, `months`, `scope` | Regional scope: 2026, `[10,11,12]`, both UCA and Regional in title; all Small Varsity variants except Junior Varsity/Non Tumbling. |
+| `year`, `months`, `resultsRange`, `scope` | Original 2026 `[10,11,12]` scope is preserved and explicitly extended by `resultsRange` from October 1, 2026 to January 31, 2027; both UCA and Regional in title; all Small Varsity variants except Junior Varsity/Non Tumbling. |
+| `scheduleEvents[]` | Separately counted official myVarsity event ID/title/date/endDate/venue/city/state/source, evidence lastSeenAt, status, nullable linked resultsEventId, entries and divisions. |
+| `scheduleResearch` | Schedule asOf, fixed December 2026–January 2027 date range, public catalog/API/UCA citations, verified session/page counts, explicit coverage boundary. |
 | `events[]` | Original catalog ID/title, date/endDate, location, source URLs, included division labels, status and verified row count. |
 | `rows[]` | Original row ID, eventId, `schoolId`, division, round, team/detail, published rank and raw/deductions/performance/event score, source and optional replay URL. Null scores are unknown, never zero. |
 | `schools[]` | One per distinct Varsity program ID: identity, city/state, identity citation and candidates, historical enrollment, UCA evidence, PIAA evidence, prior championship matches. |
@@ -23,6 +25,22 @@ suffix. School names are not keys. Duplicate John Glenn, Oak Grove, Oxford and
 Sycamore programs remain distinct; Freedom is not Freedom Area. A supported
 identity has original external evidence; new unknown programs have null location,
 identity and enrollment, empty candidates and fully shaped designation records.
+An explicitly `user-provided` identity carries `identityEvidence` (basis,
+review date, directory year, address, county, source). Its original directory
+and enrollment years are separate. Repository `school-overrides.json` persists
+the exact ID-specific reviewed evidence; backend validation rejects its loss.
+
+`scheduleEvents` IDs are `myvarsity:<event ID>`, a different namespace from
+Varsity TV IDs. The schedule collector deduplicates sessions by ID, checks every
+page and total, and verifies consistent dates/location across sessions. Titles
+must contain both UCA and Regional; dates are December 2026 or January 2027.
+An unplayed/unmatched event has null `entries`, `divisions`, `resultsEventId`.
+Statuses are `scheduled` (future relative to the schedule snapshot Eastern date),
+`awaiting-results` (date reached but no verified results), `collected`,
+`no-matching-divisions` (verified results with none), and `no-longer-listed`
+(retained prior source evidence, not a claim of cancellation/nonparticipation).
+Results links require unique normalized title/date correspondence. Original
+2026 standings are not erased or mixed with hypothetical future scores.
 
 `enrollment` retains total/grade values, completeness, year, source/gradeSources
 and caveats, or is null. UCA `estimatedDivision` retains the curated historical
@@ -50,6 +68,7 @@ cross-event ranking. Not listed in PIAA Finals does not establish nonparticipati
 Validation rejects missing fields, invalid scores/URLs/timestamps, unsupported
 versions, duplicate IDs, dangling references, excluded scope/divisions, stale
 reported UCA evidence, count mismatches and changed attached championship scores.
-Automatic refresh additionally rejects loss of previously collected event/row IDs.
+Automatic refresh additionally rejects loss of previously collected event/row IDs,
+schedule pagination/count failures and explicit school override loss.
 This intentionally flags source deletions/corrections for review rather than
 publishing silently truncated standings.

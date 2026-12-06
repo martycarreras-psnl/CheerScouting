@@ -46,11 +46,29 @@
     const events = map(data.events, 'event'), schools = map(data.schools, 'school');
     map(data.rows, 'row');
     require(Date.parse(data.retrievedAt) >= Date.parse(data.asOf), 'Retrieval precedes snapshot');
+    const easternDay = timestamp => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(timestamp));
+    const eventKey = event => JSON.stringify([event.name.toLowerCase().replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]/g, ''), event.date]);
+    const schedule = map(data.scheduleEvents, 'schedule event');
+    require(data.scheduleResearch.pagesChecked === Math.ceil(data.scheduleResearch.sessionsChecked / 100), 'Schedule coverage page count mismatch');
+    schedule.forEach(event => {
+      require(/\bUCA\b/i.test(event.name) && /\bRegional\b/i.test(event.name), 'Out-of-scope schedule title');
+      require(event.date >= data.scheduleResearch.startDate && event.date <= data.scheduleResearch.endDate && event.endDate >= event.date, 'Out-of-scope schedule dates');
+      require(Date.parse(event.lastSeenAt) <= Date.parse(data.scheduleResearch.asOf), 'Schedule evidence follows snapshot');
+      require(event.source.includes(`eventId=${event.id.split(':')[1]}`), 'Schedule source identity mismatch');
+      const match = events.get(event.resultsEventId);
+      if (match) {
+        require(eventKey(event) === eventKey(match) && event.status === match.status && event.entries === match.entries && JSON.stringify(event.divisions) === JSON.stringify(match.divisions), 'Schedule/results evidence mismatch');
+      } else {
+        require(event.resultsEventId === null && event.entries === null && event.divisions === null, 'Unplayed or unmatched schedule must not imply zero entries/divisions');
+        require(['scheduled', 'awaiting-results', 'no-longer-listed'].includes(event.status), 'Missing schedule result reference');
+        if (event.status !== 'no-longer-listed') require(event.status === (event.date > easternDay(data.scheduleResearch.asOf) ? 'scheduled' : 'awaiting-results'), 'Stale scheduled event state');
+      }
+    });
     const counts = new Map(), used = new Set();
     data.events.forEach(event => {
       require(/\bUCA\b/i.test(event.name) && /\bRegional\b/i.test(event.name), 'Out-of-scope event title');
-      require(event.date.startsWith(`${data.year}-`) && data.months.includes(Number(event.date.slice(5, 7))), 'Out-of-scope date');
-      const easternDate = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(data.asOf));
+      require(event.date >= data.resultsRange.startDate && event.date <= data.resultsRange.endDate, 'Out-of-scope date');
+      const easternDate = easternDay(data.asOf);
       require(event.date <= easternDate && event.endDate >= event.date, 'Invalid event date range');
     });
     data.rows.forEach(row => {
@@ -66,6 +84,7 @@
     data.schools.forEach(school => {
       require(school.id === `varsity:${school.varsityId}`, 'School identity mismatch');
       if (school.identityStatus !== 'unresolved') require(Boolean(school.identitySource && school.identityName && school.state && school.city), 'Supported identity lacks evidence');
+      if (school.identityStatus === 'user-provided') require(Boolean(school.identityEvidence?.source && school.identityEvidence?.basis), 'Explicit school identity lacks provenance');
       if (school.piaa.status === 'official') {
         require(school.state === 'PA' && Boolean(school.piaa.source && school.piaa.schoolSource && school.piaa.season), 'Official PIAA lacks PA identity/citation');
         require(school.piaa.femaleEnrollment >= 1 && school.piaa.classification === (school.piaa.femaleEnrollment >= 311 ? '3A' : '2A'), 'PIAA threshold mismatch');

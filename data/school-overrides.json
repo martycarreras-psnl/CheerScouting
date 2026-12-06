@@ -1,0 +1,44 @@
+{
+  "varsity:110035": {
+    "expectedName": "Springfield High School",
+    "city": "Springfield",
+    "state": "PA",
+    "cityType": "User-provided NCES identity; PIAA mailing city",
+    "identityStatus": "user-provided",
+    "identityName": "Springfield HS",
+    "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950",
+    "identityEvidence": {
+      "basis": "User-provided NCES identity, corroborated by the matching PIAA school address; not a verified Varsity registration identity.",
+      "reviewedAt": "2026-12-05",
+      "directoryYear": "2025–2026",
+      "address": "200 S Rolling Road, Springfield, PA 19064",
+      "county": "Delaware County",
+      "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950"
+    },
+    "candidates": [],
+    "enrollment": {
+      "total": 1434,
+      "grades": {"9": 396, "10": 344, "11": 326, "12": 368},
+      "complete": true,
+      "year": "2024–2025",
+      "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950",
+      "gradeSources": [
+        "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950"
+      ],
+      "caveat": "Historical NCES grades 9–12 enrollment, not verified current eligible/cooperative enrollment or Nationals registration. Directory information is 2025–2026; enrollment is 2024–2025."
+    },
+    "estimatedDivision": "DI",
+    "piaa": {
+      "classification": "3A",
+      "status": "official",
+      "femaleEnrollment": 578,
+      "district": "1",
+      "enrollmentDate": "Monday, October 13, 2025",
+      "season": "2026–2027 / 2027–2028",
+      "source": "https://www.piaa.org/schools/directory/details.aspx?ID=11030",
+      "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11030"
+    },
+    "pastNationalsStatus": "possible",
+    "pastPiaaStatus": "name-match"
+  }
+}

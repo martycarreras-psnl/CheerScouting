@@ -12,11 +12,13 @@ import tempfile
 from jsonschema import Draft202012Validator, FormatChecker
 
 import collect_results
+import collect_schedule
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/scouting.json"
 SCHEMA = ROOT / "data/scouting.schema.json"
 AUDIT = ROOT / "data/championships-2026.json"
+OVERRIDES = ROOT / "data/school-overrides.json"
 
 
 def read(path):
@@ -39,6 +41,19 @@ def validate(data):
             for row in (school[field] or {}).get("rows", []):
                 if rows.get((row["source"], row["id"])) != row:
                     raise ValueError("Historical championship record differs from retained audit")
+    overrides = read(OVERRIDES)
+    for school in data["schools"]:
+        override = overrides.get(school["id"])
+        if override:
+            if school["name"] != override["expectedName"]:
+                raise ValueError("Explicit school override program name differs")
+            for key, value in override.items():
+                if key not in ("expectedName", "estimatedDivision", "pastNationalsStatus", "pastPiaaStatus") and school.get(key) != value:
+                    raise ValueError("Explicit school override was lost: " + key)
+            if school["uca"]["estimatedDivision"] != override["estimatedDivision"]:
+                raise ValueError("Explicit enrollment estimate was lost")
+            if school["pastNationals"]["rows"] and school["pastNationals"]["status"] != override["pastNationalsStatus"]:
+                raise ValueError("Ambiguous historical Nationals identity must remain possible")
 
 
 def uca_for(rows, estimate):
@@ -83,7 +98,10 @@ def reconcile(previous, regional, audit):
     if not {row["id"] for row in previous["rows"]} <= {row["id"] for row in regional["rows"]}:
         raise ValueError("Refresh lost previously collected standings; source correction requires review")
     result = copy.deepcopy(regional)
-    result["schemaVersion"] = 1
+    result["schemaVersion"] = 2
+    result["resultsRange"] = collect_results.RESULTS_RANGE.copy()
+    result["scheduleEvents"] = copy.deepcopy(previous.get("scheduleEvents", []))
+    result["scheduleResearch"] = copy.deepcopy(previous.get("scheduleResearch", {}))
     result["schoolResearch"] = copy.deepcopy(previous["schoolResearch"])
     result["championshipResearch"] = copy.deepcopy(previous["championshipResearch"])
     existing = {school["id"]: school for school in previous["schools"]}
@@ -96,8 +114,20 @@ def reconcile(previous, regional, audit):
         by_school[row["schoolId"]].append(row)
     schools = []
     audit = copy.deepcopy(audit)
+    overrides = read(OVERRIDES)
     for school_id, rows in by_school.items():
         school = copy.deepcopy(existing[school_id]) if school_id in existing else unknown_school(school_id.split(":")[1], rows[0]["team"], audit)
+        override = overrides.get(school_id)
+        if override:
+            if any(row["team"] != override["expectedName"] for row in rows):
+                raise ValueError("Explicit school override program name changed; identity needs review")
+            for key, value in override.items():
+                if key not in ("expectedName", "estimatedDivision", "pastNationalsStatus", "pastPiaaStatus"):
+                    school[key] = copy.deepcopy(value)
+            school["uca"]["estimatedDivision"] = override["estimatedDivision"]
+            for kind, field in [("Nationals", "pastNationals"), ("Piaa", "pastPiaa")]:
+                if school[field] and school[field]["rows"]:
+                    school[field]["status"] = override["past" + kind + "Status"]
         school["uca"] = uca_for(rows, school["uca"]["estimatedDivision"])
         schools.append(school)
     names = collections.Counter(name_key(school["name"]) for school in schools)
@@ -149,7 +179,11 @@ def main():
     validate(previous)
     if args.validate:
         return
-    candidate = reconcile(previous, collect_results.collect(), read(AUDIT))
+    schedule, research = collect_schedule.collect(previous["scheduleEvents"])
+    regional = collect_results.collect(pending_schedule=schedule)
+    candidate = reconcile(previous, regional, read(AUDIT))
+    candidate["scheduleEvents"] = collect_schedule.reconcile_status(schedule, candidate["events"], research["asOf"])
+    candidate["scheduleResearch"] = research
     validate(candidate)
     if args.check_live:
         print("Live candidate validated; published JSON unchanged.")

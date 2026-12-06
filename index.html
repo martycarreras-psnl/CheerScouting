@@ -49,6 +49,11 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
   <div id="competition-list" class="rail-content">
   <button id="all-events" class="event-button active" type="button">All regional events</button>
   <div id="event-list" class="event-list"></div>
+  <section aria-labelledby="schedule-heading">
+    <h2 id="schedule-heading" style="font-size:15px">Scheduled / upcoming</h2>
+    <div id="schedule-list" class="event-list"></div>
+    <p id="schedule-rail-note" class="rail-foot"></p>
+  </section>
   <div class="rail-foot"><p>Small Varsity, including Game Day and Coed. Non Tumbling is excluded.</p><p id="rail-coverage"></p><a href="https://tv.varsity.com/results" target="_blank" rel="noopener noreferrer">Varsity results directory ↗</a></div>
   </div>
 </aside>
@@ -73,7 +78,7 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
       <div class="field mobile-event"><label for="event-select">Competition</label><select id="event-select"><option value="">All regional events</option></select></div>
     </div>
     <div class="filter-bottom">
-      <div class="months" aria-label="Filter by month"><button type="button" data-month="" class="active" aria-pressed="true">All months</button><button type="button" data-month="10" aria-pressed="false">October</button><button type="button" data-month="11" aria-pressed="false">November</button><button type="button" data-month="12" aria-pressed="false">December</button></div>
+      <div class="months" aria-label="Filter by month"><button type="button" data-month="" class="active" aria-pressed="true">All months</button><button type="button" data-month="10" aria-pressed="false">October</button><button type="button" data-month="11" aria-pressed="false">November</button><button type="button" data-month="12" aria-pressed="false">December</button><button type="button" data-month="1" aria-pressed="false">January</button></div>
       <div class="filter-extras"><label class="check"><input id="zero" type="checkbox">Zero deductions</label><button id="reset" class="text-button" type="button">Reset filters</button></div>
     </div>
     <div id="results-notice" class="notice hidden"></div>
@@ -106,6 +111,9 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
     <p class="coverage-intro">Every matching event found in the results catalog is listed here, including competitions with no qualifying Small Varsity entries. Shared UCA/NCA/USA and UCA/UDA events are included because their names match your criteria.</p>
     <div id="coverage-notice" class="notice"></div>
     <div class="result-panel"><div class="scroll-table"><table class="coverage-table"><thead><tr><th scope="col">Competition</th><th scope="col">Date</th><th scope="col">Coverage</th><th class="num" scope="col">Entries</th><th scope="col">Qualifying divisions</th><th scope="col">Official results</th></tr></thead><tbody id="coverage-body"></tbody></table></div></div>
+    <h2 id="schedule-title" tabindex="-1">Scheduled regional inventory</h2>
+    <p id="schedule-coverage" class="coverage-intro"></p>
+    <div class="result-panel"><div class="scroll-table"><table class="schedule-table coverage-table" aria-label="Official scheduled regional inventory"><thead><tr><th scope="col">Competition / venue</th><th scope="col">Dates</th><th scope="col">Schedule status</th><th scope="col">Small Varsity availability</th><th scope="col">Source</th></tr></thead><tbody id="schedule-body"></tbody></table></div></div>
   </section>
   <section id="view-method" class="view" role="tabpanel" aria-labelledby="tab-method" hidden>
     <div class="method">
@@ -162,11 +170,13 @@ const teams=DATA.schools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).
 const divisions=[...new Set(DATA.rows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
 const rounds=[...new Set(DATA.rows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
 const state={event:'',month:'',sort:'date',direction:-1,page:0,view:'results',divisions:[...divisions],detail:null};
+const rangeLabel=DATA.resultsRange.startDate.slice(0,4)+'–'+DATA.resultsRange.endDate.slice(0,4);
+const scheduleStatus=status=>({'scheduled':'Scheduled / upcoming','awaiting-results':'Awaiting published results','collected':'Results collected','no-matching-divisions':'No qualifying published divisions','no-longer-listed':'No longer in source schedule — verify'})[status];
 const PAGE_SIZE=100;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=value=>value===null||value===undefined?'—':Number(value).toFixed(2);
 const cv=team=>/cumberland valley/i.test(team);
-const shortEvent=name=>name.replace(new RegExp('^'+DATA.year+'\\s+'),'');
+const shortEvent=name=>name.replace(/^\d{4}\s+/,'');
 const day=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const family=row=>/game[\s-]*day/i.test(row.division)?'Game Day':'Traditional';
 const monthOf=row=>eventMap.get(row.eventId).date.slice(5,7).replace(/^0/,'');
@@ -190,7 +200,7 @@ function schoolEvidence(s){
     const e=s.enrollment;
     const identity=s.identityStatus==='unresolved'
       ?`<p><strong>Identity unresolved.</strong> No city or PIAA class has been assigned. ${s.candidates.length?'Possible directory matches—not confirmed entrants:':'No defensible match was found in the consulted directories.'}</p>${s.candidates.length?'<ul>'+s.candidates.map(c=>`<li>${sourceLink(c.source,esc(c.name)+' · '+esc(c.city)+', '+esc(c.state)+' ↗')} <span>(${esc(c.year)})${c.piaaCandidate?' · PIAA '+esc(c.piaaCandidate.classification)+' for this candidate school only':''}</span></li>`).join('')+'</ul>':''}`
-      :`<p>${sourceLink(s.identitySource,esc(s.identityName)+' ↗')} · ${esc(locationText(s))} (${esc(s.cityType)}). ${s.identityStatus==='reviewed-alias'?'Reviewed distinctive name variant; not a verified tournament-registration match.':'Unambiguous consulted-directory name match; not a verified tournament-registration match.'}</p>`;
+      :`<p>${sourceLink(s.identitySource,esc(s.identityName)+' ↗')} · ${esc(locationText(s))} (${esc(s.cityType)}). ${s.identityEvidence?esc(s.identityEvidence.basis)+' Reviewed '+esc(s.identityEvidence.reviewedAt)+'. '+esc(s.identityEvidence.address)+'. Directory year '+esc(s.identityEvidence.directoryYear)+'.':s.identityStatus==='reviewed-alias'?'Reviewed distinctive name variant; not a verified tournament-registration match.':'Unambiguous consulted-directory name match; not a verified tournament-registration match.'}</p>`;
     const counts=e?`<p><strong>Enrollment evidence:</strong> ${e.complete?e.total.toLocaleString()+' students in grades 9–12':'Incomplete grades 9–12 campus count'} · ${esc(e.year)}. ${esc(e.caveat)}</p><p>${Object.entries(e.grades).map(([grade,count])=>`Grade ${esc(grade)}: ${Number.isInteger(count)&&count>=0?count.toLocaleString():'not reported'}`).join(' · ')}</p><p>${sourceLink(e.source,'Enrollment dataset / directory ↗')}</p>${e.gradeSources.length?'<p class="grade-links">'+e.gradeSources.map((url,index)=>sourceLink(url,'Grade '+(index+9)+' data ↗')).join('')+'</p>':''}`:'';
     const reports=s.uca.reported.map(r=>`<p>${sourceLink(r.source,esc(r.label)+' — regional evidence ↗')}</p>`).join('');
     return `<article><p>Varsity program #${esc(s.varsityId)}. School-size designations do not confirm Nationals/State entry, squad size, or qualification.</p><p><strong>UCA:</strong> ${ucaCell(s)}</p><p><strong>PIAA:</strong> ${piaaCell(s)}${s.piaa.enrollmentDate?' · Enrollment submitted '+esc(s.piaa.enrollmentDate):''}${s.piaa.schoolSource?' · '+sourceLink(s.piaa.schoolSource,'Current PIAA school record ↗'):''}</p>${identity}${counts}${reports}</article>`;
@@ -363,7 +373,10 @@ function renderResults(){
   document.querySelectorAll('.event-button').forEach(button=>button.classList.toggle('active',(button.dataset.event??'')===state.event));
 }
 function changeFilter(){state.page=0;closeSchoolDetails();renderResults()}
-function selectEvent(id){state.event=id;setView('results');changeFilter()}
+function selectEvent(id){
+  if(id==='schedule'){setView('coverage');$('schedule-title').focus();$('schedule-title').scrollIntoView();return}
+  state.event=id;setView('results');changeFilter();
+}
 function resetFilters(){
   state.event='';state.month='';state.sort='date';state.direction=-1;
   state.divisions=[...divisions];refreshResultsDivisions();
@@ -380,6 +393,8 @@ function renderCoverage(){
     return `<tr><td class="name-cell">${esc(shortEvent(e.name))}<span class="sub">${esc(e.location||'Location not supplied in catalog')}</span></td><td>${day(e.date)}${e.endDate!==e.date?'–'+day(e.endDate):''}</td><td><span class="badge ${ok?'status-ok':none?'status-none':'status-error'}">${ok?'Complete':none?'No qualifying divisions':'Collection problem'}</span>${e.issues.length?'<span class="sub">'+esc(e.issues.join(' '))+'</span>':''}</td><td class="num">${e.entries}</td><td>${e.divisions.length?e.divisions.map(esc).join('<br>'):'—'}</td><td>${sourceLink(e.source,'Official results ↗')}</td></tr>`;
   }).join('');
   prepareTableHead(document.querySelector('.coverage-table'));
+  $('schedule-body').innerHTML=DATA.scheduleEvents.map(event=>`<tr><td class="name-cell">${esc(event.name)}<span class="sub">${esc(event.location)} · ${esc(event.city)}, ${esc(event.state)}</span></td><td>${esc(event.date)}${event.endDate!==event.date?'–'+esc(event.endDate):''}</td><td><span class="badge">${esc(scheduleStatus(event.status))}</span></td><td>${event.entries===null?'Teams / divisions / entries not supplied; no scores inferred':event.entries+' published entries · '+event.divisions.map(esc).join(', ')}</td><td>${sourceLink(event.source,'Official schedule ↗')}${event.resultsEventId?'<span class="sub">'+sourceLink(eventMap.get(event.resultsEventId).source,'Results ↗')+'</span>':''}</td></tr>`).join('');
+  prepareTableHead(document.querySelector('.schedule-table'));
 }
 function csvDownload(rows,name){
   if(!rows.length){toast('There are no results to export.');return}
@@ -393,22 +408,29 @@ const refreshResultsDivisions=setupDivisions('division','divisions',changeFilter
 rounds.forEach(name=>option($('round'),name,name));
 [...new Set(DATA.schools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
 DATA.events.forEach(e=>option($('event-select'),e.id,shortEvent(e.name)));
+option($('event-select'),'schedule','Scheduled / upcoming regionals');
 $('event-count').textContent=DATA.events.length+' found';
 $('event-list').innerHTML=DATA.events.map(e=>`<button type="button" class="event-button" data-event="${esc(e.id)}" aria-label="${esc(shortEvent(e.name))}, ${e.entries} entries"><span class="event-date">${new Date(e.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}<b>${Number(e.date.slice(8))}</b></span><span class="event-label">${esc(shortEvent(e.name))}</span><span class="event-count">${e.entries}</span></button>`).join('');
-$('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> matching events</span><span><strong>${DATA.rows.length.toLocaleString()}</strong> entries</span><span><strong>${teams.length}</strong> programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
+$('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> results events</span><span><strong>${DATA.rows.length.toLocaleString()}</strong> entries</span><span><strong>${teams.length}</strong> programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
 const research=DATA.schoolResearch;
 const championship=DATA.championshipResearch;
 const asOfLabel=new Date(DATA.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'});
 const decemberRows=DATA.rows.filter(row=>eventMap.get(row.eventId).date.slice(5,7)==='12').length;
 const coverageMessage=(decemberRows?`${decemberRows} December entries collected`:'No matching December results available')+` as of ${asOfLabel} Eastern. Future competitions are outside this snapshot.`;
-document.title=`Regional scout · ${DATA.year} UCA results`;
-$('page-title').textContent=`${DATA.year} Regional results`;
-$('snapshot').innerHTML=`<strong>${DATA.year} · October–December</strong><br>Snapshot through ${esc(asOfLabel)} Eastern`;
+document.title=`Regional scout · ${rangeLabel} UCA results`;
+$('page-title').textContent=`${rangeLabel} Regional results`;
+$('snapshot').innerHTML=`<strong>October ${DATA.resultsRange.startDate.slice(0,4)}–January ${DATA.resultsRange.endDate.slice(0,4)}</strong><br>Results snapshot through ${esc(asOfLabel)} Eastern`;
 $('rail-coverage').textContent=coverageMessage;
 $('scope-description').textContent=DATA.scope;
 $('december-coverage').textContent=coverageMessage;
+const scheduleResearch=DATA.scheduleResearch;
+const upcoming=DATA.scheduleEvents.filter(event=>event.status==='scheduled');
+$('schedule-list').innerHTML=upcoming.map(event=>`<a class="event-button" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer"><span class="event-date">${new Date(event.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}<b>${Number(event.date.slice(8))}</b></span><span class="event-label">${esc(event.name)}<span class="sub">${esc(event.city)}, ${esc(event.state)} · Scheduled ↗</span></span></a>`).join('');
+const january=upcoming.filter(event=>event.date.slice(0,7)===scheduleResearch.endDate.slice(0,7)).length;
+$('schedule-rail-note').textContent=`${upcoming.length} upcoming matches. ${january} matching January regionals in the verified schedule. Teams and scores not supplied.`;
+$('schedule-coverage').textContent=`${scheduleResearch.coverage} Checked ${scheduleResearch.sessionsChecked} sessions across ${scheduleResearch.pagesChecked} pages on ${new Date(scheduleResearch.asOf).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. ${january} upcoming January regionals match both name criteria. Awaiting results or no longer listed does not mean nonparticipation.`;
 $('championship-research-summary').textContent=`Collected ${championship.piaaRows} PIAA Finals entries and ${championship.nationalsRows.toLocaleString()} included Nationals round entries. ${championship.piaaMatched} current programs have a PA-identity-supported Finals name match; ${championship.piaaPossible} have possible PA matches. Nationals: ${championship.nationalsMatched} directory-supported name matches and ${championship.nationalsPossible} identity-unconfirmed name matches. Other programs have no included result found by name.`;
-$('school-research-summary').textContent=`${research.programs} Varsity program identities (${schoolNameCounts.size} display names). ${research.matched} have a directory match; ${research.unresolvedIdentity} retain unresolved school identity. UCA: ${research.reportedUca} have an explicit regional DI/DII label and ${research.estimatedUca} have an enrollment-based estimate. PIAA: ${research.officialPiaa} have an official school class. ${research.reviewUca} UCA records have differing regional and historical-enrollment evidence.`;
+$('school-research-summary').textContent=`${research.programs} Varsity program identities (${schoolNameCounts.size} display names). ${research.matched} have directory-supported or explicitly reviewed identities; ${research.unresolvedIdentity} retain unresolved school identity. UCA: ${research.reportedUca} have an explicit regional DI/DII label and ${research.estimatedUca} have an enrollment-based estimate. PIAA: ${research.officialPiaa} have an official school class. ${research.reviewUca} UCA records have differing regional and historical-enrollment evidence.`;
 $('collection-details').textContent=`${DATA.events.length} matching events found. ${DATA.events.filter(e=>e.status==='collected').length} contain qualifying entries; ${DATA.events.filter(e=>e.status==='no-matching-divisions').length} have no qualifying divisions. Snapshot retrieved ${new Date(DATA.retrievedAt).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern.`;
 document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setView(tab.id.replace('tab-','')));tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.tab')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click();list[next].focus()})});
 $('search').addEventListener('input',changeFilter);
@@ -440,7 +462,7 @@ $('school-details').addEventListener('click',event=>{
   const rect=$('school-details').getBoundingClientRect();
   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeSchoolDetails();
 });
-$('export').addEventListener('click',()=>csvDownload(filtered(),`uca-regionals-${DATA.year}-results.csv`));
+$('export').addEventListener('click',()=>csvDownload(filtered(),`uca-regionals-${rangeLabel}-results.csv`));
 $('prev-page').addEventListener('click',()=>{state.page--;renderResults();scrollToTable($('results-table'))});$('next-page').addEventListener('click',()=>{state.page++;renderResults();scrollToTable($('results-table'))});
 renderResults();renderCoverage();
 }

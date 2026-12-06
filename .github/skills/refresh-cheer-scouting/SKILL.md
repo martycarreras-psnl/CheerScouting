@@ -15,7 +15,11 @@ Work from this repository's checkout, not another session or its main checkout.
 
 The page fetches JSON directly: never embed a duplicate dataset or rebuild HTML after replacing JSON. For a supplied replacement JSON, validate it using `node scripts/validate.js path/to/candidate.json`, then use `refresh.atomic_replace` for backend audit validation and atomic replacement. Keep all 2026 championship scores identical to `data/championships-2026.json`.
 
-Scope is explicitly 2026, October–December, titles containing both UCA and Regional. Current as-of time is Eastern; historical evidence dates stay historical. Never roll championship years, certify current enrollment, merge program IDs by names, or use three-row previews as full standings.
+Results scope is explicitly October 2026–January 2027, retaining all original October–December standings. The separate scheduled inventory covers December 2026–January 2027. Titles must contain both UCA and Regional (not Challenges or Nationals). Current as-of time is Eastern; historical evidence dates stay historical. Never roll championship years, certify current enrollment, merge program IDs by names, or use three-row previews as full standings.
+
+Contract v2 includes `scheduleEvents`, `scheduleResearch` and `resultsRange`. The official public myVarsity catalog is paginated across all brands; all session totals/pages must match. Future entries/divisions are null, not zero. Dates reached become awaiting-results or link unique matching published results; removed schedule events retain a visible no-longer-listed state. A failed schedule read must abort the regional refresh too.
+
+Preserve `data/school-overrides.json`: Springfield Varsity 110035 is user-provided NCES 422260001950, Springfield (Delco), PA, not Springfield Township. Historical grades 9–12 enrollment 1,434 supports UCA DI estimate; PIAA profile 11030 explicitly confirms 3A using 578 classification girls. Do not use the NCES all-grade female count, assign all same-name IDs, or upgrade ambiguous Nationals name-only matches to verified program matches.
 
 Automatic refresh runs Monday **08:00 UTC** (`0 8 * * 1`). Actions → **Refresh regional results** → **Run workflow** is the manual option. A successful refresh commits only JSON and calls the validated Pages workflow explicitly because pushes made with `GITHUB_TOKEN` do not start another push workflow.
 
@@ -27,6 +31,6 @@ Automatic refresh runs Monday **08:00 UTC** (`0 8 * * 1`). Actions → **Refresh
 - Page reports a load error: inspect `data/scouting.json`, schema, network response, and console. Missing/invalid data must never fall back to embedded stale data.
 - Pages deployment failure: enable Settings → Pages → Source → GitHub Actions. Check Actions write permissions, branch protections, and `github-pages` environment approval requirements.
 - Protected `main`: direct refresh commits may be rejected. Report the permissions blocker; do not bypass protection or open an unsolicited PR.
-- Changing the regional year requires an explicit model/schema/UI review; the automatic refresh remains on 2026 even after New Year.
+- Changing the range requires an explicit model/schema/UI review; automatic refresh remains on October 2026–January 2027 even after the season ends.
 
 See `README.md` for publishing and `data/CONTRACT.md` for the versioned model.

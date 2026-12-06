@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_results as collector
 import refresh
+import collect_schedule as schedule
 
 
 class ModelTests(unittest.TestCase):
@@ -112,13 +113,30 @@ class ModelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lost previously"):
             refresh.reconcile(self.data, regional, self.audit)
         original = refresh.DATA.read_bytes()
-        with patch.object(sys, "argv", ["refresh.py"]), patch.object(collector, "collect", side_effect=TimeoutError("source unavailable")):
+        with patch.object(sys, "argv", ["refresh.py"]), patch.object(schedule, "collect", return_value=(self.data["scheduleEvents"], self.data["scheduleResearch"])), patch.object(collector, "collect", side_effect=TimeoutError("source unavailable")):
             with self.assertRaises(TimeoutError):
                 refresh.main()
         self.assertEqual(refresh.DATA.read_bytes(), original)
 
     def test_freedom_area_is_not_freedom(self):
         self.assertNotEqual(refresh.name_key("Freedom High School"), refresh.name_key("Freedom Area High School"))
+
+    def test_springfield_override_persists_and_other_program_is_not_assigned(self):
+        result = refresh.reconcile(self.data, self.data, self.audit)
+        springfield = next(s for s in result["schools"] if s["id"] == "varsity:110035")
+        self.assertEqual(springfield["identityStatus"], "user-provided")
+        self.assertEqual(springfield["state"], "PA")
+        self.assertEqual(springfield["enrollment"]["grades"], {"9": 396, "10": 344, "11": 326, "12": 368})
+        self.assertEqual(springfield["uca"]["estimatedDivision"], "DI")
+        self.assertEqual(springfield["piaa"]["femaleEnrollment"], 578)
+        self.assertEqual(springfield["piaa"]["classification"], "3A")
+        self.assertEqual(springfield["pastNationals"]["status"], "possible")
+        self.assertEqual(springfield["pastPiaa"]["status"], "name-match")
+        other = refresh.unknown_school("99999999", "Springfield Township High School", self.audit)
+        self.assertIsNone(other["state"])
+        springfield["identitySource"] = "https://example.com/wrong"
+        with self.assertRaisesRegex(ValueError, "override was lost"):
+            refresh.validate(result)
 
 
 class CollectorTests(unittest.TestCase):
@@ -179,6 +197,94 @@ class CollectorTests(unittest.TestCase):
         self.assertIn("101", found)
         self.assertNotIn("102", found)
         self.assertEqual(get.call_args_list[1].args[1]["offset"], 100)
+
+    def test_january_2027_can_be_collected_but_february_is_excluded(self):
+        def card(i, date):
+            return {"type": "card:event", "title": "2027 UCA Test Regional",
+                    "label1Parts": {"startDateTime": date, "endDateTime": date},
+                    "action": {"analytics": {"nodeId": i}, "url": "/events/" + str(i)}}
+        cards = [card(1, "2027-01-10T12:00:00-05:00"), card(2, "2027-02-01T12:00:00-05:00")]
+        with patch.object(collector, "get", return_value={"sections": [{"items": cards}]}), patch.object(collector, "AS_OF", dt.datetime(2027, 2, 2, tzinfo=collector.EASTERN)):
+            self.assertEqual(set(collector.discover("Regional")), {"1"})
+
+    def test_known_schedule_without_result_filters_is_not_claimed_empty_standings(self):
+        good = self.event()
+        good.update(date="2026-11-10", endDate="2026-11-10", url=good["source"], location="")
+        awaiting = self.event()
+        awaiting.update(id="2", date="2026-12-06", endDate="2026-12-06", url=good["source"], location="")
+        def collect(event):
+            if event["id"] == "2":
+                event.update(status="unavailable", issues=["Results page has no structured division filters."])
+                return event, []
+            event.update(status="collected", entries=1, divisions=["Small Varsity"])
+            rows = collector.parse_rows(self.table(), event, "Small Varsity", "Finals", event["source"])
+            return event, rows
+        with patch.object(collector, "discover", return_value={"1": good, "2": awaiting}), patch.object(collector, "collect_event", side_effect=collect):
+            result = collector.collect(pending_schedule=[awaiting])
+        self.assertEqual([e["id"] for e in result["events"]], ["1"])
+        with patch.object(collector, "discover", return_value={"1": good, "2": awaiting}), patch.object(collector, "collect_event", side_effect=collect):
+            with self.assertRaisesRegex(ValueError, "events require resolution"):
+                collector.collect()
+
+
+class ScheduleTests(unittest.TestCase):
+    def row(self, i, name="UCA/NCA/UDA/USA - Regional", date="2027-01-09"):
+        return {"id": i, "eventId": i, "eventName": name, "eventSessionStartDate": date + "T00:00:00",
+                "eventStartDate": date + "T00:00:00", "eventEndDate": date + "T00:00:00",
+                "isDateTBD": False, "isActive": True, "eventStatus": "Active",
+                "cityTown": "Town", "stateProvince": "PA", "primaryFacility": "Arena"}
+
+    def page(self, rows, page=0, total=None):
+        total = len(rows) if total is None else total
+        return {"success": True, "data": rows, "pagination": {"pageIndex": page, "pageSize": 100,
+                "totalRecords": total, "totalPages": (total + 99) // 100,
+                "hasNextPage": (page + 1) * 100 < total}}
+
+    def test_all_pages_shared_brand_filter_year_and_null_availability(self):
+        first = [self.row(i, "NCA Other Event", "2026-12-10") for i in range(100)]
+        second = [self.row(100), self.row(101, "UCA Nationals"), self.row(102, "UCA Garden State Challenge")]
+        with patch.object(schedule, "request_page", side_effect=[self.page(first, total=103), self.page(second, 1, 103)]):
+            events, metadata = schedule.collect(as_of="2026-12-05T23:00:00-05:00")
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["date"], "2027-01-09")
+        self.assertEqual(events[0]["status"], "scheduled")
+        self.assertIsNone(events[0]["entries"])
+        self.assertIsNone(events[0]["divisions"])
+        self.assertEqual(metadata["sessionsChecked"], 103)
+        self.assertEqual(metadata["pagesChecked"], 2)
+
+    def test_empty_partial_duplicate_and_failed_sources_raise(self):
+        cases = [self.page([]), self.page([self.row(1)], total=2),
+                 self.page([self.row(1), self.row(1)]), {"success": False, "errorMessage": "unavailable"},
+                 self.page([self.row(1, date="2027-02-01")])]
+        for payload in cases:
+            with self.subTest(payload=payload):
+                with patch.object(schedule, "request_page", return_value=payload):
+                    with self.assertRaises(ValueError):
+                        schedule.collect()
+
+    def test_transition_to_awaiting_results_collected_and_removed_is_explicit(self):
+        with patch.object(schedule, "request_page", return_value=self.page([self.row(1)])):
+            events, _ = schedule.collect(as_of="2026-12-05T23:00:00-05:00")
+        schedule.reconcile_status(events, [], "2027-01-10T12:00:00-05:00")
+        self.assertEqual(events[0]["status"], "awaiting-results")
+        self.assertIsNone(events[0]["entries"])
+        result = {"id": "tv1", "name": "2027 UCA/NCA/UDA/USA Regional", "date": "2027-01-09",
+                  "entries": 2, "divisions": ["Small Varsity"], "status": "collected"}
+        schedule.reconcile_status(events, [result], "2027-01-10T12:00:00-05:00")
+        self.assertEqual(events[0]["status"], "collected")
+        self.assertEqual(events[0]["resultsEventId"], "tv1")
+        with patch.object(schedule, "request_page", return_value=self.page([self.row(2, "NCA Other Event")])):
+            retained, _ = schedule.collect(previous=events, as_of="2027-01-10T12:00:00-05:00")
+        self.assertEqual(retained[0]["status"], "no-longer-listed")
+        self.assertIsNone(retained[0]["entries"])
+
+    def test_schedule_network_failure_keeps_published_json(self):
+        original = refresh.DATA.read_bytes()
+        with patch.object(sys, "argv", ["refresh.py"]), patch.object(schedule, "request_page", side_effect=TimeoutError("schedule unavailable")):
+            with self.assertRaises(TimeoutError):
+                refresh.main()
+        self.assertEqual(refresh.DATA.read_bytes(), original)
 
 
 if __name__ == "__main__":

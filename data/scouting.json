@@ -1,12 +1,16 @@
 {
-  "asOf": "2026-12-05T21:56:28.279554-05:00",
-  "retrievedAt": "2026-12-05T21:57:19.803976-05:00",
+  "asOf": "2026-12-05T22:11:41.631370-05:00",
+  "retrievedAt": "2026-12-05T22:13:03.124095-05:00",
   "year": 2026,
   "months": [
     10,
     11,
     12
   ],
+  "resultsRange": {
+    "startDate": "2026-10-01",
+    "endDate": "2027-01-31"
+  },
   "events": [
     {
       "id": "16506556",
@@ -8682,7 +8686,7 @@
       "schoolId": "varsity:842"
     }
   ],
-  "scope": "Events whose titles contain UCA and Regional, October-December 2026, through December 05, 2026 Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded.",
+  "scope": "Events whose titles contain UCA and Regional, October 2026–January 2027, through December 05, 2026 Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded. Future schedule inventory is separate from published standings.",
   "catalogChecks": [
     "UCA Regional",
     "Regional"
@@ -8695,18 +8699,106 @@
     "Coverage stops at December 05, 2026 Eastern; future competitions and events absent from the source catalog are not included.",
     "Team identity uses the exact program name supplied by Varsity. Team aliases are not automatically merged."
   ],
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "scheduleEvents": [
+    {
+      "id": "myvarsity:7361",
+      "name": "UCA - Empire Regional",
+      "date": "2026-12-06",
+      "endDate": "2026-12-06",
+      "city": "Hempstead",
+      "state": "NY",
+      "location": "Hofstra University - David S. Mack Complex",
+      "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7361",
+      "status": "scheduled",
+      "entries": null,
+      "divisions": null,
+      "resultsEventId": null,
+      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+    },
+    {
+      "id": "myvarsity:7365",
+      "name": "UCA - Keystone Regional",
+      "date": "2026-12-06",
+      "endDate": "2026-12-06",
+      "city": "Reading",
+      "state": "PA",
+      "location": "Santander Arena",
+      "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7365",
+      "status": "scheduled",
+      "entries": null,
+      "divisions": null,
+      "resultsEventId": null,
+      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+    },
+    {
+      "id": "myvarsity:7377",
+      "name": "UCA - Orlando Regional",
+      "date": "2026-12-12",
+      "endDate": "2026-12-12",
+      "city": "Orlando",
+      "state": "FL",
+      "location": "Orange County Convention Center - West",
+      "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7377",
+      "status": "scheduled",
+      "entries": null,
+      "divisions": null,
+      "resultsEventId": null,
+      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+    },
+    {
+      "id": "myvarsity:7380",
+      "name": "UCA - Salt Lake City Regional",
+      "date": "2026-12-12",
+      "endDate": "2026-12-12",
+      "city": "Kaysville",
+      "state": "UT",
+      "location": "Davis High School",
+      "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7380",
+      "status": "scheduled",
+      "entries": null,
+      "divisions": null,
+      "resultsEventId": null,
+      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+    },
+    {
+      "id": "myvarsity:7368",
+      "name": "UCA - Louisiana Regional",
+      "date": "2026-12-20",
+      "endDate": "2026-12-20",
+      "city": "Lafayette",
+      "state": "LA",
+      "location": "CAJUNDOME Arena",
+      "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7368",
+      "status": "scheduled",
+      "entries": null,
+      "divisions": null,
+      "resultsEventId": null,
+      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+    }
+  ],
+  "scheduleResearch": {
+    "asOf": "2026-12-05T22:11:32.592048-05:00",
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-31",
+    "catalogSource": "https://events.myvarsity.com/events/search?eventType=competitions",
+    "apiSource": "https://events.myvarsity.com/api/apim-public/api/events/competition/search",
+    "brandSource": "https://www.varsity.com/uca/school/competitions/regionals/",
+    "sessionsChecked": 136,
+    "pagesChecked": 2,
+    "coverage": "All pages of the public myVarsity competition catalog for December 2026–January 2027, across brands. Titles must contain both UCA and Regional. Coverage is limited to this official published catalog; not unpublished events. No inferred teams, divisions or scores."
+  },
   "schoolResearch": {
     "publicYear": "2024–2025",
     "privateYear": "2023–2024",
     "piaaSeason": "2026–2027 / 2027–2028",
     "programs": 362,
-    "matched": 200,
+    "matched": 201,
     "reportedUca": 137,
-    "estimatedUca": 122,
-    "officialPiaa": 30,
+    "estimatedUca": 123,
+    "officialPiaa": 31,
     "reviewUca": 3,
-    "unresolvedIdentity": 162
+    "unresolvedIdentity": 161
   },
   "championshipResearch": {
     "year": 2026,
@@ -8720,8 +8812,8 @@
     "piaaRows": 39,
     "nationalsMatched": 125,
     "nationalsPossible": 104,
-    "piaaMatched": 11,
-    "piaaPossible": 6
+    "piaaMatched": 12,
+    "piaaPossible": 5
   },
   "schools": [
     {
@@ -38210,106 +38302,45 @@
       "id": "varsity:110035",
       "varsityId": "110035",
       "name": "Springfield High School",
-      "city": null,
-      "state": null,
-      "cityType": "Unresolved",
-      "identityStatus": "unresolved",
-      "identityName": null,
-      "identitySource": null,
-      "candidates": [
-        {
-          "id": "nces:173708003838",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "IL",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=173708003838"
+      "city": "Springfield",
+      "state": "PA",
+      "cityType": "User-provided NCES identity; PIAA mailing city",
+      "identityStatus": "user-provided",
+      "identityName": "Springfield HS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950",
+      "candidates": [],
+      "enrollment": {
+        "total": 1434,
+        "grades": {
+          "9": 396,
+          "10": 344,
+          "11": 326,
+          "12": 368
         },
-        {
-          "id": "nces:220102000773",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "LA",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=220102000773"
-        },
-        {
-          "id": "nces:251113002724",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "MA",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=251113002724"
-        },
-        {
-          "id": "nces:390448101701",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "OH",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=390448101701"
-        },
-        {
-          "id": "nces:390482203154",
-          "name": "Springfield High School",
-          "city": "Holland",
-          "state": "OH",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=390482203154"
-        },
-        {
-          "id": "nces:390483703229",
-          "name": "Springfield High School",
-          "city": "New Middletown",
-          "state": "OH",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=390483703229"
-        },
-        {
-          "id": "nces:411167000594",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "OR",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=411167000594"
-        },
-        {
-          "id": "nces:422260001950",
-          "name": "Springfield HS",
-          "city": "Springfield",
-          "state": "PA",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950"
-        },
-        {
-          "id": "nces:470360001503",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "TN",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=470360001503"
-        },
-        {
-          "id": "nces:500753000300",
-          "name": "Springfield High School",
-          "city": "Springfield",
-          "state": "VT",
-          "year": "2024–2025",
-          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=500753000300"
-        }
-      ],
-      "enrollment": null,
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950",
+        "gradeSources": [
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950"
+        ],
+        "caveat": "Historical NCES grades 9–12 enrollment, not verified current eligible/cooperative enrollment or Nationals registration. Directory information is 2025–2026; enrollment is 2024–2025."
+      },
       "uca": {
-        "division": null,
-        "basis": "unknown",
-        "estimatedDivision": null,
+        "division": "DI",
+        "basis": "estimate",
+        "estimatedDivision": "DI",
         "reported": [],
         "review": false
       },
       "piaa": {
-        "classification": null,
-        "status": "unresolved",
-        "femaleEnrollment": null
+        "classification": "3A",
+        "status": "official",
+        "femaleEnrollment": 578,
+        "district": "1",
+        "enrollmentDate": "Monday, October 13, 2025",
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/directory/details.aspx?ID=11030",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11030"
       },
       "pastNationals": {
         "status": "possible",
@@ -38407,7 +38438,7 @@
         ]
       },
       "pastPiaa": {
-        "status": "possible",
+        "status": "name-match",
         "rows": [
           {
             "id": "piaa:3A Small Varsity:4",
@@ -38429,6 +38460,14 @@
             "source": "https://www.piaa.org/assets/web/documents/3A%20SMALL%20FINALS.pdf#page=1"
           }
         ]
+      },
+      "identityEvidence": {
+        "basis": "User-provided NCES identity, corroborated by the matching PIAA school address; not a verified Varsity registration identity.",
+        "reviewedAt": "2026-12-05",
+        "directoryYear": "2025–2026",
+        "address": "200 S Rolling Road, Springfield, PA 19064",
+        "county": "Delaware County",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422260001950"
       }
     },
     {

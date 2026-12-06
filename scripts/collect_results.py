@@ -25,6 +25,7 @@ EASTERN = ZoneInfo("America/New_York")
 AS_OF = dt.datetime.now(EASTERN)
 YEAR = 2026
 MONTHS = (10, 11, 12)
+RESULTS_RANGE = {"startDate": "2026-10-01", "endDate": "2027-01-31"}
 lock = threading.Lock()
 request_count = 0
 
@@ -80,7 +81,7 @@ def discover(search):
             start = dt.datetime.fromisoformat(raw_start).astimezone(EASTERN)
             dates.append(start)
             title = card["title"]
-            if not (start.year == YEAR and start.month in MONTHS and start <= AS_OF):
+            if not (RESULTS_RANGE["startDate"] <= start.date().isoformat() <= RESULTS_RANGE["endDate"] and start <= AS_OF):
                 continue
             if not (re.search(r"\bUCA\b", title, re.I) and re.search(r"\bRegional\b", title, re.I)):
                 continue
@@ -206,7 +207,7 @@ def collect_event(event):
     return event, rows
 
 
-def collect():
+def collect(pending_schedule=()):
     global AS_OF
     AS_OF = dt.datetime.now(EASTERN)
     started = time.monotonic()
@@ -225,6 +226,18 @@ def collect():
             events.append(event)
             rows.extend(entries)
     events.sort(key=lambda event: (event["date"], event["name"]), reverse=True)
+    # A known scheduled event may legitimately have no published results yet.
+    pending_keys = {
+        (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"])
+        for event in pending_schedule
+    }
+    events = [
+        event for event in events
+        if not (
+            event["status"] == "unavailable" and event["entries"] == 0
+            and (re.sub(r"[^a-z0-9]", "", re.sub(r"^\d{4}\s+", "", event["name"].casefold())), event["date"]) in pending_keys
+        )
+    ]
     rows.sort(key=lambda row: (row["eventId"], row["division"], row["round"], str(row["rank"])))
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)):
@@ -239,8 +252,8 @@ def collect():
     through = AS_OF.strftime("%B %d, %Y")
     payload = {
         "asOf": AS_OF.isoformat(), "retrievedAt": dt.datetime.now(EASTERN).isoformat(),
-        "year": YEAR, "months": list(MONTHS), "events": events, "rows": rows,
-        "scope": f"Events whose titles contain UCA and Regional, October-December {YEAR}, through {through} Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded.",
+        "year": YEAR, "months": list(MONTHS), "resultsRange": RESULTS_RANGE.copy(), "events": events, "rows": rows,
+        "scope": f"Events whose titles contain UCA and Regional, October 2026–January 2027, through {through} Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded. Future schedule inventory is separate from published standings.",
         "catalogChecks": ["UCA Regional", "Regional"], "catalogCrossCheckAdded": difference,
         "themeSource": "https://en.wikipedia.org/wiki/Cumberland_Valley_High_School",
         "notes": [
