@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-05T22:11:41.631370-05:00",
-  "retrievedAt": "2026-12-05T22:13:03.124095-05:00",
+  "asOf": "2026-12-05T22:14:46.129363-05:00",
+  "retrievedAt": "2026-12-05T22:15:43.847145-05:00",
   "year": 2026,
   "months": [
     10,
@@ -8714,7 +8714,7 @@
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
-      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+      "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     },
     {
       "id": "myvarsity:7365",
@@ -8729,7 +8729,7 @@
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
-      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+      "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     },
     {
       "id": "myvarsity:7377",
@@ -8744,7 +8744,7 @@
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
-      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+      "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     },
     {
       "id": "myvarsity:7380",
@@ -8759,7 +8759,7 @@
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
-      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+      "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     },
     {
       "id": "myvarsity:7368",
@@ -8774,11 +8774,11 @@
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
-      "lastSeenAt": "2026-12-05T22:11:32.592048-05:00"
+      "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     }
   ],
   "scheduleResearch": {
-    "asOf": "2026-12-05T22:11:32.592048-05:00",
+    "asOf": "2026-12-05T22:14:43.633675-05:00",
     "startDate": "2026-12-01",
     "endDate": "2027-01-31",
     "catalogSource": "https://events.myvarsity.com/events/search?eventType=competitions",
