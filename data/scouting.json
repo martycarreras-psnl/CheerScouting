@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-05T19:47:42-05:00",
-  "retrievedAt": "2026-12-05T19:51:22.554370-05:00",
+  "asOf": "2026-12-05T21:56:28.279554-05:00",
+  "retrievedAt": "2026-12-05T21:57:19.803976-05:00",
   "year": 2026,
   "months": [
     10,
@@ -8,6 +8,43 @@
     12
   ],
   "events": [
+    {
+      "id": "16506556",
+      "name": "2026 UCA Wisconsin Regional",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Indian Trails High School · KENOSHA, WI",
+      "url": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional",
+      "source": "https://tv.varsity.com/events/16506556/results",
+      "status": "collected",
+      "divisions": [
+        "Small Varsity",
+        "Small Varsity Coed",
+        "Small Varsity Coed Game Day",
+        "Small Varsity Game Day",
+        "Small Varsity Intermediate"
+      ],
+      "entries": 18,
+      "issues": []
+    },
+    {
+      "id": "16506551",
+      "name": "2026 UCA Lakeland Regional",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "RP Funding Center · Lakeland, FL",
+      "url": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional",
+      "source": "https://tv.varsity.com/events/16506551/results",
+      "status": "collected",
+      "divisions": [
+        "Small Varsity",
+        "Small Varsity Coed",
+        "Small Varsity Game Day",
+        "Small Varsity Intermediate"
+      ],
+      "entries": 17,
+      "issues": []
+    },
     {
       "id": "16156131",
       "name": "2026 UCA Southwest Regional",
@@ -1253,6 +1290,86 @@
       "schoolId": "varsity:44696"
     },
     {
+      "id": "16156060:Small Varsity Division II:Finals:row-9-10945",
+      "eventId": "16156060",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Bullitt Central High School",
+      "teamDetail": "Bullitt Central High School VA CH AL",
+      "rank": "10",
+      "raw": 73.8,
+      "deductions": 1.0,
+      "performance": 72.8,
+      "score": 72.8,
+      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437780",
+      "schoolId": "varsity:10945"
+    },
+    {
+      "id": "16156060:Small Varsity Division II:Finals:row-10-5267",
+      "eventId": "16156060",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Assumption High School",
+      "teamDetail": "Assumption High School VA CH AL",
+      "rank": "11",
+      "raw": 72.3,
+      "deductions": 3.0,
+      "performance": 69.3,
+      "score": 69.3,
+      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16436316",
+      "schoolId": "varsity:5267"
+    },
+    {
+      "id": "16156060:Small Varsity Division II:Finals:row-11-89171",
+      "eventId": "16156060",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Pikeville High School",
+      "teamDetail": "Pikeville High School VA CH AL",
+      "rank": "12",
+      "raw": 71.5,
+      "deductions": 2.5,
+      "performance": 69.0,
+      "score": 69.0,
+      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437986",
+      "schoolId": "varsity:89171"
+    },
+    {
+      "id": "16156060:Small Varsity Division II:Finals:row-12-121365",
+      "eventId": "16156060",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Walton-Verona High School",
+      "teamDetail": "Walton-Verona High School VA CH AL",
+      "rank": "13",
+      "raw": 66.2,
+      "deductions": 1.0,
+      "performance": 65.2,
+      "score": 65.2,
+      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437509",
+      "schoolId": "varsity:121365"
+    },
+    {
+      "id": "16156060:Small Varsity Division II:Finals:row-13-97388",
+      "eventId": "16156060",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Shelby Valley High School",
+      "teamDetail": "Shelby Valley High School VA CH AL",
+      "rank": "14",
+      "raw": 66.5,
+      "deductions": 3.0,
+      "performance": 63.5,
+      "score": 63.5,
+      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437419",
+      "schoolId": "varsity:97388"
+    },
+    {
       "id": "16156060:Small Varsity Division II:Finals:row-1-14467",
       "eventId": "16156060",
       "division": "Small Varsity Division II",
@@ -1379,86 +1496,6 @@
       "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": "https://tv.varsity.com/events/16156060/videos?playing=16436779",
       "schoolId": "varsity:28156"
-    },
-    {
-      "id": "16156060:Small Varsity Division II:Finals:row-9-10945",
-      "eventId": "16156060",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Bullitt Central High School",
-      "teamDetail": "Bullitt Central High School VA CH AL",
-      "rank": "10",
-      "raw": 73.8,
-      "deductions": 1.0,
-      "performance": 72.8,
-      "score": 72.8,
-      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437780",
-      "schoolId": "varsity:10945"
-    },
-    {
-      "id": "16156060:Small Varsity Division II:Finals:row-10-5267",
-      "eventId": "16156060",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Assumption High School",
-      "teamDetail": "Assumption High School VA CH AL",
-      "rank": "11",
-      "raw": 72.3,
-      "deductions": 3.0,
-      "performance": 69.3,
-      "score": 69.3,
-      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16436316",
-      "schoolId": "varsity:5267"
-    },
-    {
-      "id": "16156060:Small Varsity Division II:Finals:row-11-89171",
-      "eventId": "16156060",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Pikeville High School",
-      "teamDetail": "Pikeville High School VA CH AL",
-      "rank": "12",
-      "raw": 71.5,
-      "deductions": 2.5,
-      "performance": 69.0,
-      "score": 69.0,
-      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437986",
-      "schoolId": "varsity:89171"
-    },
-    {
-      "id": "16156060:Small Varsity Division II:Finals:row-12-121365",
-      "eventId": "16156060",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Walton-Verona High School",
-      "teamDetail": "Walton-Verona High School VA CH AL",
-      "rank": "13",
-      "raw": 66.2,
-      "deductions": 1.0,
-      "performance": 65.2,
-      "score": 65.2,
-      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437509",
-      "schoolId": "varsity:121365"
-    },
-    {
-      "id": "16156060:Small Varsity Division II:Finals:row-13-97388",
-      "eventId": "16156060",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Shelby Valley High School",
-      "teamDetail": "Shelby Valley High School VA CH AL",
-      "rank": "14",
-      "raw": 66.5,
-      "deductions": 3.0,
-      "performance": 63.5,
-      "score": 63.5,
-      "source": "https://tv.varsity.com/events/16156060-2026-uca-uda-bluegrass-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156060/videos?playing=16437419",
-      "schoolId": "varsity:97388"
     },
     {
       "id": "16156060:Small Varsity Division II Game Day:Finals:row-0-69176",
@@ -2037,6 +2074,22 @@
       "schoolId": "varsity:224"
     },
     {
+      "id": "16156062:Small Varsity Intermediate Division II:Finals:row-9-85521",
+      "eventId": "16156062",
+      "division": "Small Varsity Intermediate Division II",
+      "round": "Finals",
+      "team": "Pelham High School",
+      "teamDetail": "Pelham High School VA CH AL",
+      "rank": "10",
+      "raw": 66.0,
+      "deductions": 6.0,
+      "performance": 66.6667,
+      "score": 66.6667,
+      "source": "https://tv.varsity.com/events/16156062-2026-uca-magic-city-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Intermediate+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156062/videos?playing=16373632",
+      "schoolId": "varsity:85521"
+    },
+    {
       "id": "16156062:Small Varsity Intermediate Division II:Finals:row-1-68522",
       "eventId": "16156062",
       "division": "Small Varsity Intermediate Division II",
@@ -2163,22 +2216,6 @@
       "source": "https://tv.varsity.com/events/16156062-2026-uca-magic-city-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Intermediate+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": "https://tv.varsity.com/events/16156062/videos?playing=16374402",
       "schoolId": "varsity:126119"
-    },
-    {
-      "id": "16156062:Small Varsity Intermediate Division II:Finals:row-9-85521",
-      "eventId": "16156062",
-      "division": "Small Varsity Intermediate Division II",
-      "round": "Finals",
-      "team": "Pelham High School",
-      "teamDetail": "Pelham High School VA CH AL",
-      "rank": "10",
-      "raw": 66.0,
-      "deductions": 6.0,
-      "performance": 66.6667,
-      "score": 66.6667,
-      "source": "https://tv.varsity.com/events/16156062-2026-uca-magic-city-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Intermediate+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156062/videos?playing=16373632",
-      "schoolId": "varsity:85521"
     },
     {
       "id": "16156078:Small Varsity:Finals:row-0-58381",
@@ -2949,6 +2986,38 @@
       "schoolId": "varsity:31154"
     },
     {
+      "id": "16156136:Small Varsity Division I:Finals:row-9-98266",
+      "eventId": "16156136",
+      "division": "Small Varsity Division I",
+      "round": "Finals",
+      "team": "Ralston Valley High School",
+      "teamDetail": "Ralston Valley High School VA CH AL",
+      "rank": "10",
+      "raw": 61.7,
+      "deductions": 3.0,
+      "performance": 58.7,
+      "score": 58.7,
+      "source": "https://tv.varsity.com/events/16156136-2026-uca-uda-mile-high-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156136/videos?playing=16406632",
+      "schoolId": "varsity:98266"
+    },
+    {
+      "id": "16156136:Small Varsity Division I:Finals:row-10-25755",
+      "eventId": "16156136",
+      "division": "Small Varsity Division I",
+      "round": "Finals",
+      "team": "Denver North High School",
+      "teamDetail": "Denver North High School VA CH AL",
+      "rank": "11",
+      "raw": 55.6,
+      "deductions": 5.0,
+      "performance": 50.6,
+      "score": 50.6,
+      "source": "https://tv.varsity.com/events/16156136-2026-uca-uda-mile-high-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": "https://tv.varsity.com/events/16156136/videos?playing=16406423",
+      "schoolId": "varsity:25755"
+    },
+    {
       "id": "16156136:Small Varsity Division I:Finals:row-1-29656",
       "eventId": "16156136",
       "division": "Small Varsity Division I",
@@ -3075,38 +3144,6 @@
       "source": "https://tv.varsity.com/events/16156136-2026-uca-uda-mile-high-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": "https://tv.varsity.com/events/16156136/videos?playing=16406549",
       "schoolId": "varsity:124835"
-    },
-    {
-      "id": "16156136:Small Varsity Division I:Finals:row-9-98266",
-      "eventId": "16156136",
-      "division": "Small Varsity Division I",
-      "round": "Finals",
-      "team": "Ralston Valley High School",
-      "teamDetail": "Ralston Valley High School VA CH AL",
-      "rank": "10",
-      "raw": 61.7,
-      "deductions": 3.0,
-      "performance": 58.7,
-      "score": 58.7,
-      "source": "https://tv.varsity.com/events/16156136-2026-uca-uda-mile-high-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156136/videos?playing=16406632",
-      "schoolId": "varsity:98266"
-    },
-    {
-      "id": "16156136:Small Varsity Division I:Finals:row-10-25755",
-      "eventId": "16156136",
-      "division": "Small Varsity Division I",
-      "round": "Finals",
-      "team": "Denver North High School",
-      "teamDetail": "Denver North High School VA CH AL",
-      "rank": "11",
-      "raw": 55.6,
-      "deductions": 5.0,
-      "performance": 50.6,
-      "score": 50.6,
-      "source": "https://tv.varsity.com/events/16156136-2026-uca-uda-mile-high-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": "https://tv.varsity.com/events/16156136/videos?playing=16406423",
-      "schoolId": "varsity:25755"
     },
     {
       "id": "16156136:Small Varsity Division II:Finals:row-0-78713",
@@ -5845,6 +5882,38 @@
       "schoolId": "varsity:26753"
     },
     {
+      "id": "16275267:Small Varsity Division I:Finals:row-9-8760",
+      "eventId": "16275267",
+      "division": "Small Varsity Division I",
+      "round": "Finals",
+      "team": "Arvada West High School",
+      "teamDetail": "Arvada West High School VA CH AL",
+      "rank": "10",
+      "raw": 66.9,
+      "deductions": 2.5,
+      "performance": 64.4,
+      "score": 64.4,
+      "source": "https://tv.varsity.com/events/16275267-uca-colorado-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:8760"
+    },
+    {
+      "id": "16275267:Small Varsity Division I:Finals:row-10-65092",
+      "eventId": "16275267",
+      "division": "Small Varsity Division I",
+      "round": "Finals",
+      "team": "Legend High School",
+      "teamDetail": "Legend High School VA CH AL",
+      "rank": "11",
+      "raw": 66.3,
+      "deductions": 6.0,
+      "performance": 60.3,
+      "score": 60.3,
+      "source": "https://tv.varsity.com/events/16275267-uca-colorado-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:65092"
+    },
+    {
       "id": "16275267:Small Varsity Division I:Finals:row-1-49004",
       "eventId": "16275267",
       "division": "Small Varsity Division I",
@@ -5971,38 +6040,6 @@
       "source": "https://tv.varsity.com/events/16275267-uca-colorado-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": null,
       "schoolId": "varsity:65002"
-    },
-    {
-      "id": "16275267:Small Varsity Division I:Finals:row-9-8760",
-      "eventId": "16275267",
-      "division": "Small Varsity Division I",
-      "round": "Finals",
-      "team": "Arvada West High School",
-      "teamDetail": "Arvada West High School VA CH AL",
-      "rank": "10",
-      "raw": 66.9,
-      "deductions": 2.5,
-      "performance": 64.4,
-      "score": 64.4,
-      "source": "https://tv.varsity.com/events/16275267-uca-colorado-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": null,
-      "schoolId": "varsity:8760"
-    },
-    {
-      "id": "16275267:Small Varsity Division I:Finals:row-10-65092",
-      "eventId": "16275267",
-      "division": "Small Varsity Division I",
-      "round": "Finals",
-      "team": "Legend High School",
-      "teamDetail": "Legend High School VA CH AL",
-      "rank": "11",
-      "raw": 66.3,
-      "deductions": 6.0,
-      "performance": 60.3,
-      "score": 60.3,
-      "source": "https://tv.varsity.com/events/16275267-uca-colorado-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+I%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": null,
-      "schoolId": "varsity:65092"
     },
     {
       "id": "16275267:Small Varsity Division II:Finals:row-0-78713",
@@ -7365,6 +7402,22 @@
       "schoolId": "varsity:110035"
     },
     {
+      "id": "16395863:Small Varsity:Finals:row-9-74130",
+      "eventId": "16395863",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Merion Mercy High School",
+      "teamDetail": "Merion Mercy High School VA CH AL",
+      "rank": "10",
+      "raw": 35.3,
+      "deductions": 2.0,
+      "performance": 33.3,
+      "score": 33.3,
+      "source": "https://tv.varsity.com/events/16395863-2026-uca-york-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:74130"
+    },
+    {
       "id": "16395863:Small Varsity:Finals:row-1-15544",
       "eventId": "16395863",
       "division": "Small Varsity",
@@ -7491,22 +7544,6 @@
       "source": "https://tv.varsity.com/events/16395863-2026-uca-york-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": null,
       "schoolId": "varsity:51220"
-    },
-    {
-      "id": "16395863:Small Varsity:Finals:row-9-74130",
-      "eventId": "16395863",
-      "division": "Small Varsity",
-      "round": "Finals",
-      "team": "Merion Mercy High School",
-      "teamDetail": "Merion Mercy High School VA CH AL",
-      "rank": "10",
-      "raw": 35.3,
-      "deductions": 2.0,
-      "performance": 33.3,
-      "score": 33.3,
-      "source": "https://tv.varsity.com/events/16395863-2026-uca-york-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": null,
-      "schoolId": "varsity:74130"
     },
     {
       "id": "16395863:Small Varsity Coed:Finals:row-0-29841",
@@ -7765,6 +7802,38 @@
       "schoolId": "varsity:82153"
     },
     {
+      "id": "16395865:Small Varsity Division II:Finals:row-9-31799",
+      "eventId": "16395865",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Forest Hills High School",
+      "teamDetail": "Forest Hills High School VA CH AL",
+      "rank": "10",
+      "raw": 82.2,
+      "deductions": 6.5,
+      "performance": 75.7,
+      "score": 75.7,
+      "source": "https://tv.varsity.com/events/16395865-2026-uca-allegheny-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:31799"
+    },
+    {
+      "id": "16395865:Small Varsity Division II:Finals:row-10-53704",
+      "eventId": "16395865",
+      "division": "Small Varsity Division II",
+      "round": "Finals",
+      "team": "Highlands High School",
+      "teamDetail": "Highlands High School VA CH AL",
+      "rank": "11",
+      "raw": 77.9,
+      "deductions": 3.0,
+      "performance": 74.9,
+      "score": 74.9,
+      "source": "https://tv.varsity.com/events/16395865-2026-uca-allegheny-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:53704"
+    },
+    {
       "id": "16395865:Small Varsity Division II:Finals:row-1-119054",
       "eventId": "16395865",
       "division": "Small Varsity Division II",
@@ -7891,38 +7960,6 @@
       "source": "https://tv.varsity.com/events/16395865-2026-uca-allegheny-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
       "replay": null,
       "schoolId": "varsity:57120"
-    },
-    {
-      "id": "16395865:Small Varsity Division II:Finals:row-9-31799",
-      "eventId": "16395865",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Forest Hills High School",
-      "teamDetail": "Forest Hills High School VA CH AL",
-      "rank": "10",
-      "raw": 82.2,
-      "deductions": 6.5,
-      "performance": 75.7,
-      "score": 75.7,
-      "source": "https://tv.varsity.com/events/16395865-2026-uca-allegheny-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": null,
-      "schoolId": "varsity:31799"
-    },
-    {
-      "id": "16395865:Small Varsity Division II:Finals:row-10-53704",
-      "eventId": "16395865",
-      "division": "Small Varsity Division II",
-      "round": "Finals",
-      "team": "Highlands High School",
-      "teamDetail": "Highlands High School VA CH AL",
-      "rank": "11",
-      "raw": 77.9,
-      "deductions": 3.0,
-      "performance": 74.9,
-      "score": 74.9,
-      "source": "https://tv.varsity.com/events/16395865-2026-uca-allegheny-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Division+II%22%2C%22roundName%22%3A%22Finals%22%7D",
-      "replay": null,
-      "schoolId": "varsity:53704"
     },
     {
       "id": "16395865:Small Varsity Game Day:Finals:row-0-47636",
@@ -8083,9 +8120,569 @@
       "source": "https://tv.varsity.com/events/16431439/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Game+Day%22%7D",
       "replay": null,
       "schoolId": "varsity:11953"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-0-29519",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Doral Academy Charter Prep",
+      "teamDetail": "Doral Academy Charter Prep VA CH AL",
+      "rank": "1",
+      "raw": 77.9,
+      "deductions": 0.0,
+      "performance": 77.9,
+      "score": 77.9,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:29519"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-9-14105",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Braden River High School",
+      "teamDetail": "Braden River High School VA CH AL",
+      "rank": "10",
+      "raw": 55.9,
+      "deductions": 1.0,
+      "performance": 54.9,
+      "score": 54.9,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:14105"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-1-122834",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Wiregrass Ranch High School",
+      "teamDetail": "Wiregrass Ranch High School VA CH AL",
+      "rank": "2",
+      "raw": 78.0,
+      "deductions": 1.0,
+      "performance": 77.0,
+      "score": 77.0,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:122834"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-2-60682",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Lennard High School",
+      "teamDetail": "Lennard High School VA CH AL",
+      "rank": "3",
+      "raw": 71.9,
+      "deductions": 3.5,
+      "performance": 68.4,
+      "score": 68.4,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:60682"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-3-107037",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Tampa Catholic High School",
+      "teamDetail": "Tampa Catholic High School VA CH AL",
+      "rank": "4",
+      "raw": 73.7,
+      "deductions": 6.0,
+      "performance": 67.7,
+      "score": 67.7,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:107037"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-4-106134",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "St Thomas Aquinas High School",
+      "teamDetail": "St Thomas Aquinas High School VA CH AL",
+      "rank": "5",
+      "raw": 65.9,
+      "deductions": 2.0,
+      "performance": 63.9,
+      "score": 63.9,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:106134"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-5-88190",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Our Lady Of Lourdes Academy",
+      "teamDetail": "Our Lady Of Lourdes Academy VA CH AL",
+      "rank": "6",
+      "raw": 64.8,
+      "deductions": 2.75,
+      "performance": 62.05,
+      "score": 62.05,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:88190"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-6-12630",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Baker County High School",
+      "teamDetail": "Baker County High School VA CH CS",
+      "rank": "7",
+      "raw": 62.4,
+      "deductions": 1.75,
+      "performance": 60.65,
+      "score": 60.65,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:12630"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-7-83086",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Nature Coast Tech High School",
+      "teamDetail": "Nature Coast Tech High School VA CH AL",
+      "rank": "8",
+      "raw": 62.0,
+      "deductions": 5.0,
+      "performance": 57.0,
+      "score": 57.0,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:83086"
+    },
+    {
+      "id": "16506551:Small Varsity:Finals:row-8-82785",
+      "eventId": "16506551",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Mosley High School",
+      "teamDetail": "Mosley High School VA CH AL",
+      "rank": "9",
+      "raw": 62.8,
+      "deductions": 6.5,
+      "performance": 56.3,
+      "score": 56.3,
+      "source": "https://tv.varsity.com/events/16506551-2026-uca-lakeland-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:82785"
+    },
+    {
+      "id": "16506551:Small Varsity Coed:Finals:row-0-111175",
+      "eventId": "16506551",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Strawberry Crest High School",
+      "teamDetail": "Strawberry Crest High School VA CH AL",
+      "rank": "1",
+      "raw": 77.8,
+      "deductions": 4.5,
+      "performance": 73.3,
+      "score": 73.3,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Coed%22%7D",
+      "replay": null,
+      "schoolId": "varsity:111175"
+    },
+    {
+      "id": "16506551:Small Varsity Coed:Finals:row-1-2236",
+      "eventId": "16506551",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Bishop John Snyder High School",
+      "teamDetail": "Bishop John Snyder High School VA CH AL",
+      "rank": "2",
+      "raw": 72.4,
+      "deductions": 0.0,
+      "performance": 72.4,
+      "score": 72.4,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Coed%22%7D",
+      "replay": null,
+      "schoolId": "varsity:2236"
+    },
+    {
+      "id": "16506551:Small Varsity Game Day:Finals:row-0-123656",
+      "eventId": "16506551",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Trinity Preparatory School",
+      "teamDetail": "Trinity Preparatory School VA CH AL",
+      "rank": "1",
+      "raw": 77.0,
+      "deductions": 0.0,
+      "performance": 77.0,
+      "score": 77.0,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Game+Day%22%7D",
+      "replay": null,
+      "schoolId": "varsity:123656"
+    },
+    {
+      "id": "16506551:Small Varsity Game Day:Finals:row-1-3595",
+      "eventId": "16506551",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Calvary Baptist Church DBA",
+      "teamDetail": "Calvary Baptist Church DBA VA CH AL",
+      "rank": "2",
+      "raw": 76.8,
+      "deductions": 0.5,
+      "performance": 76.3,
+      "score": 76.3,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Game+Day%22%7D",
+      "replay": null,
+      "schoolId": "varsity:3595"
+    },
+    {
+      "id": "16506551:Small Varsity Intermediate:Finals:row-0-26045",
+      "eventId": "16506551",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Destin High School",
+      "teamDetail": "Destin High School VA CH AL",
+      "rank": "1",
+      "raw": 73.6,
+      "deductions": 0.0,
+      "performance": 81.7778,
+      "score": 81.7778,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:26045"
+    },
+    {
+      "id": "16506551:Small Varsity Intermediate:Finals:row-1-73620",
+      "eventId": "16506551",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Masters Academy",
+      "teamDetail": "Masters Academy VA CH AL",
+      "rank": "2",
+      "raw": 67.7,
+      "deductions": 2.25,
+      "performance": 72.7222,
+      "score": 72.7222,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:73620"
+    },
+    {
+      "id": "16506551:Small Varsity Intermediate:Finals:row-2-69620",
+      "eventId": "16506551",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Mandarin High School",
+      "teamDetail": "Mandarin High School VA CH AL",
+      "rank": "3",
+      "raw": 66.0,
+      "deductions": 1.75,
+      "performance": 71.3889,
+      "score": 71.3889,
+      "source": "https://tv.varsity.com/events/16506551/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:69620"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-0-35105",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Edina High School",
+      "teamDetail": "Edina High School VA CH AL",
+      "rank": "1",
+      "raw": 84.0,
+      "deductions": 1.5,
+      "performance": 82.5,
+      "score": 82.5,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:35105"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-1-58224",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Indian Trail High School",
+      "teamDetail": "Indian Trail High School VA CH AL",
+      "rank": "2",
+      "raw": 82.3,
+      "deductions": 5.0,
+      "performance": 77.3,
+      "score": 77.3,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:58224"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-2-86282",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Muskego High School",
+      "teamDetail": "Muskego High School VA CH AL",
+      "rank": "3",
+      "raw": 78.9,
+      "deductions": 1.75,
+      "performance": 77.15,
+      "score": 77.15,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:86282"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-3-73969",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Menomonee Falls High School",
+      "teamDetail": "Menomonee Falls High School VA CH AL",
+      "rank": "4",
+      "raw": 77.3,
+      "deductions": 2.5,
+      "performance": 74.8,
+      "score": 74.8,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:73969"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-4-39955",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Franklin High School",
+      "teamDetail": "Franklin High School VA CH AL",
+      "rank": "5",
+      "raw": 75.7,
+      "deductions": 1.5,
+      "performance": 74.2,
+      "score": 74.2,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:39955"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-5-126235",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Westosha Central High School",
+      "teamDetail": "Westosha Central High School VA CH AL",
+      "rank": "6",
+      "raw": 77.9,
+      "deductions": 4.0,
+      "performance": 73.9,
+      "score": 73.9,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:126235"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-6-6079",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Bay Port High School",
+      "teamDetail": "Bay Port High School VA CH AL",
+      "rank": "7",
+      "raw": 74.6,
+      "deductions": 2.25,
+      "performance": 72.35,
+      "score": 72.35,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:6079"
+    },
+    {
+      "id": "16506556:Small Varsity:Finals:row-7-128828",
+      "eventId": "16506556",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Waukesha West High School",
+      "teamDetail": "Waukesha West High School VA CH AL",
+      "rank": "8",
+      "raw": 76.0,
+      "deductions": 5.25,
+      "performance": 70.75,
+      "score": 70.75,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:128828"
+    },
+    {
+      "id": "16506556:Small Varsity Coed:Finals:row-0-128823",
+      "eventId": "16506556",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Waukesha South High School",
+      "teamDetail": "Waukesha South High School VA CH AL",
+      "rank": "1",
+      "raw": 63.3,
+      "deductions": 5.75,
+      "performance": 57.55,
+      "score": 57.55,
+      "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Coed%22%7D",
+      "replay": null,
+      "schoolId": "varsity:128823"
+    },
+    {
+      "id": "16506556:Small Varsity Coed Game Day:Finals:row-0-128823",
+      "eventId": "16506556",
+      "division": "Small Varsity Coed Game Day",
+      "round": "Finals",
+      "team": "Waukesha South High School",
+      "teamDetail": "Waukesha South High School VA CH AL",
+      "rank": "1",
+      "raw": 79.6,
+      "deductions": 2.5,
+      "performance": 77.1,
+      "score": 77.1,
+      "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Coed+Game+Day%22%7D",
+      "replay": null,
+      "schoolId": "varsity:128823"
+    },
+    {
+      "id": "16506556:Small Varsity Game Day:Finals:row-0-73969",
+      "eventId": "16506556",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Menomonee Falls High School",
+      "teamDetail": "Menomonee Falls High School VA CH AL",
+      "rank": "1",
+      "raw": 89.7,
+      "deductions": 0.0,
+      "performance": 89.7,
+      "score": 89.7,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:73969"
+    },
+    {
+      "id": "16506556:Small Varsity Game Day:Finals:row-1-58224",
+      "eventId": "16506556",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Indian Trail High School",
+      "teamDetail": "Indian Trail High School VA CH AL",
+      "rank": "2",
+      "raw": 85.5,
+      "deductions": 0.0,
+      "performance": 85.5,
+      "score": 85.5,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:58224"
+    },
+    {
+      "id": "16506556:Small Varsity Game Day:Finals:row-2-128828",
+      "eventId": "16506556",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Waukesha West High School",
+      "teamDetail": "Waukesha West High School VA CH AL",
+      "rank": "3",
+      "raw": 82.4,
+      "deductions": 1.0,
+      "performance": 81.4,
+      "score": 81.4,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:128828"
+    },
+    {
+      "id": "16506556:Small Varsity Game Day:Finals:row-3-842",
+      "eventId": "16506556",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Appleton North High School",
+      "teamDetail": "Appleton North High School VA CH AL",
+      "rank": "4",
+      "raw": 79.9,
+      "deductions": 1.25,
+      "performance": 78.65,
+      "score": 78.65,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:842"
+    },
+    {
+      "id": "16506556:Small Varsity Game Day:Finals:row-4-3023",
+      "eventId": "16506556",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Brookfield East High School",
+      "teamDetail": "Brookfield East High School VA CH AL",
+      "rank": "5",
+      "raw": 70.5,
+      "deductions": 0.0,
+      "performance": 70.5,
+      "score": 70.5,
+      "source": "https://tv.varsity.com/events/16506556-2026-uca-wisconsin-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:3023"
+    },
+    {
+      "id": "16506556:Small Varsity Intermediate:Finals:row-0-49717",
+      "eventId": "16506556",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Hamilton High School",
+      "teamDetail": "Hamilton High School VA CH AL",
+      "rank": "1",
+      "raw": 68.2,
+      "deductions": 1.5,
+      "performance": 74.1111,
+      "score": 74.1111,
+      "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:49717"
+    },
+    {
+      "id": "16506556:Small Varsity Intermediate:Finals:row-1-3023",
+      "eventId": "16506556",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Brookfield East High School",
+      "teamDetail": "Brookfield East High School VA CH AL",
+      "rank": "2",
+      "raw": 64.3,
+      "deductions": 0.5,
+      "performance": 70.8889,
+      "score": 70.8889,
+      "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:3023"
+    },
+    {
+      "id": "16506556:Small Varsity Intermediate:Finals:row-2-842",
+      "eventId": "16506556",
+      "division": "Small Varsity Intermediate",
+      "round": "Finals",
+      "team": "Appleton North High School",
+      "teamDetail": "Appleton North High School VA CH AL",
+      "rank": "3",
+      "raw": 55.3,
+      "deductions": 6.25,
+      "performance": 54.5,
+      "score": 54.5,
+      "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
+      "replay": null,
+      "schoolId": "varsity:842"
     }
   ],
-  "scope": "Events whose titles contain UCA and Regional, October-December 2026, through December 5. Small Varsity variants only; Junior Varsity and Non Tumbling excluded.",
+  "scope": "Events whose titles contain UCA and Regional, October-December 2026, through December 05, 2026 Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded.",
   "catalogChecks": [
     "UCA Regional",
     "Regional"
@@ -8095,9 +8692,37 @@
   "notes": [
     "Scores are event-local, not a common cross-event ranking. Divisions and rounds may use different scoring rubrics.",
     "Results are a frozen snapshot, not a live feed. Open official source links for updates.",
-    "No December UCA Regional events with results were found in the catalog as of December 5; this does not cover future December competitions.",
+    "Coverage stops at December 05, 2026 Eastern; future competitions and events absent from the source catalog are not included.",
     "Team identity uses the exact program name supplied by Varsity. Team aliases are not automatically merged."
   ],
+  "schemaVersion": 1,
+  "schoolResearch": {
+    "publicYear": "2024–2025",
+    "privateYear": "2023–2024",
+    "piaaSeason": "2026–2027 / 2027–2028",
+    "programs": 362,
+    "matched": 200,
+    "reportedUca": 137,
+    "estimatedUca": 122,
+    "officialPiaa": 30,
+    "reviewUca": 3,
+    "unresolvedIdentity": 162
+  },
+  "championshipResearch": {
+    "year": 2026,
+    "season": "2025–2026",
+    "piaaSource": "https://www.piaa.org/news/details.aspx?ID=4720",
+    "nationalsSources": [
+      "https://tv.varsity.com/events/14479046/results",
+      "https://tv.varsity.com/events/14479050/results"
+    ],
+    "nationalsRows": 1668,
+    "piaaRows": 39,
+    "nationalsMatched": 125,
+    "nationalsPossible": 104,
+    "piaaMatched": 11,
+    "piaaPossible": 6
+  },
   "schools": [
     {
       "id": "varsity:4128",
@@ -8890,6 +9515,36 @@
             "tie": false
           }
         ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:842",
+      "varsityId": "842",
+      "name": "Appleton North High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
       },
       "pastPiaa": null
     },
@@ -9975,6 +10630,109 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:12630",
+      "varsityId": "12630",
+      "name": "Baker County High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:13:11",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Medium Varsity DII Game Day",
+            "round": "Finals",
+            "team": "Baker County High School",
+            "teamDetail": "Baker County High School",
+            "rank": "12",
+            "raw": 91.0,
+            "deductions": 0.0,
+            "score": 91.0,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:14:10",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Medium Varsity DII Game Day",
+            "round": "Semi-Finals",
+            "team": "Baker County High School",
+            "teamDetail": "Baker County High School",
+            "rank": "11",
+            "raw": 89.2,
+            "deductions": 0.0,
+            "score": 89.2,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:16:6",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Medium Varsity DII Game Day",
+            "round": "Prelims - Group B",
+            "team": "Baker County High School",
+            "teamDetail": "Baker County High School",
+            "rank": "7",
+            "raw": 90.2,
+            "deductions": 1.0,
+            "score": 89.2,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:23:11",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII",
+            "round": "Prelims - Group C",
+            "team": "Baker County High School",
+            "teamDetail": "Baker County High School",
+            "rank": "12",
+            "raw": 77.3,
+            "deductions": 2.0,
+            "score": 75.3,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:9188",
       "varsityId": "9188",
       "name": "Banning Lewis Preparatory Academy",
@@ -10283,6 +11041,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:6079",
+      "varsityId": "6079",
+      "name": "Bay Port High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:9479",
       "varsityId": "9479",
       "name": "Ben Bolt High School",
@@ -10458,6 +11246,36 @@
         "status": "not-found",
         "rows": []
       }
+    },
+    {
+      "id": "varsity:2236",
+      "varsityId": "2236",
+      "name": "Bishop John Snyder High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
     },
     {
       "id": "varsity:2297",
@@ -11018,6 +11836,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:14105",
+      "varsityId": "14105",
+      "name": "Braden River High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:10484",
       "varsityId": "10484",
       "name": "Brandon High School",
@@ -11228,6 +12076,36 @@
             "tie": false
           }
         ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:3023",
+      "varsityId": "3023",
+      "name": "Brookfield East High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
       },
       "pastPiaa": null
     },
@@ -11939,6 +12817,36 @@
             "tie": false
           }
         ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:3595",
+      "varsityId": "3595",
+      "name": "Calvary Baptist Church DBA",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
       },
       "pastPiaa": null
     },
@@ -15992,6 +16900,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:26045",
+      "varsityId": "26045",
+      "name": "Destin High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:18345",
       "varsityId": "18345",
       "name": "Discovery Canyon Campus",
@@ -16183,6 +17121,109 @@
       "pastNationals": {
         "status": "not-found",
         "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:29519",
+      "varsityId": "29519",
+      "name": "Doral Academy Charter Prep",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:17:21",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Medium Varsity D1 Game Day",
+            "round": "Semi-Finals",
+            "team": "Doral Academy Charter Prep",
+            "teamDetail": "",
+            "rank": "22",
+            "raw": 84.6,
+            "deductions": 0.0,
+            "score": 84.6,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Performance score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:19:4",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Medium Varsity D1 Game Day",
+            "round": "Prelims - Group B",
+            "team": "Doral Academy Charter Prep",
+            "teamDetail": "varsity gameday",
+            "rank": "5",
+            "raw": 85.9,
+            "deductions": 0.0,
+            "score": 85.9,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:23:14",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Semi-Finals - Group D/E/F",
+            "team": "Doral Academy Charter Prep",
+            "teamDetail": "Doral Academy Charter Prep",
+            "rank": "15",
+            "raw": 83.1,
+            "deductions": 0.0,
+            "score": 83.1,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:29:7",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Prelims - Group F",
+            "team": "Doral Academy Charter Prep",
+            "teamDetail": "Doral Academy Charter Prep",
+            "rank": "8",
+            "raw": 81.7,
+            "deductions": 2.0,
+            "score": 79.7,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
       },
       "pastPiaa": null
     },
@@ -19048,6 +20089,163 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:39955",
+      "varsityId": "39955",
+      "name": "Franklin High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:22:16",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Semi-Finals - Group A/B/C",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin High School (WI)",
+            "rank": "17",
+            "raw": 77.7,
+            "deductions": 0.0,
+            "score": 77.7,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:23:16",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Semi-Finals - Group D/E/F",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin High School (TN)",
+            "rank": "17",
+            "raw": 80.5,
+            "deductions": 0.25,
+            "score": 80.25,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": true
+          },
+          {
+            "id": "nationals:14479046:26:4",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Prelims - Group C",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin High School (WI)",
+            "rank": "5",
+            "raw": 80.2,
+            "deductions": 0.0,
+            "score": 80.2,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:29:10",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Prelims - Group F",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin High School (TN)",
+            "rank": "11",
+            "raw": 79.2,
+            "deductions": 1.25,
+            "score": 77.95,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:39:13",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Super Varsity D1 Game Day",
+            "round": "Finals",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin HIgh School",
+            "rank": "14",
+            "raw": 86.4,
+            "deductions": 0.0,
+            "score": 86.4,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:43:6",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Super Varsity D1 Game Day",
+            "round": "Prelims - Group C",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin HIgh School",
+            "rank": "6",
+            "raw": 85.3,
+            "deductions": 0.5,
+            "score": 84.8,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": true
+          },
+          {
+            "id": "nationals:14479046:11:15",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1 Game Day",
+            "round": "Prelims - Group A",
+            "team": "Franklin High School",
+            "teamDetail": "Franklin High School (WI)",
+            "rank": "16",
+            "raw": 76.0,
+            "deductions": 0.0,
+            "score": 76.0,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:40017",
       "varsityId": "40017",
       "name": "Franklin Regional High School",
@@ -20762,6 +21960,73 @@
       "pastNationals": {
         "status": "not-found",
         "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:49717",
+      "varsityId": "49717",
+      "name": "Hamilton High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:18:13",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Medium Varsity D1 Game Day",
+            "round": "Prelims - Group A",
+            "team": "Hamilton High School",
+            "teamDetail": "Hamilton Varsity",
+            "rank": "14",
+            "raw": 80.9,
+            "deductions": 0.0,
+            "score": 80.9,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:24:13",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Prelims - Group A",
+            "team": "Hamilton High School",
+            "teamDetail": "Hamilton Varsity",
+            "rank": "14",
+            "raw": 72.0,
+            "deductions": 1.0,
+            "score": 71.0,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
       },
       "pastPiaa": null
     },
@@ -23228,6 +24493,73 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:58224",
+      "varsityId": "58224",
+      "name": "Indian Trail High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:8:14",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1",
+            "round": "Prelims - Group B",
+            "team": "Indian Trail High School",
+            "teamDetail": "Indian Trail High School",
+            "rank": "15",
+            "raw": 62.3,
+            "deductions": 5.5,
+            "score": 56.8,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:12:11",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1 Game Day",
+            "round": "Prelims - Group B",
+            "team": "Indian Trail High School",
+            "teamDetail": "Indian Trail High School",
+            "rank": "12",
+            "raw": 81.7,
+            "deductions": 0.0,
+            "score": 81.7,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:51220",
       "varsityId": "51220",
       "name": "Interboro High School",
@@ -25058,6 +26390,73 @@
       }
     },
     {
+      "id": "varsity:60682",
+      "varsityId": "60682",
+      "name": "Lennard High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:14:11",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Medium Varsity D1",
+            "round": "Prelims - Group C",
+            "team": "Lennard High School",
+            "teamDetail": "Lennard Varsity",
+            "rank": "12",
+            "raw": 69.0,
+            "deductions": 2.0,
+            "score": 67.0,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:18:15",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Medium Varsity D1 Game Day",
+            "round": "Prelims - Group A",
+            "team": "Lennard High School",
+            "teamDetail": "Lennard Varsity Gameday",
+            "rank": "16",
+            "raw": 79.5,
+            "deductions": 1.0,
+            "score": 78.5,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:60942",
       "varsityId": "60942",
       "name": "Lewisburg High School",
@@ -26319,6 +27718,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:69620",
+      "varsityId": "69620",
+      "name": "Mandarin High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:66472",
       "varsityId": "66472",
       "name": "Marian High School",
@@ -26556,6 +27985,55 @@
         "status": "not-found",
         "rows": []
       }
+    },
+    {
+      "id": "varsity:73620",
+      "varsityId": "73620",
+      "name": "Masters Academy",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:32:15",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII Intermediate",
+            "round": "Prelims - Group A",
+            "team": "Masters Academy",
+            "teamDetail": "The Master's Academy",
+            "rank": "16",
+            "raw": 64.9,
+            "deductions": 2.5,
+            "score": 69.3333,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
     },
     {
       "id": "varsity:62531",
@@ -26803,6 +28281,109 @@
       "pastNationals": {
         "status": "not-found",
         "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:73969",
+      "varsityId": "73969",
+      "name": "Menomonee Falls High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:12:11",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Medium Varsity DII",
+            "round": "Prelims - Group B",
+            "team": "Menomonee Falls High School",
+            "teamDetail": "Menomonee Falls High School",
+            "rank": "12",
+            "raw": 66.2,
+            "deductions": 1.0,
+            "score": 65.2,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:25:16",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII Game Day",
+            "round": "Finals",
+            "team": "Menomonee Falls High School",
+            "teamDetail": "Menomonee Falls High School",
+            "rank": "17",
+            "raw": 85.3,
+            "deductions": 0.0,
+            "score": 85.3,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:26:6",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII Game Day",
+            "round": "Semi-Finals",
+            "team": "Menomonee Falls High School",
+            "teamDetail": "Menomonee Falls High School",
+            "rank": "7",
+            "raw": 85.6,
+            "deductions": 0.0,
+            "score": 85.6,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:29:9",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII Game Day",
+            "round": "Prelims - Group C",
+            "team": "Menomonee Falls High School",
+            "teamDetail": "Menomonee Falls High School",
+            "rank": "10",
+            "raw": 81.0,
+            "deductions": 0.0,
+            "score": 81.0,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
       },
       "pastPiaa": null
     },
@@ -27434,6 +29015,36 @@
             "tie": false
           }
         ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:82785",
+      "varsityId": "82785",
+      "name": "Mosley High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
       },
       "pastPiaa": null
     },
@@ -28175,6 +29786,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:86282",
+      "varsityId": "86282",
+      "name": "Muskego High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:86376",
       "varsityId": "86376",
       "name": "Myers Park High School",
@@ -28214,6 +29855,36 @@
       "piaa": {
         "classification": null,
         "status": "outside-pa",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:83086",
+      "varsityId": "83086",
+      "name": "Nature Coast Tech High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
         "femaleEnrollment": null
       },
       "pastNationals": {
@@ -30163,6 +31834,127 @@
             "deductions": 0.0,
             "score": 79.2,
             "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:88190",
+      "varsityId": "88190",
+      "name": "Our Lady Of Lourdes Academy",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:4:14",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Large Varsity DII Game Day",
+            "round": "Semi-Finals",
+            "team": "Our Lady Of Lourdes Academy",
+            "teamDetail": "Our Lady of Lourdes Academy",
+            "rank": "15",
+            "raw": 87.3,
+            "deductions": 2.0,
+            "score": 85.3,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:5:9",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Large Varsity DII Game Day",
+            "round": "Prelims - Group A",
+            "team": "Our Lady Of Lourdes Academy",
+            "teamDetail": "Our Lady of Lourdes Academy",
+            "rank": "9",
+            "raw": 87.9,
+            "deductions": 0.0,
+            "score": 87.9,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": true
+          },
+          {
+            "id": "nationals:14479050:18:21",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII",
+            "round": "Finals",
+            "team": "Our Lady Of Lourdes Academy",
+            "teamDetail": "Our Lady of Lourdes Academy",
+            "rank": "22",
+            "raw": 79.2,
+            "deductions": 4.0,
+            "score": 75.2,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:20:4",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII",
+            "round": "Semi-Finals - Group C/D",
+            "team": "Our Lady Of Lourdes Academy",
+            "teamDetail": "Our Lady of Lourdes Academy",
+            "rank": "5",
+            "raw": 81.8,
+            "deductions": 0.5,
+            "score": 81.3,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:24:5",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII",
+            "round": "Prelims - Group D",
+            "team": "Our Lady Of Lourdes Academy",
+            "teamDetail": "Our Lady of Lourdes Academy",
+            "rank": "6",
+            "raw": 80.4,
+            "deductions": 3.0,
+            "score": 77.4,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
             "scoreLabel": "Event score",
             "rawLabel": "Raw score",
             "maxScore": null,
@@ -36907,6 +38699,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:106134",
+      "varsityId": "106134",
+      "name": "St Thomas Aquinas High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:114501",
       "varsityId": "114501",
       "name": "Stewarts Creek High School",
@@ -37067,6 +38889,91 @@
             "deductions": 0.0,
             "score": 84.7,
             "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:111175",
+      "varsityId": "111175",
+      "name": "Strawberry Crest High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:5:0",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1",
+            "round": "Finals",
+            "team": "Strawberry Crest High School",
+            "teamDetail": "Strawberry Crest",
+            "rank": "1",
+            "raw": 91.3,
+            "deductions": 1.0,
+            "score": 90.3,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:6:1",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1",
+            "round": "Semi-Finals",
+            "team": "Strawberry Crest High School",
+            "teamDetail": "Strawberry Crest",
+            "rank": "2",
+            "raw": 89.5,
+            "deductions": 3.5,
+            "score": 86.0,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:8:2",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity Coed D1",
+            "round": "Prelims - Group B",
+            "team": "Strawberry Crest High School",
+            "teamDetail": "Berry Sweet Coed",
+            "rank": "3",
+            "raw": 90.2,
+            "deductions": 5.0,
+            "score": 85.2,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36966",
             "scoreLabel": "Event score",
             "rawLabel": "Raw score",
             "maxScore": null,
@@ -37483,6 +39390,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:107037",
+      "varsityId": "107037",
+      "name": "Tampa Catholic High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:107160",
       "varsityId": "107160",
       "name": "Tates Creek High School",
@@ -37796,6 +39733,36 @@
       "piaa": {
         "classification": null,
         "status": "outside-pa",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:123656",
+      "varsityId": "123656",
+      "name": "Trinity Preparatory School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
         "femaleEnrollment": null
       },
       "pastNationals": {
@@ -38633,6 +40600,122 @@
             "raw": 82.7,
             "deductions": 2.0,
             "score": 80.7,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:128823",
+      "varsityId": "128823",
+      "name": "Waukesha South High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:9:9",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII",
+            "round": "Prelims - Group B",
+            "team": "Waukesha South High School",
+            "teamDetail": "Waukesha South High School",
+            "rank": "10",
+            "raw": 71.1,
+            "deductions": 3.0,
+            "score": 68.1,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:12:9",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII Game Day",
+            "round": "Prelims - Group A",
+            "team": "Waukesha South High School",
+            "teamDetail": "Waukesha South High School",
+            "rank": "10",
+            "raw": 85.8,
+            "deductions": 0.0,
+            "score": 85.8,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:128828",
+      "varsityId": "128828",
+      "name": "Waukesha West High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:23:14",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity DII",
+            "round": "Prelims - Group C",
+            "team": "Waukesha West High School",
+            "teamDetail": "Waukesha West High School",
+            "rank": "15",
+            "raw": 73.5,
+            "deductions": 1.0,
+            "score": 72.5,
             "source": "https://tv.varsity.com/events/14479050/results/?resultId=36950",
             "scoreLabel": "Event score",
             "rawLabel": "Raw score",
@@ -40020,6 +42103,36 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:122834",
+      "varsityId": "122834",
+      "name": "Wiregrass Ranch High School",
+      "city": null,
+      "state": null,
+      "cityType": "Unresolved",
+      "identityStatus": "unresolved",
+      "identityName": null,
+      "identitySource": null,
+      "candidates": [],
+      "enrollment": null,
+      "uca": {
+        "division": null,
+        "basis": "unknown",
+        "estimatedDivision": null,
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "unresolved",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": null
+    },
+    {
       "id": "varsity:126979",
       "varsityId": "126979",
       "name": "Yorba Linda High School",
@@ -40189,33 +42302,5 @@
       },
       "pastPiaa": null
     }
-  ],
-  "schoolResearch": {
-    "publicYear": "2024–2025",
-    "privateYear": "2023–2024",
-    "piaaSeason": "2026–2027 / 2027–2028",
-    "programs": 335,
-    "matched": 200,
-    "reportedUca": 137,
-    "estimatedUca": 122,
-    "officialPiaa": 30,
-    "reviewUca": 3,
-    "unresolvedIdentity": 135
-  },
-  "championshipResearch": {
-    "year": 2026,
-    "season": "2025–2026",
-    "piaaSource": "https://www.piaa.org/news/details.aspx?ID=4720",
-    "nationalsSources": [
-      "https://tv.varsity.com/events/14479046/results",
-      "https://tv.varsity.com/events/14479050/results"
-    ],
-    "nationalsRows": 1668,
-    "piaaRows": 39,
-    "nationalsMatched": 125,
-    "nationalsPossible": 92,
-    "piaaMatched": 11,
-    "piaaPossible": 6
-  },
-  "schemaVersion": 1
+  ]
 }
