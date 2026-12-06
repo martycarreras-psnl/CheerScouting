@@ -36,10 +36,11 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Stage only the static site
         run: |
-          mkdir -p _site/data _site/scripts
+          mkdir -p _site/data _site/scripts _site/assets
           cp index.html _site/
           cp scripts/model.js scripts/outlook-overrides.js scripts/outlook.js _site/scripts/
           cp data/scouting.json data/scouting.schema.json data/championships-2026.json _site/data/
+          cp assets/cv-cheerleading.png assets/cv-favicon.png _site/assets/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

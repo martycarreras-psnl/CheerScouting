@@ -11,7 +11,7 @@ FORM: Approved mobile-first parent/coach workspace: CV / Results / Competitions 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b7192e' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-size='17' font-weight='bold'%3ECV%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/cv-favicon.png">
 <title>CheerScouting</title>
 <style>
 :root{--red:#b7192e;--red-dark:#8c1020;--ink:#202124;--muted:#61646b;--paper:#fff;--ground:#f2f3f5;--line:#dfe1e5;--tint:#fff0f1;--focus:#136aa7}
@@ -93,6 +93,10 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
 .info{font-size:12px;font-weight:600;min-height:44px;padding:7px 9px;border:0;background:transparent;color:var(--dark);text-decoration:underline}.info:hover{background:var(--tint)}.badge{font-size:11px;padding:3px 7px;margin:3px 3px 3px 0}.badge.review{background:var(--tint);color:var(--dark)}.badge.ready{background:#e6f3eb;color:#245437}
 .cv-sheet{background:var(--ink);color:white;padding:24px}.cv-sheet .muted{color:#e0e2e6}.cv-sheet h2{margin:0 0 4px}.cv-sheet .info{color:white}.cv-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}.cv-categories article{border-top:1px solid #74777c;padding-top:16px;min-width:0}.cv-categories h3{color:white}.cv-categories strong{display:block;font-size:22px}.cv-categories button{background:none;color:white;border:1px solid #85878c;margin-top:12px;font-size:13px}
 .question{background:white;padding:20px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px}.question h3{font-size:19px}.question p{color:var(--muted);margin-bottom:0}.question .primary{flex-shrink:0}.explore-list{border-top:1px solid var(--line)}.explore-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.explore-row p{margin:5px 0 0;color:var(--muted);font-size:14px}.explore-row button{flex-shrink:0}
+.placement-head,.placement-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.1fr));gap:24px}.placement-head{padding:14px 0;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}.placement-row{padding:24px 0;border-bottom:1px solid var(--line);align-items:start}.placement-category h3{font-size:20px}.placement-category p{font-size:12px;color:var(--muted);margin:8px 0 0}.placement-link{display:block;color:var(--dark);text-decoration:none;min-width:0;min-height:44px;padding:8px;background:white;border:1px solid transparent}.placement-link:hover{background:var(--tint);border-color:#dfc5c9}.placement-link:focus-visible{outline:3px solid var(--red);outline-offset:3px}.placement-value{display:block;font-size:48px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-1px}.placement-value.status{font-size:23px;letter-spacing:0}.placement-context,.placement-source,.placement-open{display:block;font-size:12px;margin-top:6px}.placement-source{color:var(--muted)}.placement-open{text-decoration:underline;font-weight:600}.placement-method{display:none}.placement-caution{font-size:13px;color:var(--muted);max-width:75ch}.placement-row .placement-method{font-weight:600;min-height:48px}
+.brand-logo{display:block;width:56px;height:64px;object-fit:contain;flex-shrink:0}
+@media(max-width:760px){.brand-logo{width:40px;height:46px}}
+@media(max-width:760px){.placement-head{display:none}.placement-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px 0}.placement-category{grid-column:1/-1}.placement-category h3{font-size:21px}.placement-method{display:block;font-size:12px;margin-bottom:10px}.placement-value{font-size:42px}.placement-link{padding:8px 4px}.placement-row .placement-method{min-height:54px}}
 .field{display:grid;gap:6px;min-width:0}.field label{font-size:13px}.field input,.field select{width:100%}.context-bar{margin:20px 0;display:flex;flex-wrap:wrap;align-items:end;gap:16px}.context-bar .field{flex:1;max-width:440px;min-width:200px}.context-bar h2{margin:0}.note{background:var(--tint);color:var(--dark);border:1px solid #dfc5c9;padding:12px 15px;font-size:13px;max-width:90ch}
 .filters{display:block;background:white;border:1px solid var(--line);padding:16px;margin:18px 0;border-radius:0}.search-row{display:grid;grid-template-columns:1fr auto;gap:10px}.filter-body{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.filter-grid .wide{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:8px 18px}.checks label{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px}.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.advanced>summary{cursor:pointer;font-weight:650;min-height:44px;padding:8px 0}.sort-controls{display:grid;grid-template-columns:minmax(160px,1fr) minmax(150px,.8fr) auto;gap:12px;align-items:end;margin-bottom:12px}.quick-sorts{display:flex;gap:8px;flex-wrap:wrap}.quick-sorts button{font-size:12px}.view-toggle{display:none}
 .mobile-results-controls{display:block;border:0;padding:0}.mobile-entry{background:white;border:1px solid var(--line);margin:10px 0}.mobile-entry summary{padding:16px;grid-template-columns:1fr 88px}.mobile-entry .mobile-entry-school{font-size:17px}.mobile-entry-score strong{font-size:23px}.mobile-entry-extra{padding:16px}.mobile-score-details dd{font-size:17px}.mobile-entry[open] .mobile-entry-disclosure{display:none}.pager{padding:0;border:0;flex-wrap:wrap;font-size:13px;margin:20px 0}.pager .field{max-width:150px}.pager button{font-size:16px}.result-panel{border:0;border-radius:0;background:transparent}.scroll-table{border:1px solid var(--line);background:white}#results-scroll{border-top:0}table{font-size:13px}.team-name{min-height:44px}.table-tools{padding:0;border:0}.source-cell{text-align:left}.designation-cell .sub{font-size:11px}.results-actions{margin-top:18px}.column-head{border:1px solid var(--line);border-bottom:0}
@@ -109,7 +113,7 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="brand"><span class="mark" aria-hidden="true">CV</span><div><b>CheerScouting</b><small>A closer look at CV's season</small></div></div><div class="freshness" id="snapshot"></div></header>
+<header class="mast"><div class="brand"><img class="brand-logo" src="assets/cv-cheerleading.png" width="180" height="206" alt="CV cheerleading"><div><b>CheerScouting</b><small>A closer look at how CV stacks up</small></div></div><div class="freshness" id="snapshot"></div></header>
 <p id="data-status" class="notice" role="status" aria-live="polite">Loading and validating scouting data...</p>
 <div id="workspace" class="workspace" style="display:none">
 <nav class="navigation" role="tablist" aria-label="Main destinations">
@@ -124,7 +128,7 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
       <h1 class="page-title">Cumberland Valley</h1><p class="lede">CV first. Follow a category change, explore an opponent, or try a championship scenario.</p>
       <div class="cv-sheet"><div class="row between"><div><h2>CV's current field</h2><p class="muted small">Regional category projection · not registered entries</p></div><button class="info" data-info="size">School size vs squad size</button></div><div id="cv-categories" class="cv-categories"></div></div>
       <div class="question"><div><h3>How would CV line up?</h3><p id="scenario-invitation">Explore Traditional, Game Day and PA States with both scoring methods.</p></div><button id="try-simulation" class="primary" type="button">Try a championship scenario</button></div>
-      <div class="row between"><h2>Worth a closer look</h2><button class="info" data-info="evidence">How certain is this?</button></div><div id="cv-insights" class="explore-list"></div>
+      <section aria-labelledby="cv-placement-title"><div class="row between"><h2 id="cv-placement-title">CV's projected placements</h2><button class="info" data-info="simulation">How are these calculated?</button></div><p class="placement-caution"><strong>Hypothetical, not predicted finishes.</strong> Raw scores across events and rubrics are not directly comparable. Review cases can change the field; attendance, eligibility and registration are not confirmed.</p><div class="placement-head" aria-hidden="true"><span>Championship category</span><span>Regional score; Finals if unavailable</span><span>Highest of Regional or Finals</span></div><div id="cv-placements"></div></section>
       <div class="row results-actions"><button id="cv-results" type="button">See CV's regional results</button><button data-school="varsity:28567" type="button">CV school evidence</button></div>
     </div>
     <div id="view-outlook" hidden>
@@ -230,7 +234,7 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
       <p>Do not assume raw score minus deductions equals event score: scoring scales and normalization can vary. Do not compare unlike divisions, rounds, or scoring systems as if they were the same ranking.</p>
       <h3>Using filters and tables</h3><p>Results → Filters opens competition, month, routine and division multi-select. School evidence &amp; more filters opens round, state, UCA/PIAA and zero-deduction controls. All divisions start selected; Clear divisions then check any combination. Sorting and page size affect display, not export scope. Mobile starts with expandable entries; Table shows the same rows. Tables scroll horizontally, with synchronized headers and page scrolling. Evidence/championship dialogs have one scrolling surface and fixed close control. Close, Escape or backdrop restores the originating control.</p>
       <h3>School identity and incomplete coverage</h3><p>A program can appear in multiple divisions, so “entries” does not mean unique schools. Current program identities use Varsity program IDs—not names. John Glenn, Oak Grove, Oxford, and Sycamore each have multiple program IDs in this snapshot and are kept separate. Matching to external enrollment records uses unambiguous nationwide names or reviewed distinctive name variants; ambiguous candidates are shown without assigning a city or PIAA class. An event venue and the VA/CH/AL routine codes in team details are not evidence of a school's state.</p><p>Location labels identify either the NCES location city or the current PIAA mailing city, with source details available from the school-name link. Separate buildings, ninth-grade centers, magnet/cooperative eligibility, and current enrollment require administrator verification before a historical estimate can be treated as a Nationals designation. Missing values display as a dash. “No qualifying divisions” means the event was checked successfully but had no included division labels. Collection problems are reported separately in Event coverage.</p>
-      <h3>Cumberland Valley theme</h3><p>Red, black, and white are drawn from <a href="https://en.wikipedia.org/wiki/Cumberland_Valley_High_School" target="_blank" rel="noopener noreferrer">Cumberland Valley High School's listed colors</a>. The custom CV monogram is not an official school logo. This explorer is independent and is not endorsed by the school, UCA, or Varsity.</p>
+      <h3>Cumberland Valley theme</h3><p>Red, black, and white are drawn from <a href="https://en.wikipedia.org/wiki/Cumberland_Valley_High_School" target="_blank" rel="noopener noreferrer">Cumberland Valley High School's listed colors</a>. The CV cheerleading image was supplied by the user and adapted for the app logo and browser tab icon. This explorer is independent and is not endorsed by the school, UCA, or Varsity.</p>
     </div>
     </details></div>
   </section>
@@ -433,9 +437,9 @@ function fieldRecords(segment){
   if(!outlookCache.has(segment))outlookCache.set(segment,CheerOutlook.build(DATA,AUDIT,segment));
   return outlookCache.get(segment);
 }
-function simulationRecords(){
-  const key='simulation:'+simulationField+':'+simulationMethod;
-  if(!outlookCache.has(key))outlookCache.set(key,CheerOutlook.simulate(DATA,AUDIT,simulationMethod,simulationField));
+function simulationRecords(field=simulationField,method=simulationMethod){
+  const key='simulation:'+field+':'+method;
+  if(!outlookCache.has(key))outlookCache.set(key,CheerOutlook.simulate(DATA,AUDIT,method,field));
   return outlookCache.get(key);
 }
 function recordMatches(record,query){
@@ -456,19 +460,24 @@ function renderHome(){
       :'No current qualifying regional observation';
     return `<article data-cv-category="${segment}"><div><h3>${labels[segment]}</h3><strong>${esc([...new Set(categories)].join(' / ')||'Not observed')}</strong>${record?.reasons.length?'<span class="badge review">Needs confirmation</span>':''}</div><p class="muted small">${esc(note)}</p><button type="button" data-explore="${segment}">Explore field</button></article>`;
   }).join('');
-  const articles=[];
-  for(const segment of Object.keys(labels)){
-    const record=fieldRecords(segment).find(record=>record.id==='varsity:28567');
-    if(record?.changes.length)articles.push(`<div class="explore-row"><div><h3>CV ${labels[segment]}: ${esc(record.changes.map(change=>change.replace(/^Squad size: /,'')).join(' · '))}</h3>${record.reasons.length?'<span class="badge review">Needs confirmation</span>':''}<p>${record.prior.map(row=>esc(row.division)+' · '+esc(row.round)+' · '+esc(row.scoreLabel)+' '+simulationPrecision(row.score)).join(' / ')}; ${record.current.map(row=>'current '+esc(row.division)+' · regional performance '+simulationPrecision(row.performance)).join(' / ')}.</p></div><button type="button" data-explore="${segment}">Explore</button></div>`);
-  }
-  const traditional=fieldRecords('traditional');
-  const manualHighlights=traditional.filter(record=>record.manualOverride&&(record.manualConflict||record.group.includes('Moving')))
-    .sort((a,b)=>(a.manualOverride.kind==='identity'?a.group==='Moving into Small'?1:2:0)-(b.manualOverride.kind==='identity'?b.group==='Moving into Small'?1:2:0)).slice(0,3);
-  manualHighlights.forEach(record=>articles.push(`<div class="explore-row"><div><h3>${esc(record.name)}: ${esc(record.manualOverride.division)}</h3><span class="badge review">${esc(manualLabel(record))}</span><p>${record.manualConflict?'Current observations conflict; review required.':esc(record.group)+'.'} User planning evidence, not official registration; regional scores remain unchanged.</p></div><button type="button" data-find="${esc(record.name)}">See why</button></div>`));
-  const candidates=traditional.filter(record=>record.group==='Unconfirmed'&&record.current.length&&record.prior.length&&record.prior.some(row=>CheerOutlook.category(row.division).size!=='small'));
-  const possible=candidates.find(record=>record.id==='varsity:76812')||candidates[0];
-  if(possible)articles.push(`<div class="explore-row"><div><h3>${esc(possible.name)}: possible category change</h3><span class="badge review">Needs confirmation</span><p>${esc(possible.reasons.join(' '))}</p></div><button type="button" data-find="${esc(possible.name)}">Investigate</button></div>`);
-  $('cv-insights').innerHTML=articles.length?articles.join(''):'<p class="small muted">No supported category changes to highlight. Explore the fields to review all evidence.</p>';
+  const methods={regional:'Regional score; Finals if unavailable',highest:'Highest of Regional or Finals'};
+  $('cv-placements').innerHTML=Object.keys(labels).map(field=>{
+    const baseline=simulationRecords(field,'regional');
+    const cells=Object.entries(methods).map(([method,label])=>{
+      const result=simulationRecords(field,method);
+      const group=['ranked','review','unranked','excluded'].find(group=>result[group].some(record=>record.id==='varsity:28567'));
+      const cv=group&&result[group].find(record=>record.id==='varsity:28567');
+      const rank=cv?.rank;
+      const status=!cv?'Not represented':group==='review'?'In review':group==='unranked'?'No score':group==='excluded'?'Excluded':null;
+      const context=status?'Not assigned a rank':`${cv.tie?'Shared rank · ':''}of ${result.ranked.length} ranked`;
+      const params=new URLSearchParams({field,method});
+      const href='#simulation-'+(group||'review')+'?'+params;
+      const score=cv?.scoreSource?simulationPrecision(cv.score)+' · '+(cv.scoreSource.kind==='regional'?'Regional performance':(field==='states'?'PIAA Finals ':'Nationals Finals ')+cv.scoreSource.label)+(status?' · reference only, not ranked':''):'No usable selected score';
+      const uncertainty=cv?.categoryAssumption?' · user-assumed category':cv?.manualOverride?' · '+cv.manualOverride.provenance:cv?.status.toLowerCase().includes('unconfirmed')?' · unconfirmed': '';
+      return `<a class="placement-link" data-cv-placement="${field}:${method}" href="${esc(href)}" aria-label="${esc(CheerOutlook.segments[field].label+' — '+label+' — '+(status||'rank '+rank)+(cv?.tie?' shared':'')+' — '+context)}"><span class="placement-method">${esc(label)}</span><strong class="placement-value${status?' status':''}">${esc(status||rank)}</strong><span class="placement-context">${esc(context)}</span><span class="placement-source">${esc(score+uncertainty)}</span><span class="placement-open">Open scenario →</span></a>`;
+    }).join('');
+    return `<article class="placement-row" data-placement-field="${field}"><div class="placement-category"><h3>${esc(labels[field])}</h3><span class="small">${field==='states'?'PIAA · 3A Small':field==='gameday'?'Nationals · Small DI · non-coed':'Nationals · Small DI'}</span><p>${baseline.baselineCount} original finalists · ${baseline.review.length} in review · ${baseline.unranked.length} without scores · ${baseline.excluded.length} outside field</p>${field==='states'?'<p><strong>UCA regional ≠ PIAA Finals Total.</strong> Different rubrics; no score conversion.</p>':''}</div>${cells}</article>`;
+  }).join('');
   $('scenario-invitation').textContent='Traditional, Game Day or PA States: start with the retained 2026 finalists and explore both scoring methods. Not a registration or attendance forecast.';
 }
 function openOutlook(experience){
@@ -800,9 +809,11 @@ document.addEventListener('click',event=>{
   if(button.dataset.school)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence');
   if(button.dataset.info)openInformation(button.dataset.info,button);
   if(button.dataset.explore)go('#outlook-'+button.dataset.explore);
-  if(button.dataset.find){$('outlook-search').value=button.dataset.find;go('#outlook-traditional')}
   if(button.hasAttribute('data-cv-home'))go('#cv');
   if(button.dataset.event)selectEvent(button.dataset.event);
+});
+document.addEventListener('click',event=>{
+  if(event.target.closest('[data-cv-placement]'))$('outlook-search').value='';
 });
 $('close-school-details').addEventListener('click',closeSchoolDetails);
 $('school-details').addEventListener('cancel',event=>{

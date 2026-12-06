@@ -40,7 +40,7 @@ test('approved overview and exact complete simulation candidates derive from the
   const ids=await page.locator('.mobile-entry').evaluateAll(elements=>elements.map(element=>element.dataset.entry).sort());
   expect(ids).toEqual(data.rows.map(row=>row.id).sort());
 });
-test('a fresh production-shaped JSON changes counts, CV category/score and evidence-backed insights',async({page})=>{
+test('a fresh production-shaped JSON changes counts, CV category/score and projected placement status',async({page})=>{
   const changed=structuredClone(data);
   const row=changed.rows.find(row=>row.schoolId==='varsity:28567'&&outlook.category(row.division).routine==='Traditional');
   const event=changed.events.find(event=>event.id===row.eventId);
@@ -57,7 +57,7 @@ test('a fresh production-shaped JSON changes counts, CV category/score and evide
   await ready(page);
   await expect(page.locator('[data-cv-category=traditional]')).toContainText('Small Coed');
   await expect(page.locator('[data-cv-category=traditional]')).toContainText('77.1234');
-  await expect(page.locator('#cv-insights')).toContainText('Coed category: non-coed → Coed');
+  await expect(page.locator('[data-cv-placement="traditional:regional"] .placement-value')).toHaveText('Excluded');
   await page.locator('#try-simulation').click();
   await expect(page.locator('#simulation-reference')).toContainText('Excluded');
   await expect(page.locator('#simulation-excluded [data-simulation-school="varsity:28567"]')).toContainText('historical reference only');

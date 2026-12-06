@@ -100,8 +100,17 @@ late first-listed events older than the cutoff need explicit `--backfill`.
 
 The approved **CV-first, mobile-first** workspace has four destinations: **CV,
 Results, Competitions, More**. CV opens with its actual current regional planning
-categories, evidence-backed changes and a championship scenario action.
-Overview scores, dates, counts, availability and highlights derive from the loaded
+categories and **CV's projected placements**: Traditional, Game Day and PA States
+under both **Regional score; Finals if unavailable** and **Highest of Regional
+or Finals**. Each placement opens its exact scenario, retaining full-field ranks,
+shared ties, chosen score provenance and review/no-score/excluded states.
+The overview identifies the ranked field and unresolved cases; these are
+hypothetical score orderings, not predicted finishes. PIAA Finals Total and UCA
+regional performance use different rubrics, with no conversion.
+The supplied CV cheerleading artwork appears as the app logo and a separately
+cropped browser icon in `assets/`; Pages stages both PNGs. The header reads
+“A closer look at how CV stacks up”. The explorer remains independent.
+Overview scores, dates, counts, availability and placements derive from the loaded
 validated model; the review prototype's frozen snapshot is never embedded.
 
 Results keeps the complete Small-only dataset. **Filters** opens competition,
