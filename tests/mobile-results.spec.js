@@ -5,8 +5,11 @@ const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/scouting.j
 const events = new Map(data.events.map(event => [event.id, event]));
 async function ready(page, width = 390) {
   await page.setViewportSize({width, height: 760});
-  await page.goto('/');
+  await page.goto('/#results');
   await expect(page.locator('#data-status')).toBeHidden();
+  await page.locator('#page-size').selectOption('100');
+  await page.locator('#filter-toggle').click();
+  await page.locator('#advanced-filters').evaluate(details=>details.open=true);
 }
 async function entryIds(page) {
   return page.locator('.mobile-entry').evaluateAll(entries => entries.map(entry => entry.dataset.entry));
@@ -48,14 +51,14 @@ test('mobile sort controls order actual scores/deductions/names and synchronize 
   await page.locator('[data-results-display="list"]').click();
   expect(ordered(values(await entryIds(page), 'team'), 1, true)).toBeTruthy();
   await page.setViewportSize({width: 1440, height: 900});
-  await expect(page.locator('.mobile-results-controls')).toBeHidden();
+  await expect(page.locator('.mobile-results-controls')).toBeVisible();
   await expect(page.locator('#results-table')).toBeVisible();
   await expect(page.locator('#regional-panel .column-head [data-sort="team"]')).toContainText('↑');
   await page.setViewportSize({width: 390, height: 760});
   await expect(page.locator('#mobile-sort-direction')).toHaveText('A-Z');
   await expect(page.locator('#mobile-result-list')).toBeVisible();
   const sortKeys = await page.locator('#mobile-sort option').evaluateAll(options => options.map(option => option.value));
-  expect(sortKeys.sort()).toEqual(['score', 'deductions', 'rank', 'team', 'date', 'division', 'raw', 'performance', 'uca', 'piaa'].sort());
+  expect(sortKeys.sort()).toEqual(['score', 'deductions', 'rank', 'team', 'date', 'division','round', 'raw', 'performance', 'uca', 'piaa'].sort());
   await page.locator('#mobile-sort').selectOption('rank');
   expect(ordered(values(await entryIds(page), 'rank').map(value => Number.parseFloat(value)).filter(Number.isFinite), 1)).toBeTruthy();
   await page.locator('#mobile-sort-direction').click();
@@ -70,7 +73,7 @@ test('mobile sort controls order actual scores/deductions/names and synchronize 
     await page.locator('#mobile-sort').selectOption(key);
     await expect(page.locator('#mobile-sort')).toHaveValue(key);
   }
-  await expect(page.locator('.mobile-ranking-note')).toContainText('not a unified ranking');
+  await expect(page.locator('#view-results')).toContainText('not a unified ranking');
 });
 
 test('mobile entries expand scores, uncertain identity and championships without losing context or focus', async ({page}) => {
@@ -141,10 +144,8 @@ test('mobile filters, pagination, CSV and empty states share the same result set
   await expect(page.locator('.mobile-entry')).toHaveCount(7);
   await expect(page.locator('#next-page')).toBeDisabled();
   const division = data.rows[0].division;
-  await page.locator('#division').click();
-  await page.locator('.division-popover [data-choice="clear"]').click();
+  await page.locator('#no-divisions').click();
   await page.getByRole('checkbox', {name: division, exact: true}).check();
-  await page.locator('.division-popover button', {hasText: 'Done'}).click();
   await page.locator('#zero').check();
   const selected = data.rows.filter(row => row.division === division && row.deductions === 0);
   await expect(page.locator('#result-count')).toContainText(`${selected.length} entries`);

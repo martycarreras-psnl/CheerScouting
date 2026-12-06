@@ -8,13 +8,12 @@ const published=value=>value.toLocaleString('en-US',{minimumFractionDigits:2,max
 async function open(page){
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
-  await page.getByLabel('Choose an outlook view').selectOption('simulation');
+  await page.locator('#try-simulation').click();
 }
 test('simulation shows full ranks, maximum/source precision, incoming color and labels, review and departures',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await open(page);
-  await expect(page.locator('#simulation-warning')).toContainText('Hypothetical placement');
+  await expect(page.locator('#simulation-warning')).toContainText('Hypothetical');
   await expect(page.locator('#simulation-ranked details')).toHaveCount(simulation.ranked.length);
   const cv=simulation.ranked.find(record=>record.id==='varsity:28567');
   const cvEntry=page.locator('[data-simulation-school="varsity:28567"]');
@@ -48,12 +47,14 @@ test('simulation shows full ranks, maximum/source precision, incoming color and 
   await expect(page.locator('#simulation-review .simulation-rank')).toContainText('Not ranked');
   await page.locator('#outlook-search').fill('');
   await expect(page.locator('#simulation-excluded details')).toHaveCount(simulation.excluded.length);
-  await page.getByLabel('Choose an outlook view').selectOption('gameday');
+  await page.locator('[data-cv-home]').click();
+  await page.locator('[data-explore="gameday"]').first().click();
   await expect(page.locator('#simulation-warning')).toBeHidden();
-  await expect(page.getByLabel('Choose an outlook view')).toHaveValue('gameday');
+  await expect(page.getByLabel('CV competition')).toHaveValue('gameday');
   await expect(page.locator('#outlook-reference')).toContainText('Super Varsity D1 Game Day');
-  await page.getByLabel('Choose an outlook view').selectOption('simulation');
-  await expect(page.locator('#outlook-context')).toHaveText('Nationals Traditional · Small DI · placement simulation');
+  await page.locator('[data-cv-home]').click();
+  await page.locator('#try-simulation').click();
+  await expect(page.locator('#outlook-context')).toContainText('Traditional Small DI only');
   expect(errors).toEqual([]);
 });
 test('mobile simulation uses touch controls, readable disclosures and retains main results scope',async({page})=>{
@@ -62,10 +63,10 @@ test('mobile simulation uses touch controls, readable disclosures and retains ma
   await page.locator('#simulation-ranked details').first().locator('summary').click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   expect(await page.locator('#outlook-content').evaluate(element=>getComputedStyle(element).overflowY)).toBe('visible');
-  expect(await page.getByLabel('Choose an outlook view').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  expect(await page.getByLabel('Scoring method').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await page.locator('#outlook-search').fill('NoSuchSchoolZZ');
   await expect(page.locator('#outlook-content details')).toHaveCount(0);
-  await expect(page.locator('#outlook-reference')).toContainText('CV:');
+  await expect(page.locator('#simulation-reference')).toContainText('CV in this scenario');
   await page.locator('#tab-results').click();
   await expect(page.locator('#mobile-result-list')).toBeVisible();
   await expect(page.locator('#totals')).toContainText(`${data.rows.length} entries`);

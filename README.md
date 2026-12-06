@@ -96,14 +96,53 @@ replacement JSON/override and use the validation instructions below. Events
 entirely absent from both catalogs and retained schedule cannot be discovered;
 late first-listed events older than the cutoff need explicit `--backfill`.
 
+### Parent / coach explorer
+
+The approved **CV-first, mobile-first** workspace has four destinations: **CV,
+Results, Competitions, More**. CV opens with its actual current regional planning
+categories, evidence-backed changes and a Traditional Nationals scenario action.
+Overview scores, dates, counts, availability and highlights derive from the loaded
+validated model; the review prototype's frozen snapshot is never embedded.
+
+Results keeps the complete Small-only dataset. **Filters** opens competition,
+month, routine and division multiselect; **School evidence & more filters**
+contains round/state/UCA/PIAA/zero-deduction controls. Active counts and reset stay
+available. Sorting/direction, quick sorts, mobile list/table, desktop synchronized
+sticky headers, 10/25/100/all paging and full filtered CSV use one shared result
+set. CSV retains the original score and school/source columns and spreadsheet
+formula protection. A missing value is not zero.
+
+Competitions separates completed inventories, the retained official schedule,
+and pending availability. No qualifying divisions and source/availability issues
+are explicit, not silently treated as nonparticipation. More retains full
+coverage, collection dates, enrollment/championship rules, evidence and exports.
+Named contextual information dialogs reduce explanatory blocks; material
+uncertainty, manual override labels and the hypothetical/non-comparable
+simulation warning stay visible beside the affected results.
+
+The hosted page still requires the relative JSON/schema/audit and checked-in
+model/override scripts. Missing, malformed, invalid or offline data fails visibly;
+there is no standalone fallback. Weekly refresh, watermarks, schema and original
+data are unchanged by this presentation update.
+
+Navigation uses native keyboard-accessible tabs and the browser history.
+Shareable destinations include `#cv`, `#results`, `#competitions`, `#more`,
+`#outlook-traditional`, `#outlook-gameday`, `#outlook-states`, and `#simulation`.
+`#simulation-review`, `#simulation-ranked`, `#simulation-unranked`,
+`#simulation-excluded`, legacy `#outlook-group-0` through `#outlook-group-3`,
+`#view-results`, `#view-coverage`, `#view-method`, `#view-outlook` and
+`#schedule-title` open their actual visible equivalents. New field group links
+include the selected field, e.g. `#outlook-gameday-group-3`; simulation links
+can include `?method=highest`. Named data-note anchors open containing details.
+Back/forward restores destinations without resetting result filters; dialogs
+restore their originating control on Close, Escape or backdrop dismissal.
+
 ### CV competition outlook
 
-The outlook uses one **Choose an outlook view** selector: Traditional category
-changes, Game Day category changes, PA States category changes, or Traditional
-placement simulation. The selected view's heading states the exact field; only
-its applicable caution is shown. The native selector supports keyboard/touch
-navigation, preserves school search when switching views, and keeps simulation
-explicitly Traditional-only.
+CV's **Explore field** actions open a guided **CV competition** selector for
+Traditional, Game Day and PA States. **Try a Nationals scenario** is a separate
+Traditional-only experience, not a competing second selected navigation row.
+Both preserve school search, evidence access and field/group context.
 
 `scripts/outlook-overrides.js` is a checked-in, deployed planning-override source,
 separate from refreshed/replaced regional JSON. The user-reported **Owasso High
@@ -128,7 +167,7 @@ or conflicting current categories remain in review, with their Finals reference
 and possible impact visible. Unconfirmed incoming schools remain in review rather
 than being asserted as entrants.
 
-The simulation's **Simulation scoring method** selector offers exactly:
+The simulation's **Scoring method** selector offers exactly:
 **Regional score; Finals if unavailable** (default), and **Highest of Regional or
 Finals**. Both use the highest safely attributable relevant regional performance
 and the actual 2026 Nationals Finals candidate. The default prefers regional even
@@ -155,7 +194,7 @@ Search retains full-field ranks. The mode derives entirely from existing JSON
 and the fixed audit; it does not change the schema, weekly refresh, main results,
 Game Day or States scope.
 
-The separate **CV competition outlook** tab has Nationals Traditional Small DI,
+The guided **CV** outlook has Nationals Traditional Small DI,
 Nationals Game Day Small DI (non-coed), and PA States 3A Small fields. Each leads
 with Moving into Small, Staying in Small, Moving out of Small, and Unconfirmed.
 CV stays visible as a reference; school search and expandable comparisons retain

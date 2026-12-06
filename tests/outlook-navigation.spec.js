@@ -1,47 +1,44 @@
 const {test,expect}=require('@playwright/test');
 const views=[
-  ['traditional','Traditional category changes','Nationals Traditional · Small DI','Event score 87.60'],
-  ['gameday','Game Day category changes','Nationals Game Day · Small DI · non-coed','Performance score 83.00'],
-  ['states','PA States category changes','PA States · 3A Small','Total 90.00'],
-  ['simulation','Traditional placement simulation','Nationals Traditional · Small DI · placement simulation','CV:']
+  ['traditional','Nationals Traditional · Small DI','Event score 87.60'],
+  ['gameday','Nationals Game Day · Small DI · non-coed','Performance score 83.00'],
+  ['states','PA States · 3A Small','Total 90.00']
 ];
 for(const width of [1440,320]){
-  test(`single native outlook selector handles all transitions and preserves context at ${width}px`,async({page})=>{
+  test(`CV-first navigation distinguishes all fields and simulation at ${width}px`,async({page})=>{
     await page.setViewportSize({width,height:900});
     await page.goto('/');
     await expect(page.locator('#data-status')).toBeHidden();
-    await page.locator('#tab-outlook').click();
-    const selector=page.getByRole('combobox',{name:'Choose an outlook view',exact:true});
-    await expect(selector).toHaveValue('traditional');
+    await expect(page.getByRole('tab')).toHaveText(['CV','Results','Competitions','More']);
+    await expect(page.locator('#cv-home')).toBeVisible();
+    await page.locator('[data-explore="traditional"]').first().click();
+    const selector=page.getByRole('combobox',{name:'CV competition',exact:true});
     await expect(selector.locator('option')).toHaveText(views.map(view=>view[1]));
-    await expect(page.locator('#view-outlook [aria-pressed]')).toHaveCount(0);
-    const url=page.url();
     for(const [origin] of views){
       await selector.selectOption(origin);
-      for(const [value,,context,reference] of views){
+      for(const [value,context,reference] of views){
         await selector.selectOption(value);
         await expect(selector).toHaveValue(value);
-        await expect(selector.locator('option:checked')).toHaveCount(1);
-        await expect(page.locator('#outlook-context')).toHaveText(context);
+        await expect(page.locator('#outlook-context')).toContainText(context);
         await expect(page.locator('#outlook-reference')).toContainText(reference);
-        await expect(page.locator('#view-outlook > .notice:visible')).toHaveCount(1);
-        await expect(page.locator('#simulation-warning')).toBeVisible({visible:value==='simulation'});
-        expect(page.url()).toBe(url);
+        await expect(page.locator('#simulation-warning')).toBeHidden();
+        await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(1);
+        expect(page.url()).toContain('#outlook-'+value);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
       }
     }
-    await selector.selectOption('states');
-    await expect(page.locator('#outlook-notice')).toContainText('not a new States score');
     await page.locator('#outlook-search').fill('Oak Ridge');
-    await selector.selectOption('simulation');
+    await page.locator('[data-cv-home]').click();
+    await page.locator('#try-simulation').click();
+    await expect(selector).toBeHidden();
     await expect(page.locator('#outlook-search')).toHaveValue('Oak Ridge');
     await expect(page.locator('#simulation-review')).toContainText('School identity is unresolved');
     await page.locator('#tab-results').click();
-    await page.locator('#tab-outlook').click();
-    await expect(selector).toHaveValue('simulation');
+    await page.goBack();
+    await expect(page.locator('#simulation-warning')).toBeVisible();
     await expect(page.locator('#outlook-search')).toHaveValue('Oak Ridge');
-    await selector.selectOption('traditional');
-    await expect(page.locator('#outlook-content')).toContainText('School identity is unresolved');
+    await page.locator('[data-cv-home]').click();
+    await page.locator('[data-explore="traditional"]').first().click();
     await page.locator('#outlook-search').fill('');
     await page.locator('#outlook-reference summary').click();
     const trigger=page.locator('#outlook-reference [data-past=nationals]');
@@ -52,19 +49,45 @@ for(const width of [1440,320]){
     expect(await page.locator('#outlook-content').evaluate(element=>getComputedStyle(element).overflowY)).toBe('visible');
   });
 }
-test('native selector retains normal keyboard focus and keyboard-only access to each view',async({page})=>{
+test('primary tabs and field selector retain native keyboard focus without hidden controls',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
-  const selector=page.getByLabel('Choose an outlook view');
+  await page.getByRole('tab',{name:'CV',exact:true}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab',{name:'Results',exact:true})).toBeFocused();
+  await expect(page.locator('#view-results')).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('tab',{name:'More',exact:true})).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('tab',{name:'CV',exact:true})).toBeFocused();
+  await page.locator('[data-explore="traditional"]').first().click();
+  const selector=page.getByLabel('CV competition');
+  await expect(selector).toBeVisible();
   await selector.focus();
-  for(const [key,value,reset] of [['g','gameday',true],['p','states',true],['t','simulation',true],['t','traditional',false]]){
-    if(reset)await page.waitForTimeout(1200);
-    await selector.press(key);
-    await expect(selector).toHaveValue(value);
-    await expect(selector).toBeFocused();
-    await expect(page.locator('#outlook-context')).toHaveText(views.find(view=>view[0]===value)[2]);
-  }
+  await selector.press('p');
+  await expect(selector).toHaveValue('states');
+  await expect(selector).toBeFocused();
+  await expect(page.locator('#outlook-context')).toContainText('PA States');
   await selector.press('Tab');
-  await expect(page.locator('#outlook-groups a').first()).toBeFocused();
+  await expect(page.getByRole('button',{name:'How do we project a field?',exact:true})).toBeFocused();
 });
+for(const [hash,view,target] of [
+  ['#simulation-review','cv','simulation-review'],
+  ['#scenario-excluded','cv','simulation-excluded'],
+  ['#simulation-ranked?method=highest','cv','simulation-ranked'],
+  ['#outlook-group-3','cv','outlook-group-3'],
+  ['#outlook-gameday-group-1','cv','outlook-group-1'],
+  ['#view-results','results','view-results'],
+  ['#schedule-title','coverage','schedule-title'],
+  ['#scope-description','method','scope-description']
+]){
+  test(`shareable and legacy deep link ${hash} opens its actual destination`,async({page})=>{
+    await page.goto('/'+hash);
+    await expect(page.locator('#data-status')).toBeHidden();
+    await expect(page.locator('#view-'+view)).toBeVisible();
+    await expect(page.locator('#'+target)).toBeVisible();
+    await expect(page.locator('#'+target)).toBeFocused();
+    if(hash.includes('highest'))await expect(page.getByLabel('Scoring method')).toHaveValue('highest');
+    if(hash.includes('gameday'))await expect(page.getByLabel('CV competition')).toHaveValue('gameday');
+  });
+}

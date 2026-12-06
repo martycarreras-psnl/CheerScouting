@@ -8,9 +8,9 @@ const published=value=>value===null?'—':value.toFixed(2);
 async function open(page){
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
+  await page.locator('[data-explore="traditional"]').first().click();
   await expect(page.locator('#view-results')).toBeHidden();
-  await expect(page.locator('#tab-outlook')).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#tab-cv')).toHaveAttribute('aria-selected','true');
 }
 test('outlook segments, movement groups, CV scores, round/source disclosure and exact popup focus',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
@@ -30,19 +30,20 @@ test('outlook segments, movement groups, CV scores, round/source disclosure and 
   await expect(page.locator('#school-details')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
-  await page.getByLabel('Choose an outlook view').selectOption('gameday');
+  await page.getByLabel('CV competition').selectOption('gameday');
   await expect(page.locator('#outlook-reference')).toContainText(reference('gameday').group);
   await expect(page.locator('#outlook-reference')).toContainText('Super Varsity D1 Game Day');
   await expect(page.locator('#outlook-reference')).toContainText('Performance score 83.00');
   await expect(page.locator('#outlook-reference')).toContainText(`Regional performance ${published(reference('gameday').current[0].performance)}`);
-  await page.getByLabel('Choose an outlook view').selectOption('states');
+  await page.getByLabel('CV competition').selectOption('states');
   await expect(page.locator('#outlook-reference')).toContainText('3A Small');
   await expect(page.locator('#outlook-reference')).toContainText('Total 90.00');
   await page.locator('#outlook-search').fill('NoSuchSchoolZZZ');
   await expect(page.locator('#outlook-content details')).toHaveCount(0);
   await expect(page.locator('#outlook-reference')).toBeVisible();
   await page.locator('#tab-results').click();
-  await expect(page.locator('#result-body tr')).toHaveCount(100);
+  await page.locator('#page-size').selectOption('100');
+  await expect(page.locator('#result-body tr')).toHaveCount(Math.min(100,data.rows.length));
   await expect(page.locator('#totals')).toContainText(`${data.rows.length} entries`);
   expect(errors).toEqual([]);
 });
@@ -53,7 +54,7 @@ test('mobile outlook stays readable without document or nested vertical-list ove
   await page.locator('#outlook-reference summary').click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
   expect(await page.locator('#outlook-content').evaluate(element=>getComputedStyle(element).overflowY)).toBe('visible');
-  expect(await page.getByLabel('Choose an outlook view').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  expect(await page.getByLabel('CV competition').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await page.locator('#outlook-search').fill('Oak Ridge');
   const oak=page.locator('#outlook-content [data-outlook-school="varsity:76812"]');
   await expect(oak).toContainText('Unconfirmed');

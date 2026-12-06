@@ -9,10 +9,8 @@ for(const width of [1440,320]){
     await page.setViewportSize({width,height:900});
     await page.goto('/');
     await expect(page.locator('#data-status')).toBeHidden();
-    await page.locator('#tab-outlook').click();
-    const view=page.getByLabel('Choose an outlook view');
-    await view.selectOption('simulation');
-    const method=page.getByRole('combobox',{name:'Simulation scoring method',exact:true});
+    await page.locator('#try-simulation').click();
+    const method=page.getByRole('combobox',{name:'Scoring method',exact:true});
     await expect(method.locator('option')).toHaveText(['Regional score; Finals if unavailable','Highest of Regional or Finals']);
     await expect(method).toHaveValue('regional');
     const changed=first.ranked.find(record=>record.scoreCandidates.regional&&record.scoreCandidates.finals&&record.scoreCandidates.finals.score>record.scoreCandidates.regional.score);
@@ -23,7 +21,7 @@ for(const width of [1440,320]){
     await expect(row().locator('.simulation-source')).toContainText('Highest regional · Performance score');
     await method.selectOption('highest');
     const expected=highest.ranked.find(record=>record.id===changed.id);
-    await expect(view).toHaveValue('simulation');
+    await expect(page.locator('#outlook-title')).toHaveText('Try a Nationals scenario');
     await expect(page.locator('#outlook-search')).toHaveValue(changed.name);
     await expect(row().locator('.simulation-score')).toHaveText(precision(expected.score));
     await expect(row().locator('.simulation-rank')).toContainText(String(expected.rank));
@@ -32,10 +30,12 @@ for(const width of [1440,320]){
     await row().locator('summary').click();
     await expect(row().locator('a').first()).toHaveAttribute('href',expected.scoreSource.row.source);
     await expect(row()).toContainText('Scoring candidates');
-    await expect(page.locator('#simulation-warning')).toContainText('not comparable');
-    await view.selectOption('gameday');
+    await expect(page.locator('#simulation-warning')).toContainText('not directly comparable');
+    await page.locator('[data-cv-home]').click();
+    await page.locator('[data-explore="gameday"]').first().click();
     await expect(page.locator('#simulation-scoring')).toBeHidden();
-    await view.selectOption('simulation');
+    await page.locator('[data-cv-home]').click();
+    await page.locator('#try-simulation').click();
     await expect(method).toHaveValue('highest');
     await method.selectOption('regional');
     await expect(row().locator('.simulation-score')).toHaveText(precision(changed.score));
@@ -52,9 +52,9 @@ for(const width of [1440,320]){
 test('native scoring selector supports keyboard selection and normal focus',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
-  await page.getByLabel('Choose an outlook view').selectOption('simulation');
-  const method=page.getByLabel('Simulation scoring method');
+  await page.locator('#try-simulation').click();
+  const method=page.getByLabel('Scoring method');
+  await expect(method).toBeVisible();
   await method.focus();
   await method.press('h');
   await expect(method).toHaveValue('highest');
@@ -73,9 +73,8 @@ test('equal regional and Finals candidates show regional attribution and an expl
   await page.route('**/data/scouting.json',route=>route.fulfill({json:changed}));
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
-  await page.getByLabel('Choose an outlook view').selectOption('simulation');
-  await page.getByLabel('Simulation scoring method').selectOption('highest');
+  await page.locator('#try-simulation').click();
+  await page.getByLabel('Scoring method').selectOption('highest');
   const row=page.locator(`[data-simulation-school="${cv.id}"]`);
   await expect(row.locator('.simulation-source')).toContainText('Candidates tie · regional source selected');
   await expect(row.locator('.simulation-source')).toContainText('Performance score');

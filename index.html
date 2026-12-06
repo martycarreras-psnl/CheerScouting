@@ -4,15 +4,15 @@
 THESIS: A JSON-backed regional scouting desk: complete standings, CV category outlook, past championships, and source coverage.
 OWN-WORLD: Cumberland Valley red, black, and white; compact system typography; crisp score tables.
 STORY: Filter the field, inspect a school, check its previous championship divisions, and verify official results.
-FIRST VIEWPORT: Black masthead, event rail at left, full-width search and standings at right.
-FORM: An operate-mode results workspace, pinned by the user's school-color brief.
+FIRST VIEWPORT: CV's three current fields, evidence-backed questions and one simulation action.
+FORM: Approved mobile-first parent/coach workspace: CV / Results / Competitions / More.
 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b7192e' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-size='17' font-weight='bold'%3ECV%3C/text%3E%3C/svg%3E">
-<title>Regional scout</title>
+<title>CheerScouting</title>
 <style>
 :root{--red:#b7192e;--red-dark:#8c1020;--ink:#202124;--muted:#61646b;--paper:#fff;--ground:#f2f3f5;--line:#dfe1e5;--tint:#fff0f1;--focus:#136aa7}
 *{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}a{color:var(--red-dark);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--red)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input,select{border:1px solid var(--line);border-radius:5px}button{background:white;color:var(--ink);padding:8px 12px;font-weight:600}button:hover{background:var(--ground);border-color:#a5a8b0}button.primary{background:var(--red);border-color:var(--red);color:white}button.primary:hover{background:var(--red-dark)}input,select{background:white;min-height:40px;padding:8px 10px;color:var(--ink);min-width:0}input::placeholder{color:var(--muted)}
@@ -85,121 +85,123 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
 .multi-trigger{min-height:40px;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font-weight:400}.multi-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.division-popover{position:fixed;inset:auto;margin:0;width:360px;max-width:calc(100vw - 24px);max-height:min(440px,calc(100dvh - 24px));overflow-y:auto;background:white;color:var(--ink);border:1px solid #c8cbd1;border-radius:7px;box-shadow:0 8px 28px #0002;padding:0;z-index:30}.division-popover::backdrop{background:transparent}.multi-toolbar{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}.multi-toolbar strong{font-size:14px}.multi-toolbar div{display:flex;gap:10px}.multi-options{padding:8px}.multi-options label{display:flex;gap:9px;align-items:center;padding:8px;border-radius:4px;font-size:13px;cursor:pointer;line-height:1.4}.multi-options label:hover{background:var(--ground)}.multi-options input{min-height:0;flex-shrink:0;accent-color:var(--red);width:16px;height:16px}.multi-options label:has(input:checked){background:var(--tint)}.multi-bottom{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:white;position:sticky;bottom:0}.multi-bottom button{font-size:12px}.multi-caption{margin:0;color:var(--muted);font-size:11px}.result-panel .scroll-table:last-child{border-radius:0 0 7px 7px}
 @media print{.column-head,.division-popover{display:none!important}.body-head,.body-head tr,.body-head th{height:auto!important;padding:8px!important;line-height:normal}.body-head .sr-only{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
 @media print{.masthead{background:white;color:black}.brand-note,.snapshot{color:black}.rail,.filters,.filter-bottom,.tabs,.quick-actions,.pin,.pager,.compare-pick,.team-chips,.toast{display:none!important}.workspace{display:block}.content{padding:15px}.scroll-table{max-height:none;overflow:visible}.team-cell{position:static}.result-panel{border:0}thead th{position:static}.view[hidden]{display:none!important}a{color:black}}
+:root{--dark:#8c1020;--muted:#555b65}
+[hidden]{display:none!important}body{font-size:16px}button,select,input{min-height:44px;padding:9px 12px;max-width:100%;border-color:#b7bbc3}input[type=checkbox]{width:20px;height:20px;min-height:20px;accent-color:var(--red)}a{overflow-wrap:anywhere}
+.workspace{display:block;max-width:none}.mast{background:var(--ink);color:white;padding:18px max(16px,calc((100vw - 1160px)/2));display:flex;justify-content:space-between;gap:16px;align-items:center}.brand b{font-size:20px}.brand small{display:block;font-size:12px;color:#e0e2e6}.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--red);font-weight:850;font-size:20px}.freshness{font-size:12px;color:#e0e2e6;text-align:right}.freshness span{display:block}
+.navigation{background:white;border-bottom:1px solid var(--line);display:flex;gap:24px;padding:0 max(16px,calc((100vw - 1160px)/2))}.nav{border:0;border-radius:0;padding:13px 6px;color:var(--muted);background:none}.nav[aria-selected=true]{color:var(--dark);box-shadow:inset 0 -3px var(--red)}.nav:hover{background:none;color:var(--ink)}
+main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-title{font-size:30px;letter-spacing:-.6px;line-height:1.2;margin:0 0 10px}.lede{color:var(--muted);max-width:70ch;margin:0 0 22px}h2{font-size:22px;margin:28px 0 12px;line-height:1.3}h3{font-size:17px;margin:0 0 6px}p{margin:7px 0 12px}.muted{color:var(--muted)}.small{font-size:13px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.between{justify-content:space-between}.secondary-link{border:0;background:none;text-decoration:underline;color:var(--dark);padding:8px 0}
+.info{font-size:12px;font-weight:600;min-height:44px;padding:7px 9px;border:0;background:transparent;color:var(--dark);text-decoration:underline}.info:hover{background:var(--tint)}.badge{font-size:11px;padding:3px 7px;margin:3px 3px 3px 0}.badge.review{background:var(--tint);color:var(--dark)}.badge.ready{background:#e6f3eb;color:#245437}
+.cv-sheet{background:var(--ink);color:white;padding:24px}.cv-sheet .muted{color:#e0e2e6}.cv-sheet h2{margin:0 0 4px}.cv-sheet .info{color:white}.cv-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}.cv-categories article{border-top:1px solid #74777c;padding-top:16px;min-width:0}.cv-categories h3{color:white}.cv-categories strong{display:block;font-size:22px}.cv-categories button{background:none;color:white;border:1px solid #85878c;margin-top:12px;font-size:13px}
+.question{background:white;padding:20px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px}.question h3{font-size:19px}.question p{color:var(--muted);margin-bottom:0}.question .primary{flex-shrink:0}.explore-list{border-top:1px solid var(--line)}.explore-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.explore-row p{margin:5px 0 0;color:var(--muted);font-size:14px}.explore-row button{flex-shrink:0}
+.field{display:grid;gap:6px;min-width:0}.field label{font-size:13px}.field input,.field select{width:100%}.context-bar{margin:20px 0;display:flex;flex-wrap:wrap;align-items:end;gap:16px}.context-bar .field{flex:1;max-width:440px;min-width:200px}.context-bar h2{margin:0}.note{background:var(--tint);color:var(--dark);border:1px solid #dfc5c9;padding:12px 15px;font-size:13px;max-width:90ch}
+.filters{display:block;background:white;border:1px solid var(--line);padding:16px;margin:18px 0;border-radius:0}.search-row{display:grid;grid-template-columns:1fr auto;gap:10px}.filter-body{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.filter-grid .wide{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:8px 18px}.checks label{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px}.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.advanced>summary{cursor:pointer;font-weight:650;min-height:44px;padding:8px 0}.sort-controls{display:grid;grid-template-columns:minmax(160px,1fr) minmax(150px,.8fr) auto;gap:12px;align-items:end;margin-bottom:12px}.quick-sorts{display:flex;gap:8px;flex-wrap:wrap}.quick-sorts button{font-size:12px}.view-toggle{display:none}
+.mobile-results-controls{display:block;border:0;padding:0}.mobile-entry{background:white;border:1px solid var(--line);margin:10px 0}.mobile-entry summary{padding:16px;grid-template-columns:1fr 88px}.mobile-entry .mobile-entry-school{font-size:17px}.mobile-entry-score strong{font-size:23px}.mobile-entry-extra{padding:16px}.mobile-score-details dd{font-size:17px}.mobile-entry[open] .mobile-entry-disclosure{display:none}.pager{padding:0;border:0;flex-wrap:wrap;font-size:13px;margin:20px 0}.pager .field{max-width:150px}.pager button{font-size:16px}.result-panel{border:0;border-radius:0;background:transparent}.scroll-table{border:1px solid var(--line);background:white}#results-scroll{border-top:0}table{font-size:13px}.team-name{min-height:44px}.table-tools{padding:0;border:0}.source-cell{text-align:left}.designation-cell .sub{font-size:11px}.results-actions{margin-top:18px}.column-head{border:1px solid var(--line);border-bottom:0}
+.outlook-entry{background:white;border:1px solid var(--line);margin:10px 0;overflow-wrap:anywhere}.outlook-entry>summary{padding:18px;gap:16px}.outlook-school h4{font-size:17px}.outlook-history{padding:16px 18px}.outlook-history h5{font-size:16px;margin:20px 0 8px}.outlook-history p,.outlook-history li{font-size:13px}.outlook-history ul{list-style:none;padding:0}.outlook-history li{border-top:1px solid var(--line);padding:10px 0}.outlook-groups{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0}.outlook-groups a{font-size:13px;min-height:44px;display:flex;align-items:center}.outlook-group h3{font-size:22px;margin:28px 0 12px}.comparison-label{font-size:11px}.comparison-result strong{font-size:16px}.comparison-uncertainty{color:var(--dark);font-size:12px}.simulation-entry>summary{grid-template-columns:40px minmax(160px,1fr) minmax(0,.8fr)}.simulation-rank{font-size:22px}.simulation-source .simulation-score{font-size:22px}.simulation-entry.incoming{background:var(--tint)}.incoming-badge{background:var(--red);color:white}.comparison-more{font-size:12px}.outlook-entry[open] .comparison-more{display:none}
+.comp-row{padding:18px;background:white;border:1px solid var(--line);margin:10px 0;display:flex;justify-content:space-between;align-items:start;gap:18px}.comp-row h2{font-size:18px;margin:0}.comp-row p{font-size:13px;color:var(--muted);margin:5px 0}.comp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.comp-row details{font-size:13px}.comp-row summary{min-height:44px;cursor:pointer}.more-list{border-top:1px solid var(--line);margin-top:20px}.more-list>details{padding:16px 0;border-bottom:1px solid var(--line)}.more-list>details>summary{font-weight:650;min-height:44px;cursor:pointer}.more-list p,.more-list li{max-width:75ch;font-size:14px}.more-list .method{padding:0;border:0;background:none;max-width:none}.footer{margin-top:30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}.totals{margin:12px 0}
+.info-dialog{width:min(850px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:0;border:1px solid #b7bbc3;border-radius:6px;color:var(--ink);overflow:hidden}.info-dialog[open]{display:flex;flex-direction:column}.info-dialog::backdrop{background:#20212499}.dialog-head{padding:16px 20px;display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:1px solid var(--line);flex-shrink:0}.dialog-head h2{font-size:20px;margin:0}.dialog-scroll{padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;min-height:0}.dialog-scroll p,.dialog-scroll li{max-width:75ch;font-size:14px}.dialog-head button{flex-shrink:0}.school-details .detail-heading h2{margin:0}.school-details .detail-heading button{min-height:44px}
+@media(min-width:761px){.mobile-entry,.mobile-result-list{display:none}.view-toggle{display:none}}
+@media(max-width:760px){.mast{padding:14px 16px}.brand b{font-size:18px}.brand small{font-size:11px}.freshness{display:none}.navigation{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:.8fr .9fr 1.4fr .8fr;gap:0;padding:0 6px env(safe-area-inset-bottom);border-top:1px solid var(--line);border-bottom:0}.nav{font-size:13px;min-height:60px;padding:13px 2px}.nav[aria-selected=true]{box-shadow:inset 0 3px var(--red)}main{padding:24px 16px 90px}.page-title{font-size:27px}.lede{font-size:14px}.cv-sheet{padding:20px}.cv-categories{grid-template-columns:1fr;gap:16px}.cv-categories article{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-top:12px}.cv-categories strong{font-size:20px}.cv-categories article p{grid-column:1/-1;grid-row:2;font-size:12px;margin:2px 0}.cv-categories article button{grid-column:2;grid-row:1;margin:0;align-self:center;max-width:92px;line-height:1.3}.cv-sheet .row{gap:4px}.cv-sheet .info{padding:5px 0;min-height:44px}.question{display:block;padding:18px}.question .primary{margin-top:14px;width:100%}.question h3{font-size:19px}.explore-row{align-items:start}.explore-row button{font-size:12px}.sort-controls{grid-template-columns:1fr 1fr}.sort-controls .view-toggle{grid-column:1/-1;display:flex;gap:8px}.view-toggle button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .wide{grid-column:1/-1}.checks{display:grid;grid-template-columns:1fr}.context-bar .field{min-width:0;max-width:none;width:100%}.comp-row{display:block}.comp-actions{margin-top:10px}.outlook-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.quick-sorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick-sorts button{padding:8px 5px;line-height:1.3}.outlook-entry>summary{padding:16px}.simulation-entry>summary{grid-template-columns:34px minmax(0,1fr)}.simulation-source{grid-column:2}.toast{bottom:80px}.mobile-results-controls{display:block}.mobile-result-list{display:block}.source-cell{white-space:normal}}
+@media print{.navigation,.info,button,.filters,.sort-controls,.pager{display:none!important}main{padding:0}.mast{background:white;color:black}.view[hidden]{display:none!important}}
+@media(max-width:760px){#regional-panel[data-mobile-view=table] .mobile-result-list{display:none}}
+.search-row .search-field{grid-column:auto}.table-note{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:760px){#regional-panel[data-mobile-view=list] .table-note{display:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to results</a>
-<header class="masthead">
-  <div class="brand"><div class="monogram" aria-hidden="true">CV</div><div><div class="brand-name">Regional scout</div><div class="brand-note">Cumberland Valley colors. The whole regional field.</div></div></div>
-  <div class="snapshot" id="snapshot"></div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="brand"><span class="mark" aria-hidden="true">CV</span><div><b>CheerScouting</b><small>A closer look at CV's season</small></div></div><div class="freshness" id="snapshot"></div></header>
 <p id="data-status" class="notice" role="status" aria-live="polite">Loading and validating scouting data...</p>
 <div id="workspace" class="workspace" style="display:none">
-<aside id="competition-rail" class="rail" aria-label="Event navigator">
-  <div class="rail-title"><h2>Competitions</h2><span id="event-count"></span><button id="toggle-events" class="rail-toggle" type="button" aria-controls="competition-list" aria-expanded="true" aria-label="Collapse competitions" title="Collapse competitions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div>
-  <span class="rail-caption" aria-hidden="true">Competitions</span>
-  <div id="competition-list" class="rail-content">
-  <button id="all-events" class="event-button active" type="button">All regional events</button>
-  <div id="event-list" class="event-list"></div>
-  <section aria-labelledby="schedule-heading">
-    <h2 id="schedule-heading" style="font-size:15px">Scheduled / upcoming</h2>
-    <div id="schedule-list" class="event-list"></div>
-    <p id="schedule-rail-note" class="rail-foot"></p>
+<nav class="navigation" role="tablist" aria-label="Main destinations">
+  <button id="tab-cv" class="nav" role="tab" aria-selected="true" aria-controls="view-cv" type="button">CV</button>
+  <button id="tab-results" class="nav" role="tab" aria-selected="false" aria-controls="view-results" tabindex="-1" type="button">Results</button>
+  <button id="tab-coverage" class="nav" role="tab" aria-selected="false" aria-controls="view-coverage" tabindex="-1" type="button">Competitions</button>
+  <button id="tab-method" class="nav" role="tab" aria-selected="false" aria-controls="view-method" tabindex="-1" type="button">More</button>
+</nav>
+<main id="main" tabindex="-1">
+  <section id="view-cv" class="view" role="tabpanel" aria-labelledby="tab-cv">
+    <div id="cv-home">
+      <h1 class="page-title">Cumberland Valley</h1><p class="lede">CV first. Follow a category change, explore an opponent, or try a Nationals scenario.</p>
+      <div class="cv-sheet"><div class="row between"><div><h2>CV's current field</h2><p class="muted small">Regional category projection · not registered entries</p></div><button class="info" data-info="size">School size vs squad size</button></div><div id="cv-categories" class="cv-categories"></div></div>
+      <div class="question"><div><h3>How could the Traditional field line up?</h3><p id="scenario-invitation">Start with the previous Nationals Small DI finalists. Try both scoring methods.</p></div><button id="try-simulation" class="primary" type="button">Try a Nationals scenario</button></div>
+      <div class="row between"><h2>Worth a closer look</h2><button class="info" data-info="evidence">How certain is this?</button></div><div id="cv-insights" class="explore-list"></div>
+      <div class="row results-actions"><button id="cv-results" type="button">See CV's regional results</button><button data-school="varsity:28567" type="button">CV school evidence</button></div>
+    </div>
+    <div id="view-outlook" hidden>
+      <button class="secondary-link" data-cv-home type="button">← CV overview</button>
+      <h1 id="outlook-title" class="page-title">Who is in CV's field?</h1>
+      <div id="outlook-selection" class="context-bar"><div class="field"><label for="outlook-view">CV competition</label><select id="outlook-view"><option value="traditional">Nationals Traditional · Small DI</option><option value="gameday">Nationals Game Day · Small DI · non-coed</option><option value="states">PA States · 3A Small</option></select></div><button class="info" data-info="projection">How do we project a field?</button></div>
+      <p id="outlook-context" class="lede"></p>
+      <p id="outlook-notice" class="small muted">Absence is not departure or nonparticipation. <button class="info" data-info="coverage">What's covered?</button></p>
+      <p id="simulation-warning" class="note" hidden><strong>Hypothetical—not an official prediction.</strong> Different event rubrics/rounds are not directly comparable. <button class="info" data-info="simulation">How this works</button></p>
+      <div id="simulation-scoring" class="context-bar" hidden><div class="field"><label for="simulation-method">Scoring method</label><select id="simulation-method" aria-describedby="simulation-method-help"><option value="regional">Regional score; Finals if unavailable</option><option value="highest">Highest of Regional or Finals</option></select><span id="simulation-method-help" class="sr-only"></span></div></div>
+      <div id="simulation-reference"></div>
+      <div class="field"><label id="outlook-search-label" for="outlook-search">Find an opponent</label><input id="outlook-search" type="search" autocomplete="off" placeholder="Try a school name"></div>
+      <nav id="outlook-groups" class="outlook-groups" aria-label="Opponent groups"></nav><div id="outlook-reference"></div><div id="outlook-content"></div>
+      <details class="advanced"><summary>Field coverage &amp; source limitations</summary><p id="outlook-coverage" class="small muted"></p></details>
+    </div>
   </section>
-  <div class="rail-foot"><p>Small Varsity, including Game Day and Coed. Non Tumbling is excluded.</p><p id="rail-coverage"></p><a href="https://tv.varsity.com/results" target="_blank" rel="noopener noreferrer">Varsity results directory ↗</a></div>
-  </div>
-</aside>
-<main id="main" class="content">
-  <div class="heading-row"><div><h1 id="page-title">Regional results</h1><p class="subhead">Follow a school. Explore a competition. Compare like divisions—not unlike scores.</p></div><div class="quick-actions"><button id="export" type="button">Export results CSV</button></div></div>
-  <div class="totals" id="totals"></div>
-  <nav class="tabs" role="tablist" aria-label="Explorer views">
-    <button id="tab-results" class="tab" role="tab" aria-selected="true" aria-controls="view-results" type="button">All results</button>
-    <button id="tab-outlook" class="tab" role="tab" aria-selected="false" aria-controls="view-outlook" tabindex="-1" type="button">CV competition outlook</button>
-    <button id="tab-coverage" class="tab" role="tab" aria-selected="false" aria-controls="view-coverage" tabindex="-1" type="button">Coverage</button>
-    <button id="tab-method" class="tab" role="tab" aria-selected="false" aria-controls="view-method" tabindex="-1" type="button">Data notes</button>
-  </nav>
-  <section id="view-results" class="view" role="tabpanel" aria-labelledby="tab-results">
-    <div class="filters">
+  <section id="view-results" class="view" role="tabpanel" aria-labelledby="tab-results" hidden>
+    <h1 id="page-title" class="page-title">Regional results</h1><p id="results-intro" class="lede"></p>
+    <div class="filters"><div class="search-row">
       <div class="field search-field"><label for="search">Search schools, cities, or events</label><input id="search" type="search" placeholder="Try Cumberland Valley or Mechanicsburg" autocomplete="off"></div>
-      <div class="field"><label id="division-label" for="division">Divisions</label><button id="division" class="multi-trigger" type="button" popovertarget="division-menu" aria-haspopup="dialog" aria-expanded="false"><span>All divisions</span><span aria-hidden="true">▾</span></button></div>
+      <button id="filter-toggle" aria-expanded="false" aria-controls="filter-body" type="button">Filters <span id="filter-count">0</span></button></div>
+      <div id="filter-body" class="filter-body" hidden><div class="filter-grid">
+      <div class="field"><label for="event-select">Competition</label><select id="event-select"><option value="">All regional events</option></select></div>
       <div class="field"><label for="family">Routine type</label><select id="family"><option value="">All routine types</option><option value="Traditional">Traditional</option><option value="Game Day">Game Day</option></select></div>
+      <div class="field"><label for="result-month">Month</label><select id="result-month"><option value="">All months</option></select></div>
+      <fieldset class="wide" id="division"><legend>Divisions — choose any combination</legend><div id="division-checks" class="checks"></div><div class="row"><button type="button" id="all-divisions">Select all</button><button type="button" id="no-divisions">Clear divisions</button></div></fieldset>
+      </div><details id="advanced-filters" class="advanced"><summary>School evidence &amp; more filters</summary><div class="filter-grid">
       <div class="field"><label for="round">Round</label><select id="round"><option value="">All rounds</option></select></div>
       <div class="field"><label for="uca-class">UCA school size</label><select id="uca-class"><option value="">All UCA sizes</option><option value="DI">Division I</option><option value="DII">Division II</option><option value="unknown">Unknown / conflicting</option></select></div>
       <div class="field"><label for="uca-basis">UCA evidence</label><select id="uca-basis"><option value="">All evidence</option><option value="regional">Regional label</option><option value="estimate">Enrollment estimate</option><option value="review">Needs review</option><option value="unknown">Unknown</option></select></div>
       <div class="field"><label for="piaa-class">PIAA school class</label><select id="piaa-class"><option value="">All PIAA classes</option><option value="3A">3A — official</option><option value="2A">2A — official</option><option value="outside-pa">Outside Pennsylvania</option><option value="unresolved">Unknown / not listed</option></select></div>
       <div class="field"><label for="school-state">School state</label><select id="school-state"><option value="">All states</option><option value="unresolved">Unresolved location</option></select></div>
-      <div class="field mobile-event"><label for="event-select">Competition</label><select id="event-select"><option value="">All regional events</option></select></div>
-    </div>
-    <div class="filter-bottom">
-      <div class="months" aria-label="Filter by month"><button type="button" data-month="" class="active" aria-pressed="true">All months</button><button type="button" data-month="10" aria-pressed="false">October</button><button type="button" data-month="11" aria-pressed="false">November</button><button type="button" data-month="12" aria-pressed="false">December</button><button type="button" data-month="1" aria-pressed="false">January</button></div>
-      <div class="filter-extras"><label class="check"><input id="zero" type="checkbox">Zero deductions</label><button id="reset" class="text-button" type="button">Reset filters</button></div>
-    </div>
+      <label class="check"><input id="zero" type="checkbox">Zero deductions</label>
+      </div></details><div class="row"><button id="reset" type="button">Reset filters</button><button class="info" data-info="size">School class ≠ squad size</button></div></div></div>
     <div id="results-notice" class="notice hidden"></div>
-    <p class="designation-note"><strong>School size, not entry confirmation.</strong> UCA labels distinguish regional reporting from historical enrollment estimates; PIAA classes are official 2026–2028 classifications. Click a school for enrollment evidence, or use its small <strong>2026 States / Nationals</strong> links for last season's results and exact divisions. A question mark flags an unconfirmed identity.</p>
-    <p class="scroll-hint">Scroll the page to browse rows. Swipe the header or table sideways for more columns.</p>
     <div class="result-panel" id="regional-panel" data-mobile-view="list">
-      <div class="table-tools"><div><h2 id="results-title">The regional field</h2><p id="result-count" role="status" aria-live="polite"></p></div><button id="clear-event" class="hidden" type="button">Show all events</button></div>
-      <div class="mobile-results-controls" aria-label="Mobile results controls">
-        <div class="mobile-sort-fields">
+      <div class="mobile-results-controls" aria-label="Results sorting controls">
+        <div class="sort-controls">
           <div class="field"><label for="mobile-sort">Sort by</label><select id="mobile-sort"></select></div>
-          <button id="mobile-sort-direction" type="button" aria-label="Change sort direction">Newest first</button>
-        </div>
-        <div class="mobile-sort-shortcuts" role="group" aria-label="Quick sort">
+          <div class="field"><label for="mobile-sort-direction">Direction</label><button id="mobile-sort-direction" type="button" aria-label="Change sort direction">Newest first</button></div>
+          <div class="view-toggle" role="group" aria-label="Results display"><button type="button" data-results-display="list" aria-pressed="true" aria-controls="mobile-result-list">List</button><button type="button" data-results-display="table" aria-pressed="false" aria-controls="results-scroll">Table</button></div>
+        </div><div class="quick-sorts" role="group" aria-label="Quick sort">
           <button type="button" data-quick-sort="score">Highest score</button>
           <button type="button" data-quick-sort="deductions">Lowest deductions</button>
           <button type="button" data-quick-sort="team">School A-Z</button>
         </div>
-        <div class="mobile-view-toggle" role="group" aria-label="Results display">
-          <span>Results view</span><button type="button" data-results-display="list" aria-pressed="true" aria-controls="mobile-result-list">List</button><button type="button" data-results-display="table" aria-pressed="false" aria-controls="results-scroll">Table</button>
-        </div>
-        <p class="mobile-ranking-note">Place belongs to the listed competition, division and round. Scores across competitions are not a unified ranking.</p>
       </div>
+      <div class="row between"><p id="result-count" class="small" role="status" aria-live="polite"></p><button class="info" data-info="scores">Scores &amp; rankings</button><button id="clear-event" class="hidden" type="button">Show all events</button></div>
+      <p class="table-note">Scroll the page for rows; swipe the table or header sideways for all score and school-evidence columns.</p>
       <div id="mobile-result-list" class="mobile-result-list" aria-label="Compact competition results"></div>
       <div class="scroll-table" id="results-scroll"><table id="results-table" aria-label="Small Varsity competition standings">
         <thead><tr><th class="team-cell" scope="col"><button type="button" data-sort="team">School / city ↕</button></th><th class="event-cell" scope="col"><button type="button" data-sort="date">Competition / date ↓</button></th><th class="division-cell" scope="col"><button type="button" data-sort="division">Division / round ↕</button></th><th class="place" scope="col"><button type="button" data-sort="rank">Place ↕</button></th><th class="num" scope="col"><button type="button" data-sort="raw">Raw ↕</button></th><th class="num" scope="col"><button type="button" data-sort="deductions">Ded. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="performance">Perf. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="score">Event score ↕</button></th><th class="source-cell" scope="col">Source</th><th class="designation-cell" scope="col"><button type="button" data-sort="uca">UCA school size ↕</button></th><th class="designation-cell" scope="col"><button type="button" data-sort="piaa">PIAA school class ↕</button></th></tr></thead><tbody id="result-body"></tbody>
       </table><div id="results-empty" class="empty hidden"><h3>No results match these filters.</h3><p>Try another team or month, or clear your filters.</p><button type="button" id="empty-reset">Show all results</button></div></div>
-      <div class="pager"><span id="page-label"></span><div class="pager-actions"><button id="prev-page" type="button">Previous</button><button id="next-page" type="button">Next</button></div></div>
+      <div class="pager"><div class="field"><label for="page-size">Entries per page</label><select id="page-size"><option>10</option><option>25</option><option>100</option><option value="all">All</option></select></div><span id="page-label"></span><div class="row"><button id="prev-page" type="button">Previous</button><button id="next-page" type="button">Next</button></div></div>
     </div>
-    <p class="footer-note">Place is within the listed event, division, and round. Sorting across competitions is for exploration—not a unified ranking. Regional divisions may combine DI and DII; an unlabeled division does not establish a school's Nationals enrollment status. See Data notes for the States/Nationals distinction. Raw = raw score; Ded. = deductions; Perf. = performance score.</p>
-  </section>
-  <section id="view-outlook" class="view" role="tabpanel" aria-labelledby="tab-outlook" hidden>
-    <h2 class="outlook-heading">CV competition outlook</h2>
-    <div class="field outlook-navigation">
-      <label for="outlook-view">Choose an outlook view</label>
-      <select id="outlook-view">
-        <option value="traditional">Traditional category changes</option>
-        <option value="gameday">Game Day category changes</option>
-        <option value="states">PA States category changes</option>
-        <option value="simulation">Traditional placement simulation</option>
-      </select>
-    </div>
-    <h3 id="outlook-context" class="outlook-context">Nationals Traditional · Small DI</h3>
-    <p id="outlook-description" class="subhead">Category changes: last season's category beside this season's regional evidence.</p>
-    <div id="simulation-scoring" class="field outlook-navigation" hidden>
-      <label for="simulation-method">Simulation scoring method</label>
-      <select id="simulation-method" aria-describedby="simulation-method-help">
-        <option value="regional">Regional score; Finals if unavailable</option>
-        <option value="highest">Highest of Regional or Finals</option>
-      </select>
-      <p id="simulation-method-help" class="sub">Use the highest eligible regional performance; use the actual 2026 Finals score only when that regional candidate is unavailable.</p>
-    </div>
-    <div id="outlook-notice" class="notice"><strong>Planning projection, not registration or qualification:</strong> this season's regional category is used for upcoming Nationals. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas or a cross-event ranking.</div>
-    <div id="simulation-warning" class="notice simulation-warning" hidden><strong>Hypothetical placement, not an official or calibrated prediction.</strong> The selected scoring method uses eligible regional performance and actual 2026 Finals candidates. Unobserved or uncertain-identity finalists retain their Finals baseline unless current evidence suggests a possible departure/conflict. Different rubrics/rounds are not comparable or guaranteed placements under either method. Equal unrounded scores share ranks (1, 1, 3); equal candidates select the regional source. Possible departures and unconfirmed incoming schools stay in review.</div>
-    <nav id="outlook-groups" class="outlook-groups" aria-label="Category movement groups"></nav>
-    <div id="outlook-reference"></div>
-    <p id="outlook-coverage" class="outlook-coverage"></p>
-    <div class="field outlook-search"><label for="outlook-search">Find a school in this outlook</label><input id="outlook-search" type="search" autocomplete="off" placeholder="Try Owasso or Oak Ridge"></div>
-    <div id="outlook-content"></div>
+    <div class="row results-actions"><button id="export" type="button">Export filtered results CSV</button><button id="results-competitions" type="button">Browse competitions</button></div><p class="small muted">Export covers all filtered entries, not just this page. Place is event/division/round-specific, not a unified ranking.</p>
   </section>
   <section id="view-coverage" class="view" role="tabpanel" aria-labelledby="tab-coverage" hidden>
-    <p class="coverage-intro">Every matching event found in the results catalog is listed here, including competitions with no qualifying Small Varsity entries. Shared UCA/NCA/USA and UCA/UDA events are included because their names match your criteria.</p>
+    <h1 class="page-title">Competitions</h1><p class="lede">Completed results and scheduled dates, kept separate. <button class="info" data-info="coverage">Coverage &amp; freshness</button></p>
+    <div class="field" style="max-width:440px"><label for="competition-status">Show competitions</label><select id="competition-status"><option value="completed">Completed result inventories</option><option value="scheduled">Scheduled inventory</option><option value="awaiting">Awaiting results / collection issues</option></select></div><div id="competition-list"></div>
     <div id="coverage-notice" class="notice"></div>
+    <details id="coverage-details" class="advanced"><summary>Full event coverage &amp; qualifying divisions</summary>
+    <p class="coverage-intro">Every matching event found in the results catalog is retained, including competitions with no qualifying Small Varsity entries. Shared UCA/NCA/USA and UCA/UDA events are included because their names match the criteria.</p>
     <div class="result-panel"><div class="scroll-table"><table class="coverage-table"><thead><tr><th scope="col">Competition</th><th scope="col">Date</th><th scope="col">Coverage</th><th class="num" scope="col">Entries</th><th scope="col">Qualifying divisions</th><th scope="col">Official results</th></tr></thead><tbody id="coverage-body"></tbody></table></div></div>
     <h2 id="schedule-title" tabindex="-1">Scheduled regional inventory</h2>
     <p id="schedule-coverage" class="coverage-intro"></p>
     <div class="result-panel"><div class="scroll-table"><table class="schedule-table coverage-table" aria-label="Official scheduled regional inventory"><thead><tr><th scope="col">Competition / venue</th><th scope="col">Dates</th><th scope="col">Schedule status</th><th scope="col">Small Varsity availability</th><th scope="col">Source</th></tr></thead><tbody id="schedule-body"></tbody></table></div></div>
+    </details>
   </section>
   <section id="view-method" class="view" role="tabpanel" aria-labelledby="tab-method" hidden>
+    <h1 class="page-title">More</h1><p class="lede">Check the evidence, understand a score, or take the results with you.</p>
+    <div class="row"><button data-info="coverage" type="button">Coverage &amp; freshness</button><button data-info="size" type="button">School size vs squad size</button><button data-info="simulation" type="button">Simulation methods</button></div>
+    <div class="more-list">
+    <details><summary>Snapshot &amp; sources</summary><p id="freshness-detail"></p><div id="totals" class="totals"></div><p id="planning-totals"></p><p id="schedule-summary"></p><p id="scope-description"></p><p id="collection-details"></p><p id="december-coverage"></p><p id="schedule-research-detail"></p><p><a href="https://tv.varsity.com/results" target="_blank" rel="noopener noreferrer">Varsity results directory ↗</a></p></details>
+    <details><summary>Why a school can need confirmation</summary><p>Older Nationals records have names, not program IDs or cities. Possible matches are not confirmed identities; duplicate programs stay separate. Missing results do not prove departure or nonparticipation. Manual overrides are user-reported planning facts, not new regional results.</p><button data-info="evidence" type="button">Read evidence labels</button></details>
+    <details><summary>Export regional results</summary><p>Export all currently filtered Small Varsity entries with original scores, school evidence and source links. It is not a new data refresh.</p><div class="row"><button id="export-more" type="button">Export filtered results CSV</button><button id="choose-filters" type="button">Choose filters first</button></div></details>
+    <details id="method-details"><summary>Detailed methods, rules &amp; championship sources</summary>
     <div class="method">
       <h2>States and Nationals use different enrollment counts.</h2>
       <p>For the <strong>2026–2027 season</strong> and championships in <strong>January/February 2027</strong>, school enrollment and the number of athletes on the mat are separate decisions. UCA Division I/II is not interchangeable with PIAA Class 3A/2A.</p>
@@ -216,28 +218,27 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
       <h3>How “Small” changes the opponent pool</h3>
       <p><strong>UCA:</strong> Small Varsity Performance and Small Varsity Game Day are all-female categories with <strong>5–15 athletes</strong>. Small Varsity Coed has <strong>5–20 athletes, including 1–4 males</strong>. Small Varsity Intermediate is a separate category with 5–16 athletes. School-size DI/DII is an additional split, not the meaning of “Small.” <a href="https://www.varsity.com/uca/wp-content/uploads/2026/01/26-27-UCA-School-Divisions-3.17-2.pdf" target="_blank" rel="noopener noreferrer">Official UCA divisions ↗</a></p>
       <p><strong>PIAA:</strong> Small is <strong>1–15 athletes on the mat</strong>; Large is 16 or more. The five State divisions are 2A Small, 3A Small, 2A Large, 3A Large, and Coed. The State guidelines put a team with at least one male on the mat in Coed; District 3's entry form says any male on the roster means Coed. Mascots do not affect the State division. <a href="https://www.piaa.org/assets/web/documents/2026-2027_%20Guidelines%20_%20CompetitiveSpirit_Final.pdf#page=3" target="_blank" rel="noopener noreferrer">PIAA guidelines ↗</a> · <a href="https://piaad3.org/documents/2026/11/10/District_III_Competitive_spirit_Entry_Form_2026-27.pdf" target="_blank" rel="noopener noreferrer">District 3 entry form ↗</a></p>
-      <h3>Cumberland Valley: what is verified</h3>
-      <p>PIAA lists <strong>Cumberland Valley High School as AAA / 3A</strong> for Girls Competitive Spirit in the 26/27 classification season, with <strong>1,246 female students</strong>. The enrollment submission is dated October 1, 2025. Its displayed total of 2,516 is a PIAA count—not a substitute for UCA's current grades 9–12 enrollment verification. <a href="https://www.piaa.org/schools/directory/details.aspx?ID=11101" target="_blank" rel="noopener noreferrer">Official school record ↗</a> · <a href="https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&amp;district=3" target="_blank" rel="noopener noreferrer">District 3 classification list ↗</a></p>
-      <p>CV's historical NCES grades 9–12 count is <strong>3,163 students in 2024–2025</strong>, yielding a <strong>UCA DI enrollment estimate</strong>. Its grade-by-grade sources are available by clicking its school name. If CV enters an all-female 1–15-athlete State routine, its enrollment class makes the relevant State category <strong>3A Small</strong>. For Nationals, confirm CV's administrator-certified 2026–2027 UCA enrollment and registered category before marking DI as verified. This file does not contain that enrollment form or the team's State/Nationals entry confirmation.</p>
+      <h3>Cumberland Valley: retained evidence</h3><div id="cv-evidence-summary"></div><p>Confirm administrator-certified current UCA enrollment and registered category before treating a historical estimate as verified. This snapshot does not contain that enrollment form or State/Nationals registration confirmation.</p>
       <h3>Use the right evidence before narrowing rivals</h3>
       <p>For States, use the official PIAA school classification, squad category, and qualified-entry list. For Nationals, use the UCA-certified enrollment, earned bid, and registered Performance/Game Day category. Do not map PIAA 3A directly to UCA DI, and do not assume an unsplit regional Small Varsity result represents only DI schools.</p>
       <p>UCA includes eligible virtual/home-school and co-curricular students and applies combined-enrollment rules to cooperative teams, including single-gender schools using co-op athletes. PIAA's published classification list also reflects cooperative sponsorships and voluntary upgrades. Use each organization's official record rather than a generic enrollment statistic.</p>
       <p>UCA's rules allow regional divisions to be split or combined based on participation. They also require the Nationals category to match the category in which the team earned its bid, subject to UCA-approved exceptions; PIAA does not permit switching divisions between District and State competition.</p>
       <p><strong>Championship dates:</strong> PIAA States: January 8–9, 2027, Johnstown; UCA DII: January 29–31, 2027; UCA DI: February 4–7, 2027. <a href="https://www.piaa.org/sports/championship_details.aspx?sport=cheer" target="_blank" rel="noopener noreferrer">PIAA championship page ↗</a> · <a href="https://www.varsity.com/uca/school/competitions/high-school-nationals-2027/" target="_blank" rel="noopener noreferrer">UCA championship page ↗</a></p>
       <h3>Complete tables. Clear boundaries.</h3><p>This page loads and validates the local repository JSON snapshot. No account, external font, or live source API is needed to explore it. Replacing valid JSON updates the page on reload; use an HTTP server for local preview.</p>
-      <h3>What is included</h3><p id="scope-description"></p>
-      <h3>How the snapshot was collected</h3><p>The Varsity results catalog was searched with both “UCA Regional” and “Regional.” Event dates were checked in America/New_York. Each qualifying division was retrieved from the site's results data endpoint. “View All” links were followed for complete tables rather than accepting the three-row previews.</p><p id="collection-details"></p>
+      <h3>How the snapshot was collected</h3><p>The Varsity results catalog was searched with both “UCA Regional” and “Regional.” Event dates were checked in America/New_York. Each qualifying division was retrieved from the site's results data endpoint. “View All” links were followed for complete tables rather than accepting the three-row previews.</p>
       <h3>Know what a score means</h3><div class="legend-grid"><div><b>Raw score</b><span>The judge's raw score as published.</span></div><div><b>Deductions</b><span>Penalties reported by Varsity. Zero is an exact numeric zero.</span></div><div><b>Performance score</b><span>The published performance score; it may involve normalization.</span></div><div><b>Event score</b><span>The published final event score. This is not a national rating.</span></div></div>
       <p>Do not assume raw score minus deductions equals event score: scoring scales and normalization can vary. Do not compare unlike divisions, rounds, or scoring systems as if they were the same ranking.</p>
-      <h3>Using division filters and tables</h3><p>Division filters allow multiple selections. All divisions are selected initially; use Clear to deselect everything, then check the divisions you want. Results match any selected division and must still meet your other filters. Use the arrow beside Competitions to collapse the menu; the arrow on its slim rail expands it again. Places, scores, and Source precede the UCA/PIAA school-size columns. The regional table scrolls with the page and keeps its column headers visible. Championship results and school evidence open in a pop-up with its own scroll area and fixed close control. Close it with Close details, Escape, or a click outside to return to the same result. Swipe table headers or rows horizontally to see more columns.</p>
+      <h3>Using filters and tables</h3><p>Results → Filters opens competition, month, routine and division multi-select. School evidence &amp; more filters opens round, state, UCA/PIAA and zero-deduction controls. All divisions start selected; Clear divisions then check any combination. Sorting and page size affect display, not export scope. Mobile starts with expandable entries; Table shows the same rows. Tables scroll horizontally, with synchronized headers and page scrolling. Evidence/championship dialogs have one scrolling surface and fixed close control. Close, Escape or backdrop restores the originating control.</p>
       <h3>School identity and incomplete coverage</h3><p>A program can appear in multiple divisions, so “entries” does not mean unique schools. Current program identities use Varsity program IDs—not names. John Glenn, Oak Grove, Oxford, and Sycamore each have multiple program IDs in this snapshot and are kept separate. Matching to external enrollment records uses unambiguous nationwide names or reviewed distinctive name variants; ambiguous candidates are shown without assigning a city or PIAA class. An event venue and the VA/CH/AL routine codes in team details are not evidence of a school's state.</p><p>Location labels identify either the NCES location city or the current PIAA mailing city, with source details available from the school-name link. Separate buildings, ninth-grade centers, magnet/cooperative eligibility, and current enrollment require administrator verification before a historical estimate can be treated as a Nationals designation. Missing values display as a dash. “No qualifying divisions” means the event was checked successfully but had no included division labels. Collection problems are reported separately in Event coverage.</p>
-      <h3>December and future updates</h3><p id="december-coverage"></p>
       <h3>Cumberland Valley theme</h3><p>Red, black, and white are drawn from <a href="https://en.wikipedia.org/wiki/Cumberland_Valley_High_School" target="_blank" rel="noopener noreferrer">Cumberland Valley High School's listed colors</a>. The custom CV monogram is not an official school logo. This explorer is independent and is not endorsed by the school, UCA, or Varsity.</p>
     </div>
+    </details></div>
   </section>
+  <footer class="footer" id="site-footer"></footer>
 </main>
 </div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><header class="dialog-head"><h2 id="info-title" tabindex="-1"></h2><button id="close-info" type="button" aria-label="Close information">Close</button></header><div id="info-content" class="dialog-scroll"></div></dialog>
 <dialog id="school-details" class="school-details" aria-labelledby="detail-title">
   <div class="detail-heading"><h2 id="detail-title" tabindex="-1"></h2><button id="close-school-details" type="button">Close details</button></div>
   <div class="detail-content">
@@ -269,17 +270,17 @@ const schoolLabel=s=>`${s.name} · ${locationText(s)}${schoolNameCounts.get(s.na
 const teams=DATA.schools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).localeCompare(schoolLabel(schoolMap.get(b))));
 const divisions=[...new Set(DATA.rows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
 const rounds=[...new Set(DATA.rows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
-const state={event:'',month:'',sort:'date',direction:-1,page:0,view:'results',divisions:[...divisions],detail:null,mobileDisplay:'list',expanded:new Set()};
-const sortOptions={score:'Event score',deductions:'Deductions',rank:'Place',team:'School',date:'Competition date',division:'Division',raw:'Raw score',performance:'Performance score',uca:'UCA school size',piaa:'PIAA school class'};
+const state={event:'',month:'',sort:'score',direction:-1,page:0,view:'cv',divisions:[...divisions],detail:null,mobileDisplay:'list',expanded:new Set()};
+const sortOptions={score:'Event score',deductions:'Deductions',rank:'Place',team:'School',date:'Competition date',division:'Division',round:'Round',raw:'Raw score',performance:'Performance score',uca:'UCA school size',piaa:'PIAA school class'};
 const defaultDirection=key=>['raw','performance','score','date'].includes(key)?-1:1;
 function directionLabel(){
   if(state.sort==='date')return state.direction===1?'Oldest first':'Newest first';
-  if(['team','division','uca','piaa'].includes(state.sort))return state.direction===1?'A-Z':'Z-A';
+  if(['team','division','round','uca','piaa'].includes(state.sort))return state.direction===1?'A-Z':'Z-A';
   return state.direction===1?'Lowest first':'Highest first';
 }
 const rangeLabel=DATA.resultsRange.startDate.slice(0,4)+'–'+DATA.resultsRange.endDate.slice(0,4);
 const scheduleStatus=status=>({'scheduled':'Scheduled / upcoming','awaiting-results':'Awaiting published results','collected':'Results collected','no-matching-divisions':'No qualifying published divisions','no-longer-listed':'No longer in source schedule — verify'})[status];
-const PAGE_SIZE=100;
+const pageSize=()=> $('page-size').value==='all'?Math.max(1,DATA.rows.length):Number($('page-size').value);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=value=>value===null||value===undefined?'—':Number(value).toFixed(2);
 const cv=team=>/cumberland valley/i.test(team);
@@ -317,11 +318,12 @@ function schoolEvidence(s){
 }
 function closeSchoolDetails(){
   if($('school-details').open)$('school-details').close();
-  state.detail=null;document.body.classList.remove('detail-open');
+  state.detail=null;syncDialogLock();
 }
 function openSchoolDetails(id,kind='evidence'){
   const s=schoolMap.get(id);
   if(!s){toast('That school program is not available in this snapshot.');return}
+  closeInformation();
   const evidence=kind==='evidence',past=kind==='piaa'?s.pastPiaa:s.pastNationals;
   if(!evidence&&!past){toast('No Pennsylvania identity or possible PA match is available for this program.');return}
   state.detail={id,kind};
@@ -409,43 +411,94 @@ function scrollToTable(table){
   const top=window.scrollY+entry.scroller.getBoundingClientRect().top-entry.head.offsetHeight;
   if(window.scrollY>top)window.scrollTo({top});
 }
-function setupDivisions(triggerId,key,onChange){
-  const trigger=$(triggerId),menu=document.createElement('div');
-  menu.id=trigger.getAttribute('popovertarget');menu.className='division-popover';menu.setAttribute('popover','auto');menu.setAttribute('role','dialog');menu.setAttribute('aria-label','Select results divisions');
-  menu.innerHTML=`<div class="multi-toolbar"><strong>Select divisions</strong><div><button type="button" class="text-button" data-choice="all">All</button><button type="button" class="text-button" data-choice="clear">Clear</button></div></div><div class="multi-options">${divisions.map(name=>`<label><input type="checkbox" value="${esc(name)}" checked><span>${esc(name)}</span></label>`).join('')}</div><div class="multi-bottom"><span class="multi-count"></span><button type="button" class="primary" popovertarget="${menu.id}" popovertargetaction="hide">Done</button></div>`;
-  document.body.appendChild(menu);
-  function refresh(){
-    const selected=state[key],all=selected.length===divisions.length;
-    trigger.firstElementChild.textContent=all?'All divisions':selected.length===1?selected[0]:selected.length+' divisions selected';
-    trigger.title=selected.length?selected.join(', '):'No divisions selected';
-    menu.querySelector('.multi-count').textContent=`${selected.length} of ${divisions.length} selected`;
-    menu.querySelectorAll('input').forEach(input=>input.checked=selected.includes(input.value));
-  }
-  function position(opening=false){
-    if(opening!==true&&!menu.matches(':popover-open'))return;
-    const rect=trigger.getBoundingClientRect();
-    const width=menu.offsetWidth||Math.min(360,window.innerWidth-24),height=menu.offsetHeight||Math.min(440,window.innerHeight-24);
-    menu.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+'px';
-    menu.style.top=Math.max(12,Math.min(rect.bottom+6,window.innerHeight-height-12))+'px';
-  }
-  menu.addEventListener('change',()=>{state[key]=[...menu.querySelectorAll('input:checked')].map(input=>input.value);refresh();onChange()});
-  menu.addEventListener('click',event=>{const button=event.target.closest('[data-choice]');if(button){state[key]=button.dataset.choice==='all'?[...divisions]:[];refresh();onChange()}});
-  menu.addEventListener('toggle',event=>{trigger.setAttribute('aria-expanded',String(event.newState==='open'));position()});
-  menu.addEventListener('beforetoggle',event=>{if(event.newState==='open')position(true)});
-  window.addEventListener('resize',position);
-  window.addEventListener('scroll',position,{passive:true});
-  refresh();return refresh;
+function refreshResultsDivisions(){
+  $('division-checks').querySelectorAll('input').forEach(input=>input.checked=state.divisions.includes(input.value));
 }
-function setView(view){
+function setView(view,focus=false){
+  closeSchoolDetails();closeInformation();
   state.view=view;
-  ['results','outlook','coverage','method'].forEach(name=>{const active=name===view;$('view-'+name).hidden=!active;$('tab-'+name).setAttribute('aria-selected',String(active));$('tab-'+name).tabIndex=active?0:-1});
-  if(view==='outlook')renderOutlook();
+  ['cv','results','coverage','method'].forEach(name=>{const active=name===view;$('view-'+name).hidden=!active;$('tab-'+name).setAttribute('aria-selected',String(active));$('tab-'+name).tabIndex=active?0:-1});
+  if(view==='results')renderResults();
+  if(view==='coverage')renderCompetitions();
+  if(focus)$('main').focus({preventScroll:true});
   requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
 }
 let outlookExperience='traditional';
 let simulationMethod='regional';
 const outlookCache=new Map();
 const movementGroups=['Moving into Small','Staying in Small','Moving out of Small','Unconfirmed'];
+const movementNames=['Coming into CV’s field','Returning','Moving out','Needs confirmation'];
+function fieldRecords(segment){
+  if(!outlookCache.has(segment))outlookCache.set(segment,CheerOutlook.build(DATA,AUDIT,segment));
+  return outlookCache.get(segment);
+}
+function simulationRecords(){
+  const key='simulation:'+simulationMethod;
+  if(!outlookCache.has(key))outlookCache.set(key,CheerOutlook.simulate(DATA,AUDIT,simulationMethod));
+  return outlookCache.get(key);
+}
+function recordMatches(record,query){
+  return !query||(query==='cv'&&record.id==='varsity:28567')||[record.name,record.school?.city,record.school?.state,record.id].join(' ').toLowerCase().includes(query);
+}
+function renderHome(){
+  const labels={traditional:'Traditional',gameday:'Game Day',states:'PA States'};
+  $('cv-categories').innerHTML=Object.keys(labels).map(segment=>{
+    const record=fieldRecords(segment).find(record=>record.id==='varsity:28567');
+    const categories=record?.current.map(row=>{
+      const cat=CheerOutlook.category(row.division),size=cat.size==='unknown'?'Size not stated':cat.size[0].toUpperCase()+cat.size.slice(1);
+      const classification=segment==='states'?record.school.piaa.classification:cat.classification||record.school.uca.division;
+      return size+(cat.coed?' Coed':'')+(cat.level==='other'?' · '+row.division:'')+' · '+(classification||'Class unconfirmed');
+    })||[];
+    const change=record?.changes.map(change=>change.replace(/^Squad size: /,'')).join(' · ');
+    const note=record?.current.length
+      ?(segment==='states'?'Official class + regional squad projection':(change?change+' · ':'')+record.current.map(row=>'Regional performance '+simulationPrecision(row.performance)).join(' / '))
+      :'No current qualifying regional observation';
+    return `<article data-cv-category="${segment}"><div><h3>${labels[segment]}</h3><strong>${esc([...new Set(categories)].join(' / ')||'Not observed')}</strong>${record?.reasons.length?'<span class="badge review">Needs confirmation</span>':''}</div><p class="muted small">${esc(note)}</p><button type="button" data-explore="${segment}">Explore field</button></article>`;
+  }).join('');
+  const articles=[];
+  for(const segment of Object.keys(labels)){
+    const record=fieldRecords(segment).find(record=>record.id==='varsity:28567');
+    if(record?.changes.length)articles.push(`<div class="explore-row"><div><h3>CV ${labels[segment]}: ${esc(record.changes.map(change=>change.replace(/^Squad size: /,'')).join(' · '))}</h3>${record.reasons.length?'<span class="badge review">Needs confirmation</span>':''}<p>${record.prior.map(row=>esc(row.division)+' · '+esc(row.round)+' · '+esc(row.scoreLabel)+' '+simulationPrecision(row.score)).join(' / ')}; ${record.current.map(row=>'current '+esc(row.division)+' · regional performance '+simulationPrecision(row.performance)).join(' / ')}.</p></div><button type="button" data-explore="${segment}">Explore</button></div>`);
+  }
+  const traditional=fieldRecords('traditional');
+  traditional.filter(record=>record.manualOverride).forEach(record=>articles.push(`<div class="explore-row"><div><h3>${esc(record.name)}: ${esc(record.manualOverride.division)}</h3><span class="badge review">Manual override · user-reported</span><p>${record.manualConflict?'Possible regional evidence conflicts; review required.':'Outside the non-coed Traditional scenario.'} No new enrollment class or regional score is asserted.</p></div><button type="button" data-find="${esc(record.name)}">See why</button></div>`));
+  const candidates=traditional.filter(record=>record.group==='Unconfirmed'&&record.current.length&&record.prior.length&&record.prior.some(row=>CheerOutlook.category(row.division).size!=='small'));
+  const possible=candidates.find(record=>record.id==='varsity:76812')||candidates[0];
+  if(possible)articles.push(`<div class="explore-row"><div><h3>${esc(possible.name)}: possible category change</h3><span class="badge review">Needs confirmation</span><p>${esc(possible.reasons.join(' '))}</p></div><button type="button" data-find="${esc(possible.name)}">Investigate</button></div>`);
+  $('cv-insights').innerHTML=articles.length?articles.join(''):'<p class="small muted">No supported category changes to highlight. Explore the fields to review all evidence.</p>';
+  const baseline=simulationRecords();
+  const finalist=baseline.ranked.find(record=>record.baseline)||baseline.review.find(record=>record.baseline);
+  $('scenario-invitation').textContent=`Start with ${finalist?.scoreCandidates.finals?.row.date.slice(0,4)||'the previous'} Small DI finalists. Try both scoring methods.`;
+}
+function openOutlook(experience){
+  outlookExperience=experience;$('cv-home').hidden=true;$('view-outlook').hidden=false;setView('cv',true);renderOutlook();
+}
+function go(hash){
+  if(location.hash===hash){applyRoute();if(navigationOrigin){navigationOrigin.focus({preventScroll:true});navigationOrigin=null}}else location.hash=hash;
+}
+function applyRoute(){
+  const [fragment,query='']=location.hash.slice(1).split('?'),params=new URLSearchParams(query);
+  if(fragment==='main'){$('main').focus();return}
+  const simulation=/^(simulation|scenario)(?:-(ranked|review|unranked|excluded))?$/.test(fragment);
+  const field=fragment.match(/^outlook-(traditional|gameday|states)(?:-group-[0-3])?$/);
+  let target=fragment;
+  if(simulation){
+    if(params.has('method'))simulationMethod=params.get('method')==='highest'?'highest':'regional';
+    openOutlook('simulation');target=fragment.replace(/^scenario/,'simulation');
+  }else if(field||/^outlook-group-[0-3]$/.test(fragment)||fragment==='view-outlook'){
+    openOutlook(field?.[1]||(outlookExperience==='simulation'?'traditional':outlookExperience));
+    if(field&&/-group-[0-3]$/.test(fragment))target='outlook-group-'+fragment.at(-1);
+  }else if(['results','view-results'].includes(fragment))setView('results',true);
+  else if(['competitions','coverage','view-coverage','schedule-title'].includes(fragment))setView('coverage',true);
+  else if(['more','method','view-method'].includes(fragment)||$('view-method').querySelector(`[id="${CSS.escape(fragment)}"]`))setView('method',true);
+  else{$('cv-home').hidden=false;$('view-outlook').hidden=true;setView('cv',!!fragment)}
+  const element=target&&$(target);
+  if(element&&!element.hidden&&!element.closest('[hidden]')){
+    for(let parent=element.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;
+    element.tabIndex=-1;element.focus({preventScroll:true});
+    requestAnimationFrame(()=>{element.scrollIntoView({block:'start'});tableHeads.forEach((entry,table)=>syncTableHead(table))});
+  }else window.scrollTo(0,0);
+}
 function priorComparison(row,links=false,format=score){
   return `<div class="comparison-result">${esc(row.division)}<span class="sub">${esc(row.round)} · Place ${esc(row.rank)}${row.tie?' (tie)':''}</span><strong>${esc(row.scoreLabel)} ${format(row.score)}</strong><span class="sub">${esc(row.date)} · ${esc(row.team)}</span>${links?`<span class="sub">Raw ${format(row.raw)} (${esc(row.rawLabel)}) · Deductions ${format(row.deductions)} · ${sourceLink(row.source,'Published championship source ↗')}</span>`:''}</div>`;
 }
@@ -467,7 +520,7 @@ function outlookHistory(record,format=score){
     <h5>All current regional observations for this routine</h5>${record.currentHistory.length?'<ul>'+[...record.currentHistory].sort((a,b)=>eventMap.get(b.eventId).date.localeCompare(eventMap.get(a.eventId).date)).map(row=>'<li><span class="sub">'+esc(row.team)+' · '+esc(row.schoolId)+'</span>'+currentComparison(row,true,format)+'</li>').join('')+'</ul>':'<p>Not observed. This is not evidence of departure or nonparticipation.</p>'}</div>`;
 }
 function simulationPrecision(value){
-  return value===null?'—':value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:20});
+  return value===null||value===undefined?'—':value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:20});
 }
 function simulationScore(value){
   return value===null?'Unranked':simulationPrecision(value);
@@ -477,34 +530,35 @@ function simulationEntry(record){
   return `<details class="outlook-entry simulation-entry${record.incoming?' incoming':''}${record.id==='varsity:28567'?' cv-reference':''}" data-simulation-school="${esc(record.id)}"><summary aria-expanded="false">
     <div class="simulation-rank">${record.rank??'—'}<span class="sub">${record.rank===null?'Not ranked':record.tie?'Shared rank':'Model rank'}</span></div>
     <div class="outlook-school"><h4>${esc(record.name)}${record.id==='varsity:28567'?' <span class="badge cv">CV</span>':''}</h4>${record.incoming?'<span class="badge incoming-badge">Moved into Small DI</span>':''}${record.manualOverride?'<span class="badge cv">Manual override · user-reported</span>':''}<p>${esc(record.status)}</p><span class="sub">${record.school?esc(locationText(record.school))+' · '+esc(record.id):'Prior Finals identity; no assigned current program'}</span>${record.changes.map(change=>'<p>'+esc(change)+'</p>').join('')}${record.reasons.length?'<p class="comparison-uncertainty">'+record.reasons.map(esc).join(' ')+'</p>':''}<div class="comparison-more">Categories, scores &amp; sources +</div></div>
-    <div class="simulation-source"><strong class="simulation-score">${simulationScore(record.score)}</strong>${source?`<span class="sub">${source.kind==='regional'?'Highest regional':record.excluded?'2026 Nationals Finals reference':record.scoreCandidates.regional?'Higher 2026 Nationals Finals score':'2026 Nationals Finals fallback'} · ${esc(source.label)}</span>${record.candidateTie?'<span class="sub">Candidates tie · regional source selected</span>':''}<p>${esc(row.division)} · ${esc(row.round)}</p><span class="sub">${event?esc(shortEvent(event.name))+' · '+esc(event.date):esc(row.event)+' · '+esc(row.date)}</span>`:'<p>'+esc(record.scoreNote)+'</p>'}</div>
+    <div class="simulation-source"><strong class="simulation-score">${simulationScore(record.score)}</strong>${record.rank===null&&source?'<span class="badge review">Reference only · not ranked</span>':''}${source?`<span class="sub">${source.kind==='regional'?'Highest regional':record.rank===null?'2026 Nationals Finals reference':record.scoreCandidates.regional?'Higher 2026 Nationals Finals score':'2026 Nationals Finals fallback'} · ${esc(source.label)}</span>${record.candidateTie?'<span class="sub">Candidates tie · regional source selected</span>':''}<p>${esc(row.division)} · ${esc(row.round)}</p><span class="sub">${event?esc(shortEvent(event.name))+' · '+esc(event.date):esc(row.event)+' · '+esc(row.date)}</span>`:'<p>'+esc(record.scoreNote)+'</p>'}</div>
     </summary><div class="outlook-history"><h5>Selected score source</h5><p>${esc(record.scoreNote)}</p>${source?source.rows.map(item=>source.kind==='regional'?currentComparison(item,true,simulationPrecision):priorComparison(item,true,simulationPrecision)).join(''):''}<h5>Scoring candidates</h5><p>Highest eligible regional performance: ${record.scoreCandidates.regional?simulationPrecision(record.scoreCandidates.regional.score):'Unavailable'}. Actual 2026 Finals: ${record.scoreCandidates.finals?simulationPrecision(record.scoreCandidates.finals.score)+' ('+esc(record.scoreCandidates.finals.label)+')':'Unavailable'}. ${record.candidateTie?'Equal candidates select the regional source.':''}</p></div>${outlookHistory(record,simulationPrecision)}</details>`;
 }
 function renderSimulation(query){
-  const cacheKey='simulation:'+simulationMethod;
-  if(!outlookCache.has(cacheKey))outlookCache.set(cacheKey,CheerOutlook.simulate(DATA,AUDIT,simulationMethod));
-  const simulation=outlookCache.get(cacheKey);
-  const groups=[['ranked','Hypothetical ranked field'],['review','Unconfirmed / review—not ranked'],['unranked','Eligible but missing a usable score'],['excluded','Departures / manual exclusions']];
+  const simulation=simulationRecords();
+  const groups=[['ranked','Scenario standings'],['review','Needs confirmation · not ranked'],['unranked','Missing score · not ranked'],['excluded','Departures / manual exclusions']];
   const cv=[...simulation.ranked,...simulation.review,...simulation.unranked,...simulation.excluded].find(record=>record.id==='varsity:28567');
-  $('outlook-reference').innerHTML=cv?`<p class="notice"><strong>CV:</strong> ${cv.rank===null?cv.excluded?'excluded by observed category':'not ranked; review evidence':'hypothetical rank '+cv.rank+(cv.tie?' (shared)':'')+' among '+simulation.ranked.length+' ranked rows'} · ${simulationScore(cv.score)} · ${esc(cv.scoreSource?.label||'No usable score')}. ${esc(cv.scoreNote)} Review cases can change the field.</p>`:'<p class="notice">CV reference unavailable; inspect source evidence.</p>';
+  $('simulation-reference').innerHTML=cv?`<div class="note"><strong>CV in this scenario:</strong> ${cv.rank===null?cv.excluded?'Excluded':'Not ranked':cv.rank+(cv.tie?' (shared)':'')+' of '+simulation.ranked.length+' ranked rows'} · ${simulationScore(cv.score)} ${esc(cv.scoreSource?.label||'No usable score')}<p class="small">${simulation.review.filter(record=>record.baseline).length} baseline cases in review can change the field. ${simulation.baselineCount} original finalists remain represented.</p></div>`:'<p class="note">CV reference unavailable; inspect source evidence.</p>';
   $('outlook-coverage').textContent=`Baseline: ${simulation.baselineCount} published 2026 Nationals Traditional Small DI Finals entrants. ${simulation.excluded.filter(record=>!record.manualOverride).length} supported departures + ${simulation.excluded.filter(record=>record.manualOverride).length} labeled manual overrides excluded; ${simulation.ranked.filter(record=>record.incoming).length} scored supported incoming moves. ${simulation.ranked.filter(record=>record.baseline&&record.scoreSource?.kind==='finals').length} ranked finalists use their actual Finals ${simulationMethod==='regional'?'fallback':'score under the selected method'}. ${simulation.review.filter(record=>record.baseline).length} baseline finalists have possible departure/conflict evidence and remain in review, outside ranked positions. ${DATA.planning.events.length}/${DATA.events.length} broader regional inventories checked; ${DATA.planning.pendingEvents.length} pending. Missing or uncertain current identity alone does not block a Finals baseline score. Historical DI estimates support a planning projection, not current registration. Search preserves full-field ranks.`;
-  $('outlook-groups').innerHTML=groups.map(([key,label])=>`<a href="#simulation-${key}">${esc(label)} (${simulation[key].filter(record=>!query||[record.name,record.school?.city,record.id].join(' ').toLowerCase().includes(query)).length})</a>`).join('');
+  $('outlook-groups').innerHTML=groups.map(([key])=>`<a href="#simulation-${key}${simulationMethod==='highest'?'?method=highest':''}">${key[0].toUpperCase()+key.slice(1)} (${simulation[key].filter(record=>recordMatches(record,query)).length})</a>`).join('');
   $('outlook-content').innerHTML=groups.map(([key,label])=>{
-    const shown=simulation[key].filter(record=>!query||[record.name,record.school?.city,record.id].join(' ').toLowerCase().includes(query));
+    const shown=simulation[key].filter(record=>recordMatches(record,query));
     return `<section class="outlook-group" id="simulation-${key}"><h3>${esc(label)} <span>${shown.length} schools</span></h3>${shown.length?shown.map(simulationEntry).join(''):'<p class="outlook-coverage">No schools in this group/search.</p>'}</section>`;
   }).join('');
 }
 function renderOutlook(){
   const simulation=outlookExperience==='simulation';
-  $('outlook-view').value=outlookExperience;
-  $('outlook-context').textContent=simulation?'Nationals Traditional · Small DI · placement simulation':CheerOutlook.segments[outlookExperience].label;
-  $('outlook-description').textContent=simulation?'Hypothetical placements from the 2026 Finals field and supported incoming schools.':'Category changes: last season’s category beside this season’s regional evidence.';
-  $('outlook-notice').innerHTML=outlookExperience==='states'
-    ?'<strong>Planning projection, not registration or qualification:</strong> official current PIAA class and observed regional squad size inform this field. Enrollment class is not squad size. Regional performance is not a new States score; different rubrics/rounds are not improvement deltas or a cross-event ranking.'
-    :'<strong>Planning projection, not registration or qualification:</strong> this season\'s regional category is used for upcoming Nationals. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas or a cross-event ranking.';
+  $('outlook-selection').hidden=simulation;
+  if(!simulation)$('outlook-view').value=outlookExperience;
+  $('outlook-title').textContent=simulation?'Try a Nationals scenario':"Who is in CV's field?";
+  $('outlook-context').textContent=simulation?'Traditional Small DI only. Keep CV in view while exploring the field.':CheerOutlook.segments[outlookExperience].label+' · projected, not confirmed registration.'+(outlookExperience==='states'?' Regional performance is not a new States score.':'');
   $('outlook-notice').hidden=simulation;
   $('simulation-warning').hidden=!simulation;
   $('simulation-scoring').hidden=!simulation;
+  $('simulation-reference').hidden=!simulation;
+  $('outlook-reference').hidden=simulation;
+  $('outlook-search-label').textContent=simulation?'Find a school in this scenario':'Find an opponent';
+  $('outlook-search').placeholder=simulation?'Try CV, Owasso, or Oak Ridge':'Try a school name';
+  $('outlook-groups').setAttribute('aria-label',simulation?'Scenario groups':'Opponent groups');
   $('simulation-method').value=simulationMethod;
   $('simulation-method-help').textContent=simulationMethod==='regional'
     ?'Use the highest eligible regional performance; use the actual 2026 Finals score only when that regional candidate is unavailable.'
@@ -515,14 +569,13 @@ function renderOutlook(){
     return;
   }
   const outlookSegment=outlookExperience;
-  if(!outlookCache.has(outlookSegment))outlookCache.set(outlookSegment,CheerOutlook.build(DATA,AUDIT,outlookSegment));
-  const records=outlookCache.get(outlookSegment),query=$('outlook-search').value.trim().toLowerCase();
+  const records=fieldRecords(outlookSegment),query=$('outlook-search').value.trim().toLowerCase();
   const reference=records.find(record=>record.id==='varsity:28567');
   $('outlook-reference').innerHTML=reference?outlookEntry(reference,true):'<p class="notice">CV reference is unavailable in this segment; inspect the source evidence.</p>';
-  const shown=records.filter(record=>record!==reference&&(!query||[record.name,record.school?.city,record.school?.state,record.id].join(' ').toLowerCase().includes(query)));
+  const shown=records.filter(record=>record!==reference&&recordMatches(record,query));
   $('outlook-coverage').textContent=`Broader Varsity: ${DATA.planning.events.length} of ${DATA.events.length} events checked; ${DATA.planning.pendingEvents.length} pending. ${DATA.planning.rows.length} other-size + ${DATA.rows.length} Small observations; main results stay Small-only. Checked ${new Date(DATA.planning.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York'})} Eastern. Prior audit: ${AUDIT.nationals.length} Nationals / ${AUDIT.piaa.length} PA Finals rows. Finals-only coverage is not a participant list; absence is not departure. Coed/Intermediate and conflicting categories stay distinct. Groups count rivals; CV is shown separately.`;
-  $('outlook-groups').innerHTML=movementGroups.map((group,index)=>`<a href="#outlook-group-${index}">${esc(group)} (${shown.filter(record=>record.group===group).length})</a>`).join('');
-  $('outlook-content').innerHTML=movementGroups.map((group,index)=>{const entries=shown.filter(record=>record.group===group);return `<section class="outlook-group" id="outlook-group-${index}"><h3>${esc(group)} <span>${entries.length} schools</span></h3>${entries.length?entries.map(record=>outlookEntry(record)).join(''):'<p class="outlook-coverage">No schools with this evidence in the selected field/search.</p>'}</section>`}).join('');
+  $('outlook-groups').innerHTML=movementGroups.map((group,index)=>`<a href="#outlook-${outlookSegment}-group-${index}">${esc(movementNames[index])} (${shown.filter(record=>record.group===group).length})</a>`).join('');
+  $('outlook-content').innerHTML=movementGroups.map((group,index)=>{const entries=shown.filter(record=>record.group===group);return `<section class="outlook-group" id="outlook-group-${index}"><h3>${esc(movementNames[index])} <span>${entries.length} schools</span></h3>${entries.length?entries.map(record=>outlookEntry(record)).join(''):'<p class="outlook-coverage">No schools with this evidence in the selected field/search.</p>'}</section>`}).join('');
   $('view-outlook').querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>details.querySelector('summary').setAttribute('aria-expanded',String(details.open))));
 }
 function matches(row){
@@ -530,7 +583,7 @@ function matches(row){
   const s=schoolMap.get(row.schoolId);
   const query=$('search').value.trim().toLowerCase();
   const haystack=[row.team,row.teamDetail,row.division,row.round,e.name,e.location,s.identityName,s.city,s.state,s.varsityId].join(' ').toLowerCase();
-  return schoolMatches(s)&&(!query||haystack.includes(query))&&(!state.event||row.eventId===state.event)&&(!state.month||monthOf(row)===state.month)&&state.divisions.includes(row.division)&&(!$('family').value||family(row)===$('family').value)&&(!$('round').value||row.round===$('round').value)&&(!$('zero').checked||row.deductions===0);
+  return schoolMatches(s)&&(!query||(query==='cv'&&row.schoolId==='varsity:28567')||haystack.includes(query))&&(!state.event||row.eventId===state.event)&&(!state.month||monthOf(row)===state.month)&&state.divisions.includes(row.division)&&(!$('family').value||family(row)===$('family').value)&&(!$('round').value||row.round===$('round').value)&&(!$('zero').checked||row.deductions===0);
 }
 function compareRows(a,b){
   let av,bv;
@@ -572,17 +625,18 @@ function syncResultsDisplay(){
   $('mobile-sort-direction').setAttribute('aria-label',`${sortOptions[state.sort]}: ${directionLabel()}. Change sort direction`);
   $('mobile-sort-direction').title=state.direction===1?'Switch to descending order':'Switch to ascending order';
   $('mobile-sort-direction').dataset.direction=state.direction===1?'ascending':'descending';
-  $('view-results').querySelector('.scroll-hint').classList.toggle('mobile-list-hint',state.mobileDisplay==='list');
   requestAnimationFrame(()=>syncTableHead($('results-table')));
 }
 function sortResults(key,direction){
   state.sort=key;state.direction=direction;changeFilter();
 }
 function renderResults(){
+  const PAGE_SIZE=pageSize();
   const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));state.page=Math.min(state.page,pages-1);
   const start=state.page*PAGE_SIZE,visible=rows.slice(start,start+PAGE_SIZE);
   $('result-count').textContent=`${rows.length.toLocaleString()} entries · ${new Set(rows.map(r=>r.schoolId)).size} programs · ${new Set(rows.map(r=>r.eventId)).size} competitions`;
-  $('results-title').textContent=state.event?shortEvent(eventMap.get(state.event).name):'The regional field';
+  const active=['family','round','uca-class','uca-basis','piaa-class','school-state'].filter(id=>$(id).value).length+Number(!!state.event)+Number(!!state.month)+Number($('zero').checked)+Number(state.divisions.length!==divisions.length);
+  $('filter-count').textContent=active;
   $('clear-event').classList.toggle('hidden',!state.event);
   $('results-empty').classList.toggle('hidden',rows.length>0);$('results-table').classList.toggle('hidden',!rows.length);
   $('page-label').textContent=rows.length?`${start+1}–${Math.min(start+PAGE_SIZE,rows.length)} of ${rows.length} entries`:'0 entries';
@@ -608,15 +662,14 @@ function renderResults(){
 }
 function changeFilter(){state.page=0;closeSchoolDetails();renderResults()}
 function selectEvent(id){
-  if(id==='schedule'){setView('coverage');$('schedule-title').focus();$('schedule-title').scrollIntoView();return}
-  state.event=id;setView('results');changeFilter();
+  if(id==='schedule'){go('#schedule-title');return}
+  state.event=id;changeFilter();go('#results');
 }
 function resetFilters(){
-  state.event='';state.month='';state.sort='date';state.direction=-1;
+  state.event='';state.month='';state.sort='score';state.direction=-1;
   state.divisions=[...divisions];refreshResultsDivisions();
-  ['search','family','round','uca-class','uca-basis','piaa-class','school-state'].forEach(id=>$(id).value='');
+  ['search','family','round','uca-class','uca-basis','piaa-class','school-state','result-month'].forEach(id=>$(id).value='');
   $('zero').checked=false;
-  document.querySelectorAll('[data-month]').forEach(b=>{const active=b.dataset.month==='';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
   changeFilter();
 }
 function renderCoverage(){
@@ -630,6 +683,16 @@ function renderCoverage(){
   $('schedule-body').innerHTML=DATA.scheduleEvents.map(event=>`<tr><td class="name-cell">${esc(event.name)}<span class="sub">${esc(event.location)} · ${esc(event.city)}, ${esc(event.state)}</span></td><td>${esc(event.date)}${event.endDate!==event.date?'–'+esc(event.endDate):''}</td><td><span class="badge">${esc(scheduleStatus(event.status))}</span></td><td>${event.entries===null?'Teams / divisions / entries not supplied; no scores inferred':event.entries+' published entries · '+event.divisions.map(esc).join(', ')}</td><td>${sourceLink(event.source,'Official schedule ↗')}${event.resultsEventId?'<span class="sub">'+sourceLink(eventMap.get(event.resultsEventId).source,'Results ↗')+'</span>':''}</td></tr>`).join('');
   prepareTableHead(document.querySelector('.schedule-table'));
 }
+function renderCompetitions(){
+  const status=$('competition-status').value;
+  const pending=[...DATA.resultsRefresh.pendingEvents,...DATA.scheduleEvents.filter(event=>['awaiting-results','no-longer-listed'].includes(event.status))];
+  const rows=status==='completed'?DATA.events:status==='scheduled'?DATA.scheduleEvents:pending;
+  const labels={collected:'Completed inventory','no-matching-divisions':'No qualifying divisions','awaiting-results':'Awaiting published results','in-progress':'Event in progress',scheduled:'Scheduled / upcoming','no-longer-listed':'No longer listed · verify',error:'Collection problem',unavailable:'Unavailable · verify'};
+  $('competition-list').innerHTML=rows.length?rows.map(event=>{
+    const current=eventMap.has(event.id)?event.id:event.resultsEventId;
+    return `<article class="comp-row" data-competition="${esc(event.id)}"><div><h2>${esc(event.name)}</h2><span class="badge ${event.status==='collected'?'ready':event.status==='no-longer-listed'?'review':''}">${esc(labels[event.status]||event.status)}</span><p>${esc(event.date)}${event.endDate!==event.date?'–'+esc(event.endDate):''} · ${esc(event.location||[event.city,event.state].filter(Boolean).join(', ')||'Location not supplied')}</p><p>${event.entries===null?'Entries and divisions not supplied. No scores or participation inferred.':event.entries+' Small entries collected'}${event.issues?.length?' · '+esc(event.issues.join(' ')):''}</p>${event.divisions?.length?'<details><summary>Qualifying divisions</summary>'+event.divisions.map(esc).join('<br>')+'</details>':''}</div><div class="comp-actions">${current?'<button type="button" data-event="'+esc(current)+'">View results</button>':''}${sourceLink(event.source,status==='scheduled'?'Official schedule ↗':'Official source ↗')}${event.resultsEventId?sourceLink(eventMap.get(event.resultsEventId).source,'Complete results ↗'):''}</div></article>`;
+  }).join(''):`<div class="empty"><h2>No ${status==='awaiting'?'awaiting-results records':'events'} in this checkpoint</h2><p>As of ${esc(asOfLabel)} Eastern. This is retained source coverage, not a live participation check.</p></div>`;
+}
 function csvDownload(rows,name){
   if(!rows.length){toast('There are no results to export.');return}
   const header=['Event','Date','Event location','Division','Round','School','Team detail','Place','Raw score','Deductions','Performance score','Event score','Results source','Varsity program ID','School city','School state','Location basis','Identity status','Identity source','UCA school size','UCA evidence','UCA needs review','Enrollment-based estimate','Grades 9-12 enrollment','Enrollment year','Enrollment completeness','Enrollment source','PIAA school class','PIAA evidence','PIAA girls grades 9-11','PIAA classification season','PIAA source'];
@@ -638,68 +701,91 @@ function csvDownload(rows,name){
   const blob=new Blob(['\uFEFF'+lines.map(line=>line.map(escapeCsv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(`Exported ${rows.length} entries.`);
 }
-const refreshResultsDivisions=setupDivisions('division','divisions',changeFilter);
+$('division-checks').innerHTML=divisions.map(division=>`<label><input type="checkbox" value="${esc(division)}" checked>${esc(division)}</label>`).join('');
+$('division-checks').addEventListener('change',()=>{state.divisions=[...$('division-checks').querySelectorAll('input:checked')].map(input=>input.value);changeFilter()});
+for(const [id,all] of [['all-divisions',true],['no-divisions',false]])$(id).addEventListener('click',()=>{state.divisions=all?[...divisions]:[];refreshResultsDivisions();changeFilter()});
 Object.entries(sortOptions).forEach(([key,label])=>option($('mobile-sort'),key,label));
 rounds.forEach(name=>option($('round'),name,name));
 [...new Set(DATA.schools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
 DATA.events.forEach(e=>option($('event-select'),e.id,shortEvent(e.name)));
 option($('event-select'),'schedule','Scheduled / upcoming regionals');
-$('event-count').textContent=DATA.events.length+' found';
-$('event-list').innerHTML=DATA.events.map(e=>`<button type="button" class="event-button" data-event="${esc(e.id)}" aria-label="${esc(shortEvent(e.name))}, ${e.entries} entries"><span class="event-date">${new Date(e.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}<b>${Number(e.date.slice(8))}</b></span><span class="event-label">${esc(shortEvent(e.name))}</span><span class="event-count">${e.entries}</span></button>`).join('');
 $('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> results events</span><span><strong>${DATA.rows.length.toLocaleString()}</strong> entries</span><span><strong>${teams.length}</strong> programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
 const research=DATA.schoolResearch;
 const championship=DATA.championshipResearch;
 const asOfLabel=new Date(DATA.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'});
 const decemberRows=DATA.rows.filter(row=>eventMap.get(row.eventId).date.slice(5,7)==='12').length;
 const coverageMessage=(decemberRows?`${decemberRows} December entries collected`:'No matching December results available')+` as of ${asOfLabel} Eastern. Future competitions are outside this snapshot.`;
-document.title=`Regional scout · ${rangeLabel} UCA results`;
-$('page-title').textContent=`${rangeLabel} Regional results`;
-$('snapshot').innerHTML=`<strong>October ${DATA.resultsRange.startDate.slice(0,4)}–January ${DATA.resultsRange.endDate.slice(0,4)}</strong><br>Results snapshot through ${esc(asOfLabel)} Eastern`;
-$('rail-coverage').textContent=coverageMessage;
+document.title=`CheerScouting · ${rangeLabel} UCA results`;
+$('snapshot').innerHTML=`Results as of ${esc(asOfLabel)}<span>Historical evidence stays dated</span>`;
+$('results-intro').textContent=`All ${DATA.rows.length.toLocaleString()} Small Varsity entries · ${asOfLabel} snapshot.`;
+$('site-footer').textContent=`Results snapshot: ${asOfLabel} Eastern. Independent explorer; not endorsed by the school, UCA or Varsity. Historical enrollment and regional planning categories are not current registration.`;
+$('freshness-detail').textContent=`Results cutoff ${new Date(DATA.resultsRefresh.checkedThrough).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. Planning checked ${new Date(DATA.planning.asOf).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. Source evidence years are retained, not refreshed registration.`;
+$('planning-totals').textContent=`${DATA.planning.events.length} broader event inventories, ${DATA.planning.rows.length} extra non-Small observations and ${DATA.planning.schools.length} planning-only programs; ${DATA.planning.pendingEvents.length} broader inventories pending. Fixed audit: ${AUDIT.nationals.length} Nationals and ${AUDIT.piaa.length} PIAA Finals round records.`;
+const cvSchool=schoolMap.get('varsity:28567');
+$('cv-evidence-summary').innerHTML=cvSchool?schoolEvidence(cvSchool):'<p>CV evidence is unavailable in this dataset.</p>';
 $('scope-description').textContent=DATA.scope;
 $('december-coverage').textContent=coverageMessage;
 const scheduleResearch=DATA.scheduleResearch;
 const upcoming=DATA.scheduleEvents.filter(event=>event.status==='scheduled');
-$('schedule-list').innerHTML=upcoming.map(event=>`<a class="event-button" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer"><span class="event-date">${new Date(event.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}<b>${Number(event.date.slice(8))}</b></span><span class="event-label">${esc(event.name)}<span class="sub">${esc(event.city)}, ${esc(event.state)} · Scheduled ↗</span></span></a>`).join('');
 const january=upcoming.filter(event=>event.date.slice(0,7)===scheduleResearch.endDate.slice(0,7)).length;
-$('schedule-rail-note').textContent=`${upcoming.length} upcoming matches. ${january} matching January regionals in the verified schedule. Teams and scores not supplied.`;
+$('schedule-summary').textContent=`${upcoming.length} scheduled / upcoming matches; ${january} in ${scheduleResearch.endDate.slice(0,7)} in the checked official catalog. Schedule availability is not proof of participation or nonparticipation.`;
 $('schedule-coverage').textContent=`${scheduleResearch.coverage} Checked ${scheduleResearch.sessionsChecked} sessions across ${scheduleResearch.pagesChecked} pages on ${new Date(scheduleResearch.asOf).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. ${january} upcoming January regionals match both name criteria. Awaiting results or no longer listed does not mean nonparticipation.`;
+$('schedule-research-detail').textContent=$('schedule-coverage').textContent;
 $('championship-research-summary').textContent=`Collected ${championship.piaaRows} PIAA Finals entries and ${championship.nationalsRows.toLocaleString()} included Nationals round entries. ${championship.piaaMatched} current programs have a PA-identity-supported Finals name match; ${championship.piaaPossible} have possible PA matches. Nationals: ${championship.nationalsMatched} directory-supported name matches and ${championship.nationalsPossible} identity-unconfirmed name matches. Other programs have no included result found by name.`;
 $('school-research-summary').textContent=`${research.programs} Varsity program identities (${schoolNameCounts.size} display names). ${research.matched} have directory-supported or explicitly reviewed identities; ${research.unresolvedIdentity} retain unresolved school identity. UCA: ${research.reportedUca} have an explicit regional DI/DII label and ${research.estimatedUca} have an enrollment-based estimate. PIAA: ${research.officialPiaa} have an official school class. ${research.reviewUca} UCA records have differing regional and historical-enrollment evidence.`;
 $('collection-details').textContent=`${DATA.events.length} completed results events. ${DATA.events.filter(e=>e.status==='collected').length} contain qualifying entries; ${DATA.events.filter(e=>e.status==='no-matching-divisions').length} have no qualifying divisions. ${DATA.resultsRefresh.pendingEvents.length} discovered events pending. Incremental results checkpoint ${new Date(DATA.resultsRefresh.checkedThrough).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern. Complete event IDs are not re-fetched; the dated schedule inventory is retained. Snapshot retrieved ${new Date(DATA.retrievedAt).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern.`;
-document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setView(tab.id.replace('tab-','')));tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.tab')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click();list[next].focus()})});
+const startMonth=new Date(DATA.resultsRange.startDate+'T12:00:00'),endMonth=new Date(DATA.resultsRange.endDate+'T12:00:00');
+for(let month=new Date(startMonth.getFullYear(),startMonth.getMonth(),1,12);month<=endMonth;month.setMonth(month.getMonth()+1))option($('result-month'),String(month.getMonth()+1),month.toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+let informationOrigin=null;
+function syncDialogLock(){document.body.classList.toggle('detail-open',$('school-details').open||$('info-dialog').open)}
+function closeInformation(){if($('info-dialog').open)$('info-dialog').close();syncDialogLock()}
+function openInformation(key,origin){
+  closeSchoolDetails();
+  const simulation=simulationRecords();
+  const notes={
+    size:['School size is not squad size','<p><strong>Small / Medium / Large / Super</strong> describes a squad category. <strong>DI / DII</strong> describes UCA eligible school enrollment; <strong>3A / 2A</strong> is PIAA school classification.</p><p>UCA DI counts 1,400+ eligible grades 9–12 students; DII is below that. Historical enrollment is an estimate—not certified current registration or cooperative eligibility. PIAA uses official Competitive Spirit classification and girls grades 9–11, not squad size.</p><p>Current regional categories are planning assumptions, not registered entries. See More for the full official rules and school evidence.</p>'],
+    scores:['What do these scores mean?','<p><strong>Raw</strong>, <strong>Deductions</strong>, <strong>Performance</strong> and <strong>Event score</strong> retain their original published fields. A dash is unavailable; zero is valid. Raw minus deductions need not equal event score.</p><p>Place belongs to the stated competition, division and round. Different events/rounds are not a unified national ranking or a normalized improvement measure.</p>'],
+    projection:['How do we project a field?','<p>This season’s regional category is projected into upcoming Nationals by planning assumption, <strong>not verified registration or qualification</strong>. Traditional, Game Day, coed, routine level and enrollment classes remain distinct.</p><p>The deepest prior published round in each category is compared with the latest corresponding regional evidence. Complete histories and actual score labels are retained. Missing evidence is unconfirmed, never automatically departure.</p><p>States requires supported PA identity, official current PIAA class and observed squad size. Regional performance is not a new States score.</p>'],
+    evidence:['Read the evidence labels','<p><strong>Needs confirmation / Unconfirmed:</strong> identity, eligibility, historic name matches or category evidence cannot support one confident assignment. Prior Nationals names do not provide current program IDs/cities.</p><p><strong>Manual override:</strong> a labeled user-reported planning fact—not a new regional result, school identity or official registration. Conflicting observations require review.</p><p>Historical enrollment estimates retain source years. Duplicate names remain separate. Missing results do not establish departure or nonparticipation.</p>'],
+    coverage:['What is covered, and when?',`<p><strong>Results snapshot:</strong> ${esc(asOfLabel)} Eastern. ${DATA.events.length} event inventories, ${DATA.rows.length} main Small entries and ${DATA.schools.length} programs; ${DATA.resultsRefresh.pendingEvents.length} results inventories pending.</p><p>${esc($('planning-totals').textContent)}</p><p>${esc($('schedule-summary').textContent)} ${esc(scheduleResearch.coverage)}</p><p>PIAA covers Finals only, not all participants. Missing school does not mean nonparticipation. ${esc(coverageMessage)}</p><p>Coverage and detailed sources are available in Competitions and More.</p>`],
+    simulation:['How the Traditional scenario works',`<p>The baseline is all ${simulation.baselineCount} actual published Traditional Small Varsity D1 Finals entrants from the retained championship audit, plus supported incoming moves. Supported departures and labeled manual overrides are excluded. Possible departures/conflicts remain in review.</p><p><strong>Regional score; Finals if unavailable:</strong> highest safely attributable eligible current regional performance, otherwise actual Finals score. Uncertain current identity alone does not block baseline Finals fallback.</p><p><strong>Highest of Regional or Finals:</strong> higher available candidate. Zero is valid; neither available means unranked. Never substitute prelim or semi-final as Finals. Equal candidates select regional deterministically and are labeled.</p><p>Equal unrounded scores use competition ranks (1, 1, 3). Incoming schools have color plus text. Every chosen score retains its actual event, round, score label and source.</p><p><strong>Hypothetical—not a calibrated prediction:</strong> unlike rubrics/rounds are not comparable. Review cases can change the field; no registration or placement is guaranteed.</p>`]
+  };
+  if(!notes[key])throw new Error('Unknown information topic: '+key);
+  informationOrigin=origin;$('info-title').textContent=notes[key][0];$('info-content').innerHTML=notes[key][1];
+  $('info-dialog').showModal();syncDialogLock();$('info-content').scrollTop=0;$('info-title').focus({preventScroll:true});
+}
+let navigationOrigin=null;
+const destinations={cv:'#cv',results:'#results',coverage:'#competitions',method:'#more'};
+document.querySelectorAll('.nav').forEach(tab=>{tab.addEventListener('click',()=>{navigationOrigin=tab;go(destinations[tab.id.replace('tab-','')])});tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.nav')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click()})});
 $('search').addEventListener('input',changeFilter);
 $('outlook-search').addEventListener('input',renderOutlook);
-$('outlook-view').addEventListener('change',()=>{outlookExperience=$('outlook-view').value;renderOutlook()});
-$('simulation-method').addEventListener('change',()=>{simulationMethod=$('simulation-method').value;renderOutlook()});
-$('view-outlook').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
-$('toggle-events').addEventListener('click',()=>{
-  const collapsed=$('workspace').classList.toggle('rail-collapsed');
-  const label=collapsed?'Expand competitions':'Collapse competitions';
-  $('toggle-events').setAttribute('aria-label',label);
-  $('toggle-events').title=label;
-  $('toggle-events').setAttribute('aria-expanded',String(!collapsed));
-  requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
-});
+$('outlook-view').addEventListener('change',()=>{navigationOrigin=$('outlook-view');go('#outlook-'+$('outlook-view').value)});
+$('simulation-method').addEventListener('change',()=>{simulationMethod=$('simulation-method').value;renderOutlook();history.replaceState(null,'',location.pathname+location.search+location.hash.split('?')[0]+(simulationMethod==='highest'?'?method=highest':''))});
 ['family','round','zero','uca-class','uca-basis','piaa-class','school-state'].forEach(id=>$(id).addEventListener('change',changeFilter));
 $('event-select').addEventListener('change',event=>selectEvent(event.target.value));
-document.querySelectorAll('[data-month]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.month;document.querySelectorAll('[data-month]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});changeFilter()}));
-$('event-list').addEventListener('click',event=>{const button=event.target.closest('[data-event]');if(button)selectEvent(button.dataset.event)});
-$('all-events').addEventListener('click',()=>selectEvent(''));$('clear-event').addEventListener('click',()=>selectEvent(''));
+$('result-month').addEventListener('change',()=>{state.month=$('result-month').value;changeFilter()});
+$('clear-event').addEventListener('click',()=>selectEvent(''));
 $('reset').addEventListener('click',resetFilters);$('empty-reset').addEventListener('click',resetFilters);
 document.addEventListener('click',event=>{const button=event.target.closest('[data-sort]');if(!button)return;const key=button.dataset.sort;sortResults(key,state.sort===key?-state.direction:defaultDirection(key));scrollToTable($('results-table'))});
 $('mobile-sort').addEventListener('change',event=>sortResults(event.target.value,defaultDirection(event.target.value)));
 $('mobile-sort-direction').addEventListener('click',()=>sortResults(state.sort,-state.direction));
 document.querySelectorAll('[data-quick-sort]').forEach(button=>button.addEventListener('click',()=>sortResults(button.dataset.quickSort,defaultDirection(button.dataset.quickSort))));
 document.querySelectorAll('[data-results-display]').forEach(button=>button.addEventListener('click',()=>{state.mobileDisplay=button.dataset.resultsDisplay;syncResultsDisplay()}));
-$('mobile-result-list').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
-$('result-body').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  if(button.dataset.school)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence');
+  if(button.dataset.info)openInformation(button.dataset.info,button);
+  if(button.dataset.explore)go('#outlook-'+button.dataset.explore);
+  if(button.dataset.find){$('outlook-search').value=button.dataset.find;go('#outlook-traditional')}
+  if(button.hasAttribute('data-cv-home'))go('#cv');
+  if(button.dataset.event)selectEvent(button.dataset.event);
+});
 $('close-school-details').addEventListener('click',closeSchoolDetails);
 $('school-details').addEventListener('cancel',event=>{
   event.preventDefault();closeSchoolDetails();
 });
 $('school-details').addEventListener('close',()=>{
-  if(!$('school-details').open){state.detail=null;document.body.classList.remove('detail-open')}
+  if(!$('school-details').open){state.detail=null;syncDialogLock()}
 });
 $('school-details').addEventListener('click',event=>{
   if(event.target!==$('school-details'))return;
@@ -707,8 +793,21 @@ $('school-details').addEventListener('click',event=>{
   if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeSchoolDetails();
 });
 $('export').addEventListener('click',()=>csvDownload(filtered(),`uca-regionals-${rangeLabel}-results.csv`));
+$('export-more').addEventListener('click',()=>csvDownload(filtered(),`uca-regionals-${rangeLabel}-results.csv`));
+$('choose-filters').addEventListener('click',()=>{go('#results');$('filter-body').hidden=false;$('filter-toggle').setAttribute('aria-expanded','true')});
+$('filter-toggle').addEventListener('click',()=>{const show=$('filter-body').hidden;if(!show&&$('filter-body').contains(document.activeElement))$('filter-toggle').focus();$('filter-body').hidden=!show;$('filter-toggle').setAttribute('aria-expanded',String(show))});
+$('page-size').addEventListener('change',()=>{state.page=0;renderResults()});
+$('try-simulation').addEventListener('click',()=>go('#simulation'+(simulationMethod==='highest'?'?method=highest':'')));
+$('cv-results').addEventListener('click',()=>{resetFilters();$('search').value='Cumberland Valley';go('#results')});
+$('results-competitions').addEventListener('click',()=>go('#competitions'));
+$('competition-status').addEventListener('change',renderCompetitions);
+$('close-info').addEventListener('click',closeInformation);
+$('info-dialog').addEventListener('close',()=>{syncDialogLock();if(informationOrigin?.isConnected&&informationOrigin.getClientRects().length)informationOrigin.focus({preventScroll:true});informationOrigin=null});
+$('info-dialog').addEventListener('click',event=>{if(event.target!==$('info-dialog'))return;const r=$('info-dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeInformation()});
 $('prev-page').addEventListener('click',()=>{state.page--;renderResults();scrollToTable($('results-table'))});$('next-page').addEventListener('click',()=>{state.page++;renderResults();scrollToTable($('results-table'))});
-renderResults();renderCoverage();
+window.addEventListener('hashchange',()=>{applyRoute();if(navigationOrigin){navigationOrigin.focus({preventScroll:true});navigationOrigin=null}});
+document.addEventListener('toggle',event=>{if(event.target instanceof HTMLDetailsElement)event.target.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(event.target.open))},true);
+renderResults();renderCoverage();renderHome();applyRoute();
 }
 (async()=>{
   const status=document.getElementById('data-status');

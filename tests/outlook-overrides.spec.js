@@ -43,13 +43,14 @@ test('replacement JSON retains manual override and actual historical Finals refe
   await page.route('**/data/scouting.json',route=>route.fulfill({json:structuredClone(data)}));
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
-  await page.locator('#tab-outlook').click();
+  await page.locator('[data-explore="traditional"]').first().click();
   await page.locator('#outlook-search').fill('Owasso');
   await expect(page.locator('#outlook-content')).toContainText('Moving out of Small');
   await expect(page.locator('#outlook-content')).toContainText('Manual override · user-reported');
   await expect(page.locator('#outlook-content')).toContainText('Small Varsity Coed');
   await expect(page.locator('#outlook-content')).toContainText('no regional score or enrollment class asserted');
-  await page.getByLabel('Choose an outlook view').selectOption('simulation');
+  await page.locator('[data-cv-home]').click();
+  await page.locator('#try-simulation').click();
   await expect(page.locator('#simulation-ranked details')).toHaveCount(0);
   const excluded=page.locator('#simulation-excluded details');
   await expect(excluded).toContainText('Manual override · user-reported');

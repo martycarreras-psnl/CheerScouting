@@ -4,8 +4,11 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const initial = JSON.parse(fs.readFileSync(path.join(root, 'data/scouting.json'), 'utf8'));
 async function ready(page) {
-  await page.goto('/');
+  await page.goto('/#results');
   await expect(page.locator('#data-status')).toBeHidden();
+  await page.locator('#page-size').selectOption('100');
+  await page.locator('#filter-toggle').click();
+  await page.locator('#advanced-filters').evaluate(details=>details.open=true);
   await expect(page.locator('#result-body tr')).toHaveCount(100);
 }
 async function cv(page) {
@@ -16,7 +19,6 @@ async function cv(page) {
 
 test('JSON-only replacement changes data and metadata; HTML remains identical', async ({page}) => {
   const datasetPath = path.join(root, 'data/scouting.json');
-  const originalJson = fs.readFileSync(datasetPath);
   const html = fs.readFileSync(path.join(root, 'index.html'));
   await ready(page);
   await expect(page.locator('#totals')).toContainText(String(initial.rows.length));
@@ -28,7 +30,7 @@ test('JSON-only replacement changes data and metadata; HTML remains identical', 
   const target = candidate.rows[0];
   target.score = 12.34;
   try {
-    fs.writeFileSync(datasetPath, JSON.stringify(candidate));
+    await page.route('**/data/scouting.json', route=>route.fulfill({json:candidate}));
     await page.reload();
     await expect(page.locator('#data-status')).toBeHidden();
     await expect(page.locator('#snapshot')).toContainText(new Date(candidate.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'}));
@@ -38,7 +40,7 @@ test('JSON-only replacement changes data and metadata; HTML remains identical', 
     await expect(page.locator('#scope-description')).toHaveText(candidate.scope);
     expect(fs.readFileSync(path.join(root, 'index.html')).equals(html)).toBeTruthy();
   } finally {
-    fs.writeFileSync(datasetPath, originalJson);
+    await page.unroute('**/data/scouting.json');
   }
 });
 
@@ -69,28 +71,19 @@ test('loading state remains visible until data is delivered', async ({page}) => 
   await expect(page.locator('#data-status')).toBeHidden();
 });
 
-test('approved sidebar, filters, sorting, CSV and coverage remain available', async ({page}) => {
+test('approved destinations retain filters, sorting, CSV and coverage', async ({page}) => {
   const errors = [];
   page.on('pageerror', error => errors.push(String(error)));
   await ready(page);
   await expect(page.locator('#cv-quick')).toHaveCount(0);
   await expect(page.locator('#tab-teams')).toHaveCount(0);
   await page.locator('#family').selectOption('Traditional');
-  const before = await page.locator('#results-scroll').evaluate(e => e.clientWidth);
-  await page.locator('#toggle-events').click();
-  await expect(page.locator('#competition-list')).toBeHidden();
-  await expect(page.locator('#toggle-events')).toHaveAttribute('aria-label', 'Expand competitions');
-  const rail = await page.locator('#competition-rail').evaluate(e => e.getBoundingClientRect().width);
-  expect(rail).toBe(56);
-  expect(await page.locator('#results-scroll').evaluate(e => e.clientWidth)).toBeGreaterThan(before + 200);
+  await page.locator('#tab-cv').click();
+  await page.locator('#tab-results').click();
   await expect(page.locator('#family')).toHaveValue('Traditional');
-  await page.locator('#toggle-events').click();
-  await expect(page.locator('#competition-list')).toBeVisible();
-  await page.locator('#division').click();
-  await page.locator('#division-menu [data-choice="clear"]').click();
+  await page.locator('#no-divisions').click();
   await expect(page.locator('#results-empty')).toBeVisible();
-  await page.locator('#division-menu [data-choice="all"]').click();
-  await page.locator('#division-menu .primary').click();
+  await page.locator('#all-divisions').click();
   await page.locator('#uca-class').selectOption('DI');
   await page.locator('#uca-basis').selectOption('estimate');
   await expect(page.locator('#result-body')).toContainText('estimate');
@@ -141,11 +134,13 @@ test('Springfield override exposes NCES grades and official PIAA, not current re
 test('scheduled events remain separate from standings and are reachable on mobile', async ({page}) => {
   await ready(page);
   const upcoming = initial.scheduleEvents.filter(event => event.status === 'scheduled');
-  await expect(page.locator('#schedule-list a')).toHaveCount(upcoming.length);
   const january = upcoming.filter(event => event.date.startsWith('2027-01')).length;
-  await expect(page.locator('#schedule-rail-note')).toContainText(`${january} matching January`);
+  await expect(page.locator('#schedule-summary')).toContainText(`${january} in`);
   await expect(page.locator('#totals')).toContainText(`${initial.events.length} results events`);
   await page.locator('#tab-coverage').click();
+  await page.locator('#competition-status').selectOption('scheduled');
+  await expect(page.locator('#competition-list article')).toHaveCount(initial.scheduleEvents.length);
+  await expect(page.locator('#competition-list article .badge').filter({hasText:'Scheduled / upcoming'})).toHaveCount(upcoming.length);
   await expect(page.locator('#schedule-body tr')).toHaveCount(initial.scheduleEvents.length);
   await expect(page.locator('#schedule-body')).toContainText('Teams / divisions / entries not supplied');
   await expect(page.locator('#schedule-coverage')).toContainText(`${initial.scheduleResearch.sessionsChecked} sessions across ${initial.scheduleResearch.pagesChecked} pages`);
@@ -229,7 +224,7 @@ test('mobile popup has one vertical scroll area, fixed close and aligned sticky 
   await ready(page);
   await page.locator('[data-results-display="table"]').click();
   await cv(page);
-  await expect(page.locator('#toggle-events')).toBeHidden();
+  await expect(page.locator('#competition-rail')).toHaveCount(0);
   await expect(page.locator('#event-select')).toBeVisible();
   await page.locator('#result-body [data-past="nationals"]').first().click();
   await page.locator('.detail-content').evaluate(e => { e.scrollTop = 250; });
