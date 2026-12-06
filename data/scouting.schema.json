@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://martycarreras-psnl.github.io/CheerScouting/data/scouting.schema.json",
+  "title": "CheerScouting model v1",
+  "type": "object",
+  "required": ["schemaVersion", "asOf", "retrievedAt", "year", "months", "scope", "catalogChecks", "catalogCrossCheckAdded", "themeSource", "notes", "events", "rows", "schools", "schoolResearch", "championshipResearch"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "asOf": {"type": "string", "format": "date-time"},
+    "retrievedAt": {"type": "string", "format": "date-time"},
+    "year": {"const": 2026},
+    "months": {"const": [10, 11, 12]},
+    "scope": {"type": "string", "minLength": 1},
+    "catalogChecks": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+    "catalogCrossCheckAdded": {"type": "array", "items": {"type": "string"}},
+    "themeSource": {"$ref": "#/$defs/url"},
+    "notes": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "events": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+    "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/regionalRow"}},
+    "schools": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/school"}},
+    "schoolResearch": {
+      "type": "object",
+      "required": ["publicYear", "privateYear", "piaaSeason", "programs", "matched", "reportedUca", "estimatedUca", "officialPiaa", "reviewUca", "unresolvedIdentity"],
+      "properties": {
+        "publicYear": {"type": "string"}, "privateYear": {"type": "string"}, "piaaSeason": {"type": "string"},
+        "programs": {"$ref": "#/$defs/count"}, "matched": {"$ref": "#/$defs/count"},
+        "reportedUca": {"$ref": "#/$defs/count"}, "estimatedUca": {"$ref": "#/$defs/count"},
+        "officialPiaa": {"$ref": "#/$defs/count"}, "reviewUca": {"$ref": "#/$defs/count"},
+        "unresolvedIdentity": {"$ref": "#/$defs/count"}
+      }
+    },
+    "championshipResearch": {
+      "type": "object",
+      "required": ["year", "season", "piaaSource", "nationalsSources", "nationalsRows", "piaaRows", "nationalsMatched", "nationalsPossible", "piaaMatched", "piaaPossible"],
+      "properties": {
+        "year": {"const": 2026}, "season": {"const": "2025–2026"},
+        "piaaSource": {"$ref": "#/$defs/url"},
+        "nationalsSources": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/url"}},
+        "nationalsRows": {"$ref": "#/$defs/count"}, "piaaRows": {"$ref": "#/$defs/count"},
+        "nationalsMatched": {"$ref": "#/$defs/count"}, "nationalsPossible": {"$ref": "#/$defs/count"},
+        "piaaMatched": {"$ref": "#/$defs/count"}, "piaaPossible": {"$ref": "#/$defs/count"}
+      }
+    }
+  },
+  "$defs": {
+    "url": {"type": "string", "pattern": "^https?://[^\\s]+$"},
+    "nullableUrl": {"anyOf": [{"$ref": "#/$defs/url"}, {"type": "null"}]},
+    "text": {"type": "string", "minLength": 1},
+    "nullableText": {"type": ["string", "null"]},
+    "score": {"type": ["number", "null"]},
+    "count": {"type": "integer", "minimum": 0},
+    "size": {"enum": ["DI", "DII", null]},
+    "event": {
+      "type": "object",
+      "required": ["id", "name", "date", "endDate", "location", "url", "source", "status", "divisions", "entries", "issues"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"},
+        "date": {"type": "string", "format": "date"}, "endDate": {"type": "string", "format": "date"},
+        "location": {"type": "string"}, "url": {"$ref": "#/$defs/url"}, "source": {"$ref": "#/$defs/url"},
+        "status": {"enum": ["collected", "no-matching-divisions"]},
+        "divisions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "entries": {"$ref": "#/$defs/count"}, "issues": {"type": "array", "maxItems": 0}
+      }
+    },
+    "regionalRow": {
+      "type": "object",
+      "required": ["id", "eventId", "schoolId", "division", "round", "team", "teamDetail", "rank", "raw", "deductions", "performance", "score", "source", "replay"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "eventId": {"$ref": "#/$defs/text"},
+        "schoolId": {"type": "string", "pattern": "^varsity:[0-9]+$"},
+        "division": {"$ref": "#/$defs/text"}, "round": {"$ref": "#/$defs/text"},
+        "team": {"$ref": "#/$defs/text"}, "teamDetail": {"type": "string"},
+        "rank": {"type": ["string", "integer", "null"]},
+        "raw": {"$ref": "#/$defs/score"}, "deductions": {"$ref": "#/$defs/score"},
+        "performance": {"$ref": "#/$defs/score"}, "score": {"$ref": "#/$defs/score"},
+        "source": {"$ref": "#/$defs/url"}, "replay": {"$ref": "#/$defs/nullableUrl"}
+      }
+    },
+    "championshipRow": {
+      "type": "object",
+      "required": ["id", "event", "date", "division", "round", "team", "teamDetail", "rank", "raw", "deductions", "score", "source", "rawLabel", "scoreLabel"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"}, "event": {"$ref": "#/$defs/text"}, "date": {"type": "string", "pattern": "^2026-"},
+        "division": {"$ref": "#/$defs/text"}, "round": {"$ref": "#/$defs/text"},
+        "team": {"$ref": "#/$defs/text"}, "teamDetail": {"type": "string"}, "rank": {"type": ["string", "integer"]},
+        "raw": {"$ref": "#/$defs/score"}, "deductions": {"$ref": "#/$defs/score"}, "score": {"$ref": "#/$defs/score"},
+        "source": {"$ref": "#/$defs/url"}, "rawLabel": {"$ref": "#/$defs/text"}, "scoreLabel": {"$ref": "#/$defs/text"},
+        "tie": {"type": "boolean"}, "maxScore": {"$ref": "#/$defs/score"},
+        "cheer": {"type": "number"}, "building": {"type": "number"}, "overall": {"type": "number"}
+      }
+    },
+    "match": {
+      "type": "object", "required": ["status", "rows"],
+      "properties": {
+        "status": {"enum": ["not-found", "possible", "name-match"]},
+        "rows": {"type": "array", "items": {"$ref": "#/$defs/championshipRow"}}
+      }
+    },
+    "school": {
+      "type": "object",
+      "required": ["id", "varsityId", "name", "city", "state", "cityType", "identityStatus", "identityName", "identitySource", "candidates", "enrollment", "uca", "piaa", "pastNationals", "pastPiaa"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^varsity:[0-9]+$"}, "varsityId": {"type": "string", "pattern": "^[0-9]+$"},
+        "name": {"$ref": "#/$defs/text"}, "city": {"$ref": "#/$defs/nullableText"}, "state": {"$ref": "#/$defs/nullableText"},
+        "cityType": {"$ref": "#/$defs/text"}, "identityStatus": {"enum": ["unresolved", "directory", "reviewed-alias"]},
+        "identityName": {"$ref": "#/$defs/nullableText"}, "identitySource": {"$ref": "#/$defs/nullableUrl"},
+        "candidates": {
+          "type": "array", "items": {
+            "type": "object", "required": ["id", "name", "city", "state", "year", "source"],
+            "properties": {
+              "id": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}, "city": {"$ref": "#/$defs/nullableText"},
+              "state": {"$ref": "#/$defs/nullableText"}, "year": {"$ref": "#/$defs/text"}, "source": {"$ref": "#/$defs/url"},
+              "piaaCandidate": {"type": "object", "required": ["classification", "source"], "properties": {
+                "classification": {"enum": ["2A", "3A"]}, "source": {"$ref": "#/$defs/url"}
+              }}
+            }
+          }
+        },
+        "enrollment": {
+          "anyOf": [{"type": "null"}, {
+            "type": "object", "required": ["total", "grades", "complete", "year", "source", "gradeSources", "caveat"],
+            "properties": {
+              "total": {"$ref": "#/$defs/score"}, "grades": {"type": "object", "additionalProperties": {"$ref": "#/$defs/score"}},
+              "complete": {"type": "boolean"}, "year": {"$ref": "#/$defs/text"}, "source": {"$ref": "#/$defs/url"},
+              "gradeSources": {"type": "array", "items": {"$ref": "#/$defs/url"}}, "caveat": {"$ref": "#/$defs/text"}
+            }
+          }]
+        },
+        "uca": {
+          "type": "object", "required": ["division", "basis", "estimatedDivision", "reported", "review"],
+          "properties": {
+            "division": {"$ref": "#/$defs/size"}, "estimatedDivision": {"$ref": "#/$defs/size"},
+            "basis": {"enum": ["regional", "estimate", "unknown", "conflict"]}, "review": {"type": "boolean"},
+            "reported": {"type": "array", "items": {
+              "type": "object", "required": ["division", "label", "source"],
+              "properties": {"division": {"enum": ["DI", "DII"]}, "label": {"$ref": "#/$defs/text"}, "source": {"$ref": "#/$defs/url"}}
+            }}
+          }
+        },
+        "piaa": {
+          "type": "object", "required": ["classification", "status", "femaleEnrollment"],
+          "properties": {
+            "classification": {"enum": ["2A", "3A", null]}, "status": {"enum": ["official", "outside-pa", "unresolved"]},
+            "femaleEnrollment": {"$ref": "#/$defs/score"}, "district": {"type": ["string", "integer"]},
+            "enrollmentDate": {"type": "string"}, "season": {"type": "string"},
+            "source": {"$ref": "#/$defs/url"}, "schoolSource": {"$ref": "#/$defs/url"}
+          }
+        },
+        "pastNationals": {"$ref": "#/$defs/match"},
+        "pastPiaa": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/match"}]}
+      }
+    }
+  }
+}
