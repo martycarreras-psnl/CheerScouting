@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<!--
+THESIS: A regional scouting desk: complete standings, past championship results, and source coverage in one offline file.
+OWN-WORLD: Cumberland Valley red, black, and white; compact system typography; crisp score tables.
+STORY: Filter the field, inspect a school, check its previous championship divisions, and verify official results.
+FIRST VIEWPORT: Black masthead, event rail at left, full-width search and standings at right.
+FORM: An operate-mode results workspace, pinned by the user's school-color brief.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b7192e' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Arial' font-size='17' font-weight='bold'%3ECV%3C/text%3E%3C/svg%3E">
+<title>Regional scout</title>
+<style>
+:root{--red:#b7192e;--red-dark:#8c1020;--ink:#202124;--muted:#61646b;--paper:#fff;--ground:#f2f3f5;--line:#dfe1e5;--tint:#fff0f1;--focus:#136aa7}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}a{color:var(--red-dark);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--red)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button,input,select{border:1px solid var(--line);border-radius:5px}button{background:white;color:var(--ink);padding:8px 12px;font-weight:600}button:hover{background:var(--ground);border-color:#a5a8b0}button.primary{background:var(--red);border-color:var(--red);color:white}button.primary:hover{background:var(--red-dark)}input,select{background:white;min-height:40px;padding:8px 10px;color:var(--ink);min-width:0}input::placeholder{color:var(--muted)}
+.skip{position:fixed;top:-60px;left:12px;background:white;padding:12px;z-index:20}.skip:focus{top:8px}.masthead{background:#202124;color:white;border-bottom:4px solid var(--red);padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.monogram{background:var(--red);font-size:19px;font-weight:850;letter-spacing:-.6px;width:42px;height:42px;display:grid;place-items:center}.brand-name{font-size:21px;font-weight:750;letter-spacing:-.5px}.brand-note{color:#d2d4d8;font-size:12px}.snapshot{text-align:right;color:#e2e3e6;font-size:12px}.snapshot strong{font-weight:600}.workspace{display:grid;grid-template-columns:258px minmax(0,1fr);max-width:1800px;margin:auto;min-height:calc(100vh - 81px)}.rail{background:#f8f9fa;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:15px}.rail-title{display:flex;align-items:baseline;justify-content:space-between;padding:0 8px}.rail-title h2{font-size:15px;margin:0}.rail-title span{color:var(--muted);font-size:12px}.event-list{display:flex;flex-direction:column;gap:3px}.event-button{border:1px solid transparent;background:transparent;text-align:left;border-radius:4px;display:flex;gap:9px;align-items:start;padding:9px 8px;font-weight:500;line-height:1.4}.event-button.active{border-color:#ecc4cb;background:var(--tint);color:var(--red-dark)}.event-button:hover{background:#e9ebef}.event-date{width:38px;flex-shrink:0;color:var(--muted);font-size:11px;line-height:1.25}.event-date b{display:block;font-size:17px;font-weight:650;color:var(--ink)}.event-label{flex:1;font-size:12px}.event-count{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);margin-left:auto}.rail-foot{border-top:1px solid var(--line);padding:15px 8px;color:var(--muted);font-size:12px}.rail-foot p{margin:0 0 8px}.content{min-width:0;padding:28px 30px 38px}.heading-row{display:flex;justify-content:space-between;align-items:start;gap:24px}.heading-row h1{font-size:29px;line-height:1.2;margin:0 0 9px;letter-spacing:-.7px}.subhead{color:var(--muted);margin:0;max-width:70ch}.quick-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.totals{margin:19px 0;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.totals strong{color:var(--ink);font-weight:750;margin-right:4px}.tabs{display:flex;border-bottom:1px solid #c8cbd1;gap:22px;margin:22px 0 20px}.tab{border:0;background:transparent;border-radius:0;padding:10px 0 12px;color:var(--muted);font-size:14px;position:relative}.tab:hover{background:transparent;color:var(--ink)}.tab[aria-selected=true]{color:var(--red-dark)}.tab[aria-selected=true]:after{content:"";height:3px;background:var(--red);position:absolute;bottom:-1px;left:0;right:0}.filters{display:grid;grid-template-columns:minmax(220px,1.7fr) minmax(140px,1fr) minmax(140px,1fr) minmax(120px,.7fr);gap:13px;padding:18px;background:white;border:1px solid var(--line);border-radius:7px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:650}.field input,.field select{width:100%}.filter-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 1px 17px}.months{display:flex;gap:5px;align-items:center}.months button{font-size:12px;padding:6px 10px}.months button.active{background:var(--ink);border-color:var(--ink);color:white}.months button:disabled{background:#e7e9ed;color:#686b73}.filter-extras{display:flex;align-items:center;gap:15px;font-size:12px}.check{display:flex;align-items:center;gap:6px;cursor:pointer}.check input{min-height:0;accent-color:var(--red)}.text-button{border:0;background:transparent;color:var(--red-dark);padding:3px;font-size:12px}.text-button:hover{background:transparent;text-decoration:underline}.result-panel{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden}.table-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line)}.table-tools h2{font-size:16px;margin:0}.table-tools p{font-size:12px;color:var(--muted);margin:3px 0 0}.table-tools button{font-size:12px;padding:7px 10px}.scroll-table{overflow:auto;max-height:650px;scrollbar-gutter:stable}table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;text-align:left}th,td{padding:12px 13px;border-bottom:1px solid #e9eaed;vertical-align:middle}thead th{background:#f7f8fa;position:sticky;top:0;z-index:2;font-size:11px;font-weight:650;color:#51545b;white-space:nowrap}thead th button{font-size:11px;background:transparent;border:0;padding:2px 0;white-space:nowrap;color:inherit}thead th button:hover{background:transparent;color:var(--red-dark)}tbody tr:hover td{background:#f9fafc}tbody tr.cv-row td{background:#fff3f4}tbody tr.cv-row:hover td{background:#ffe9ec}.num{text-align:right;font-variant-numeric:tabular-nums}.score{font-weight:750;font-size:14px}.place{font-weight:750;text-align:center}.team-cell{min-width:235px}.team-name{font-size:13px;font-weight:650;color:var(--ink);border:0;padding:0;background:transparent;text-align:left;border-radius:0;line-height:1.4}.team-name:hover{color:var(--red-dark);background:transparent;text-decoration:underline}.sub{font-size:11px;color:var(--muted);display:block;margin-top:3px}.event-cell{min-width:175px}.division-cell{min-width:170px}.source-cell{text-align:center;white-space:nowrap}.source-cell a{font-size:12px}.pin{border:1px solid #d2d5db;background:white;border-radius:4px;padding:2px 6px;font-size:11px;margin-top:5px;color:#595c64}.pin[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}.badge{display:inline-block;background:#e9ebef;border-radius:3px;padding:2px 6px;font-size:10px;font-weight:650;line-height:1.5;color:#484b52}.badge.cv{background:var(--red);color:white;margin-left:5px}.empty{text-align:center;padding:48px 20px;color:var(--muted)}.empty h3{color:var(--ink);font-size:18px;margin:0 0 7px}.empty p{margin:0 0 17px}.footer-note{font-size:12px;color:var(--muted);margin:14px 1px 0;max-width:95ch}.view[hidden],.hidden{display:none!important}.compare-pick{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:16px}.compare-pick .field{flex:1;max-width:450px;min-width:220px}.team-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}.team-chip{display:flex;align-items:center;gap:8px;border:1px solid #d7d9df;background:white;padding:6px 10px;border-radius:5px;font-size:12px}.team-chip button{border:0;padding:0 3px;background:transparent;color:var(--muted)}.compare-hint{font-size:13px;color:var(--muted);margin:0 0 18px;max-width:90ch}.compare-table{min-width:650px}.compare-table .team-col{min-width:150px}.compare-score{font-size:17px;font-weight:750}.compare-table .cv-team{color:var(--red-dark);background:var(--tint)}.coverage-intro{max-width:85ch;color:var(--muted);margin:0 0 18px}.coverage-table{min-width:650px}.coverage-table .name-cell{min-width:230px}.status-ok{color:#286141;background:#edf6f0}.status-none{color:#565965;background:#eceef2}.status-error{color:#8c1020;background:#fff0f1}.method{background:white;border:1px solid var(--line);padding:24px;border-radius:7px;max-width:900px}.method h2{font-size:20px;margin:0 0 10px}.method h3{font-size:15px;margin:23px 0 7px}.method p,.method li{max-width:78ch;color:#53565e}.method ul{padding-left:20px}.method code{font-size:12px;background:#f0f1f4;padding:2px 4px;border-radius:3px}.legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.legend-grid div{border-top:1px solid var(--line);padding-top:12px}.legend-grid b{display:block}.legend-grid span{color:var(--muted);font-size:13px}.notice{border:1px solid #dfc5c9;background:#fff3f4;padding:11px 14px;color:var(--red-dark);border-radius:5px;font-size:12px;margin:14px 0}.toast{position:fixed;bottom:20px;right:20px;max-width:360px;background:#202124;color:white;box-shadow:0 6px 20px #0003;padding:13px 17px;border-radius:6px;z-index:10;font-size:13px}.scroll-hint{display:none;font-size:11px;color:var(--muted);margin:9px 0}.mobile-event{display:none}.pager{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 17px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}.pager-actions{display:flex;gap:7px}.pager button{font-size:12px;padding:6px 10px}
+@media(min-width:1400px){.content{padding:32px 40px}.team-cell{min-width:250px}.scroll-table{max-height:720px}}
+@media(max-width:1100px){.workspace{grid-template-columns:218px minmax(0,1fr)}.content{padding:24px 20px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.heading-row{flex-direction:column;gap:15px}.quick-actions{justify-content:flex-start}.rail{padding:20px 10px}.scroll-hint{display:block}}
+@media(max-width:760px){.masthead{padding:13px 16px;gap:10px}.brand-name{font-size:18px}.brand-note{font-size:10px}.snapshot{font-size:10px;max-width:118px}.monogram{width:36px;height:36px;font-size:16px}.workspace{display:block}.rail{display:none}.content{padding:22px 15px}.heading-row h1{font-size:25px}.subhead{font-size:13px}.totals{gap:12px;font-size:12px}.tabs{gap:18px;overflow-x:auto;white-space:nowrap;margin:18px 0}.tab{font-size:13px}.filters{padding:14px;gap:10px}.search-field{grid-column:1/-1}.mobile-event{display:flex;grid-column:1/-1}.filter-extras{gap:10px}.filter-bottom{align-items:start;gap:12px}.months{flex-wrap:wrap}.table-tools{padding:12px}.scroll-table{max-height:580px}th,td{padding:11px 10px}.team-cell{position:sticky;left:0;background:white;z-index:1;min-width:190px;max-width:215px;box-shadow:2px 0 0 #e9eaed}thead .team-cell{z-index:3;background:#f7f8fa}.num.score{font-size:13px}.source-cell{min-width:76px}.compare-pick .field{max-width:none}.legend-grid{grid-template-columns:1fr}.method{padding:18px}.toast{left:15px;right:15px;bottom:15px;max-width:none}.pager{padding:10px 12px;gap:8px}}
+@media(max-width:760px){.quick-actions button{font-size:12px;padding:9px 10px}.tabs{gap:14px;overflow-y:hidden}.tab{font-size:12px}.mobile-event{grid-column:auto}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s,color .15s}.toast{animation:toast-in .2s ease-out}@keyframes toast-in{from{transform:translateY(8px)}to{transform:translateY(0)}}}
+.result-panel{overflow:visible}.scroll-table{max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto}.column-head{position:sticky;top:0;z-index:6;background:#f7f8fa}.header-pan{overflow-x:auto;overflow-y:hidden;background:#f7f8fa;border-bottom:1px solid var(--line)}.header-pan table{table-layout:fixed}.header-pan th{border-bottom:0}.body-head,.body-head tr,.body-head th{height:0!important;padding:0!important;border:0!important;line-height:0}.body-head th{position:relative!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.method table{table-layout:fixed;font-size:13px}.method th,.method td{white-space:normal;overflow-wrap:anywhere}
+.designation-cell{min-width:140px}.designation-cell strong{font-size:14px}.designation-cell .sub{max-width:190px}.review-label{color:var(--red-dark);font-weight:650}.designation-note{font-size:12px;color:var(--muted);max-width:100ch;margin:0 0 15px}.school-location{font-size:11px;display:block;margin-top:4px}.school-facts{margin:0 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.school-facts summary{cursor:pointer;font-weight:650}.school-facts article{padding:16px 0;border-bottom:1px solid var(--line)}.school-facts article:last-child{border-bottom:0}.school-facts h3{font-size:15px;margin:0 0 5px}.school-facts p,.school-facts li{font-size:12px;max-width:95ch;margin:7px 0;overflow-wrap:anywhere}.school-facts ul{padding-left:20px}.school-facts .grade-links{display:flex;flex-wrap:wrap;gap:12px}
+.past-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}.past-link{border:0;background:transparent;padding:2px 0;font-size:11px;color:var(--red-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}.past-link:hover{background:transparent}.school-details{margin:0 0 20px;background:white;border:1px solid var(--line);border-radius:7px;padding:18px}.school-details h2{font-size:17px;margin:0;overflow-wrap:anywhere}.detail-heading{display:flex;align-items:start;justify-content:space-between;gap:16px}.detail-heading button{flex-shrink:0;font-size:12px}.detail-note{max-width:95ch;font-size:12px;color:var(--muted);margin:12px 0 16px}.detail-note.review-label{color:var(--red-dark)}.past-table{min-width:850px}.past-table .past-division{min-width:240px}.past-table .past-round{min-width:160px}.past-table th,.past-table td{white-space:normal}.past-sources{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:14px 0 0}.school-details .school-facts{border:0;margin:0;padding:0}.school-details .school-facts article{padding:0}
+.rail-title{gap:8px;padding:0;align-items:center;flex-wrap:wrap}.rail-title h2{flex:1}.rail-toggle{width:40px;height:40px;padding:8px;display:grid;place-items:center;flex-shrink:0}.rail-toggle svg{width:20px;height:20px}.rail-content{display:flex;flex-direction:column;gap:15px}.rail-caption{display:none}
+.workspace.rail-collapsed{grid-template-columns:56px minmax(0,1fr)}.workspace.rail-collapsed .rail{padding:22px 8px}.workspace.rail-collapsed .rail-content,.workspace.rail-collapsed .rail-title h2,.workspace.rail-collapsed #event-count{display:none}.workspace.rail-collapsed .rail-title{justify-content:center}.workspace.rail-collapsed .rail-toggle svg{transform:rotate(180deg)}.workspace.rail-collapsed .rail-caption{display:block;writing-mode:vertical-rl;margin:0 auto;color:var(--muted);font-size:12px}
+body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32px));max-height:calc(100dvh - 40px);margin:auto;padding:0;overflow:hidden;color:var(--ink)}.school-details[open]{display:flex;flex-direction:column}.school-details::backdrop{background:rgb(20 22 26 / 55%)}.school-details .detail-heading{padding:18px;border-bottom:1px solid var(--line);flex-shrink:0}.detail-content{padding:0 18px 18px;overflow-y:auto;min-height:0;overscroll-behavior-y:contain}
+@media(max-width:760px){.rail-toggle{display:none}}
+.multi-trigger{min-height:40px;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font-weight:400}.multi-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.division-popover{position:fixed;inset:auto;margin:0;width:360px;max-width:calc(100vw - 24px);max-height:min(440px,calc(100dvh - 24px));overflow-y:auto;background:white;color:var(--ink);border:1px solid #c8cbd1;border-radius:7px;box-shadow:0 8px 28px #0002;padding:0;z-index:30}.division-popover::backdrop{background:transparent}.multi-toolbar{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}.multi-toolbar strong{font-size:14px}.multi-toolbar div{display:flex;gap:10px}.multi-options{padding:8px}.multi-options label{display:flex;gap:9px;align-items:center;padding:8px;border-radius:4px;font-size:13px;cursor:pointer;line-height:1.4}.multi-options label:hover{background:var(--ground)}.multi-options input{min-height:0;flex-shrink:0;accent-color:var(--red);width:16px;height:16px}.multi-options label:has(input:checked){background:var(--tint)}.multi-bottom{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:white;position:sticky;bottom:0}.multi-bottom button{font-size:12px}.multi-caption{margin:0;color:var(--muted);font-size:11px}.result-panel .scroll-table:last-child{border-radius:0 0 7px 7px}
+@media print{.column-head,.division-popover{display:none!important}.body-head,.body-head tr,.body-head th{height:auto!important;padding:8px!important;line-height:normal}.body-head .sr-only{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
+@media print{.masthead{background:white;color:black}.brand-note,.snapshot{color:black}.rail,.filters,.filter-bottom,.tabs,.quick-actions,.pin,.pager,.compare-pick,.team-chips,.toast{display:none!important}.workspace{display:block}.content{padding:15px}.scroll-table{max-height:none;overflow:visible}.team-cell{position:static}.result-panel{border:0}thead th{position:static}.view[hidden]{display:none!important}a{color:black}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header class="masthead">
+  <div class="brand"><div class="monogram" aria-hidden="true">CV</div><div><div class="brand-name">Regional scout</div><div class="brand-note">Cumberland Valley colors. The whole regional field.</div></div></div>
+  <div class="snapshot" id="snapshot"></div>
+</header>
+<p id="data-status" class="notice" role="status" aria-live="polite">Loading and validating scouting data...</p>
+<div id="workspace" class="workspace" style="display:none">
+<aside id="competition-rail" class="rail" aria-label="Event navigator">
+  <div class="rail-title"><h2>Competitions</h2><span id="event-count"></span><button id="toggle-events" class="rail-toggle" type="button" aria-controls="competition-list" aria-expanded="true" aria-label="Collapse competitions" title="Collapse competitions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div>
+  <span class="rail-caption" aria-hidden="true">Competitions</span>
+  <div id="competition-list" class="rail-content">
+  <button id="all-events" class="event-button active" type="button">All regional events</button>
+  <div id="event-list" class="event-list"></div>
+  <div class="rail-foot"><p>Small Varsity, including Game Day and Coed. Non Tumbling is excluded.</p><p id="rail-coverage"></p><a href="https://tv.varsity.com/results" target="_blank" rel="noopener noreferrer">Varsity results directory ↗</a></div>
+  </div>
+</aside>
+<main id="main" class="content">
+  <div class="heading-row"><div><h1 id="page-title">Regional results</h1><p class="subhead">Follow a school. Explore a competition. Compare like divisions—not unlike scores.</p></div><div class="quick-actions"><button id="export" type="button">Export results CSV</button></div></div>
+  <div class="totals" id="totals"></div>
+  <nav class="tabs" role="tablist" aria-label="Explorer views">
+    <button id="tab-results" class="tab" role="tab" aria-selected="true" aria-controls="view-results" type="button">All results</button>
+    <button id="tab-coverage" class="tab" role="tab" aria-selected="false" aria-controls="view-coverage" tabindex="-1" type="button">Coverage</button>
+    <button id="tab-method" class="tab" role="tab" aria-selected="false" aria-controls="view-method" tabindex="-1" type="button">Data notes</button>
+  </nav>
+  <section id="view-results" class="view" role="tabpanel" aria-labelledby="tab-results">
+    <div class="filters">
+      <div class="field search-field"><label for="search">Search schools, cities, or events</label><input id="search" type="search" placeholder="Try Cumberland Valley or Mechanicsburg" autocomplete="off"></div>
+      <div class="field"><label id="division-label" for="division">Divisions</label><button id="division" class="multi-trigger" type="button" popovertarget="division-menu" aria-haspopup="dialog" aria-expanded="false"><span>All divisions</span><span aria-hidden="true">▾</span></button></div>
+      <div class="field"><label for="family">Routine type</label><select id="family"><option value="">All routine types</option><option value="Traditional">Traditional</option><option value="Game Day">Game Day</option></select></div>
+      <div class="field"><label for="round">Round</label><select id="round"><option value="">All rounds</option></select></div>
+      <div class="field"><label for="uca-class">UCA school size</label><select id="uca-class"><option value="">All UCA sizes</option><option value="DI">Division I</option><option value="DII">Division II</option><option value="unknown">Unknown / conflicting</option></select></div>
+      <div class="field"><label for="uca-basis">UCA evidence</label><select id="uca-basis"><option value="">All evidence</option><option value="regional">Regional label</option><option value="estimate">Enrollment estimate</option><option value="review">Needs review</option><option value="unknown">Unknown</option></select></div>
+      <div class="field"><label for="piaa-class">PIAA school class</label><select id="piaa-class"><option value="">All PIAA classes</option><option value="3A">3A — official</option><option value="2A">2A — official</option><option value="outside-pa">Outside Pennsylvania</option><option value="unresolved">Unknown / not listed</option></select></div>
+      <div class="field"><label for="school-state">School state</label><select id="school-state"><option value="">All states</option><option value="unresolved">Unresolved location</option></select></div>
+      <div class="field mobile-event"><label for="event-select">Competition</label><select id="event-select"><option value="">All regional events</option></select></div>
+    </div>
+    <div class="filter-bottom">
+      <div class="months" aria-label="Filter by month"><button type="button" data-month="" class="active" aria-pressed="true">All months</button><button type="button" data-month="10" aria-pressed="false">October</button><button type="button" data-month="11" aria-pressed="false">November</button><button type="button" data-month="12" aria-pressed="false">December</button></div>
+      <div class="filter-extras"><label class="check"><input id="zero" type="checkbox">Zero deductions</label><button id="reset" class="text-button" type="button">Reset filters</button></div>
+    </div>
+    <div id="results-notice" class="notice hidden"></div>
+    <p class="designation-note"><strong>School size, not entry confirmation.</strong> UCA labels distinguish regional reporting from historical enrollment estimates; PIAA classes are official 2026–2028 classifications. Click a school for enrollment evidence, or use its small <strong>2026 States / Nationals</strong> links for last season's results and exact divisions. A question mark flags an unconfirmed identity.</p>
+    <p class="scroll-hint">Scroll the page to browse rows. Swipe the header or table sideways for more columns.</p>
+    <dialog id="school-details" class="school-details" aria-labelledby="detail-title">
+      <div class="detail-heading"><h2 id="detail-title" tabindex="-1"></h2><button id="close-school-details" type="button">Close details</button></div>
+      <div class="detail-content">
+      <p id="detail-note" class="detail-note"></p>
+      <div id="school-evidence" class="school-facts"></div>
+      <div id="past-standings" class="result-panel">
+        <div class="scroll-table"><table id="past-table" class="past-table" aria-label="2026 championship results">
+          <thead><tr><th class="past-division" scope="col">Championship / division</th><th class="past-round" scope="col">Round / group</th><th class="place" scope="col">Place</th><th class="num" scope="col">Base / raw</th><th class="num" scope="col">Deductions</th><th class="num" scope="col">Published score</th><th class="source-cell" scope="col">Source</th></tr></thead>
+          <tbody id="past-body"></tbody>
+        </table><div id="past-empty" class="empty hidden"></div></div>
+      </div>
+      <p id="past-sources" class="past-sources"></p>
+      </div>
+    </dialog>
+    <div class="result-panel">
+      <div class="table-tools"><div><h2 id="results-title">The regional field</h2><p id="result-count" role="status" aria-live="polite"></p></div><button id="clear-event" class="hidden" type="button">Show all events</button></div>
+      <div class="scroll-table" id="results-scroll"><table id="results-table" aria-label="Small Varsity competition standings">
+        <thead><tr><th class="team-cell" scope="col"><button type="button" data-sort="team">School / city ↕</button></th><th class="event-cell" scope="col"><button type="button" data-sort="date">Competition / date ↓</button></th><th class="division-cell" scope="col"><button type="button" data-sort="division">Division / round ↕</button></th><th class="place" scope="col"><button type="button" data-sort="rank">Place ↕</button></th><th class="num" scope="col"><button type="button" data-sort="raw">Raw ↕</button></th><th class="num" scope="col"><button type="button" data-sort="deductions">Ded. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="performance">Perf. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="score">Event score ↕</button></th><th class="source-cell" scope="col">Source</th><th class="designation-cell" scope="col"><button type="button" data-sort="uca">UCA school size ↕</button></th><th class="designation-cell" scope="col"><button type="button" data-sort="piaa">PIAA school class ↕</button></th></tr></thead><tbody id="result-body"></tbody>
+      </table><div id="results-empty" class="empty hidden"><h3>No results match these filters.</h3><p>Try another team or month, or clear your filters.</p><button type="button" id="empty-reset">Show all results</button></div></div>
+      <div class="pager"><span id="page-label"></span><div class="pager-actions"><button id="prev-page" type="button">Previous</button><button id="next-page" type="button">Next</button></div></div>
+    </div>
+    <p class="footer-note">Place is within the listed event, division, and round. Sorting across competitions is for exploration—not a unified ranking. Regional divisions may combine DI and DII; an unlabeled division does not establish a school's Nationals enrollment status. See Data notes for the States/Nationals distinction. Raw = raw score; Ded. = deductions; Perf. = performance score.</p>
+  </section>
+  <section id="view-coverage" class="view" role="tabpanel" aria-labelledby="tab-coverage" hidden>
+    <p class="coverage-intro">Every matching event found in the results catalog is listed here, including competitions with no qualifying Small Varsity entries. Shared UCA/NCA/USA and UCA/UDA events are included because their names match your criteria.</p>
+    <div id="coverage-notice" class="notice"></div>
+    <div class="result-panel"><div class="scroll-table"><table class="coverage-table"><thead><tr><th scope="col">Competition</th><th scope="col">Date</th><th scope="col">Coverage</th><th class="num" scope="col">Entries</th><th scope="col">Qualifying divisions</th><th scope="col">Official results</th></tr></thead><tbody id="coverage-body"></tbody></table></div></div>
+  </section>
+  <section id="view-method" class="view" role="tabpanel" aria-labelledby="tab-method" hidden>
+    <div class="method">
+      <h2>States and Nationals use different enrollment counts.</h2>
+      <p>For the <strong>2026–2027 season</strong> and championships in <strong>January/February 2027</strong>, school enrollment and the number of athletes on the mat are separate decisions. UCA Division I/II is not interchangeable with PIAA Class 3A/2A.</p>
+      <table aria-label="Official enrollment classification rules"><thead><tr><th scope="col">Competition</th><th scope="col">Enrollment counted</th><th scope="col">School-size threshold</th></tr></thead><tbody><tr><th scope="row">UCA NHSCC</th><td>All students in grades 9–12, including additional students eligible for athletics under UCA's rules.</td><td><strong>DI: 1,400 or more</strong><br><strong>DII: 1–1,399</strong></td></tr><tr><th scope="row">PIAA Competitive Spirit</th><td>Female enrollment in grades 9, 10, and 11, using PIAA's official classification count.</td><td><strong>3A: 311 or more</strong><br><strong>2A: 1–310</strong><span class="sub">2026–2027 and 2027–2028 cycle</span></td></tr></tbody></table>
+      <p>Sources: <a href="https://www.varsity.com/uca/wp-content/uploads/2026/01/26-27-UCA-Rules-and-Regulations-8.7.pdf#page=6" target="_blank" rel="noopener noreferrer">UCA rules, Enrollment section ↗</a> and <a href="https://www.piaa.org/schools/classifications/requirements.aspx" target="_blank" rel="noopener noreferrer">PIAA enrollment requirements, Cheer – Girls ↗</a>.</p>
+      <h3>School designation coverage</h3><p id="school-research-summary"></p>
+      <p><strong>Regional label</strong> means a 2026 Varsity results division explicitly names DI or DII for that program. It is not a verified Nationals enrollment form or registration. <strong>Enrollment estimate</strong> applies the 1,400 cutoff to complete NCES grades 9–12 counts: public schools use 2024–2025 data, private schools use 2023–2024 data. Source dates are displayed, and estimates are never labeled official.</p>
+      <p>Estimates are withheld when school identity is ambiguous, grade counts are missing, a record covers only part of grades 9–12, or a private school's single-gender/cooperative or imputed-data situation needs verification. A regional label that differs from the historical estimate is flagged for review; neither source is silently overwritten. PIAA school classes come from the published Competitive Spirit list, not a conversion from UCA or a recalculation that would ignore upgrades.</p>
+      <p>Enrollment sources: <a href="https://educationdata.urban.org/documentation/" target="_blank" rel="noopener noreferrer">Urban Institute's NCES CCD data portal ↗</a> and <a href="https://nces.ed.gov/surveys/pss/pssdata.asp" target="_blank" rel="noopener noreferrer">NCES Private School Universe Survey ↗</a>. Click a school's name for its directory link, available grade counts, and exact source links. “Outside Pennsylvania” describes the matched location, not an assessment of another state's rules.</p>
+      <h3>Previous championship season: 2026 results</h3><p id="championship-research-summary"></p>
+      <p>The small links beside each school show the January 10, 2026 PIAA State Finals for Pennsylvania schools and the January/February 2026 UCA High School Nationals. These are the previous <strong>2025–2026 season</strong>, not the upcoming 2027 championships. PIAA includes all five Finals divisions from the official PDFs. Nationals includes every Varsity size, Coed and Non Building category, with all published rounds and groups; Junior Varsity, Junior High and Non Tumbling are excluded. A school may have competed in a larger category last season.</p>
+      <p>The older Varsity tables contain school/team names, not program IDs or cities. Matches use exact normalized names and verified school aliases; unresolved or duplicate identities are marked <strong>possible matches</strong> rather than assigned to one program. Pennsylvania identity must be established before a PIAA result is assigned. Absence from the Finals PDFs does not mean a school did not compete in prelims or semis; absence from included Nationals tables does not establish nonparticipation. Original division, round, group, tie and score labels are retained. Past results never change current enrollment designations.</p>
+      <p><a href="https://www.piaa.org/news/details.aspx?ID=4720" target="_blank" rel="noopener noreferrer">Archived 2026 PIAA championship page ↗</a> · <a href="https://tv.varsity.com/events/14479046/results/?resultId=36965" target="_blank" rel="noopener noreferrer">2026 UCA DI results ↗</a> · <a href="https://tv.varsity.com/events/14479050/results/?resultId=36950" target="_blank" rel="noopener noreferrer">2026 UCA DII results ↗</a></p>
+      <h3>How “Small” changes the opponent pool</h3>
+      <p><strong>UCA:</strong> Small Varsity Performance and Small Varsity Game Day are all-female categories with <strong>5–15 athletes</strong>. Small Varsity Coed has <strong>5–20 athletes, including 1–4 males</strong>. Small Varsity Intermediate is a separate category with 5–16 athletes. School-size DI/DII is an additional split, not the meaning of “Small.” <a href="https://www.varsity.com/uca/wp-content/uploads/2026/01/26-27-UCA-School-Divisions-3.17-2.pdf" target="_blank" rel="noopener noreferrer">Official UCA divisions ↗</a></p>
+      <p><strong>PIAA:</strong> Small is <strong>1–15 athletes on the mat</strong>; Large is 16 or more. The five State divisions are 2A Small, 3A Small, 2A Large, 3A Large, and Coed. The State guidelines put a team with at least one male on the mat in Coed; District 3's entry form says any male on the roster means Coed. Mascots do not affect the State division. <a href="https://www.piaa.org/assets/web/documents/2026-2027_%20Guidelines%20_%20CompetitiveSpirit_Final.pdf#page=3" target="_blank" rel="noopener noreferrer">PIAA guidelines ↗</a> · <a href="https://piaad3.org/documents/2026/11/10/District_III_Competitive_spirit_Entry_Form_2026-27.pdf" target="_blank" rel="noopener noreferrer">District 3 entry form ↗</a></p>
+      <h3>Cumberland Valley: what is verified</h3>
+      <p>PIAA lists <strong>Cumberland Valley High School as AAA / 3A</strong> for Girls Competitive Spirit in the 26/27 classification season, with <strong>1,246 female students</strong>. The enrollment submission is dated October 1, 2025. Its displayed total of 2,516 is a PIAA count—not a substitute for UCA's current grades 9–12 enrollment verification. <a href="https://www.piaa.org/schools/directory/details.aspx?ID=11101" target="_blank" rel="noopener noreferrer">Official school record ↗</a> · <a href="https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&amp;district=3" target="_blank" rel="noopener noreferrer">District 3 classification list ↗</a></p>
+      <p>CV's historical NCES grades 9–12 count is <strong>3,163 students in 2024–2025</strong>, yielding a <strong>UCA DI enrollment estimate</strong>. Its grade-by-grade sources are available by clicking its school name. If CV enters an all-female 1–15-athlete State routine, its enrollment class makes the relevant State category <strong>3A Small</strong>. For Nationals, confirm CV's administrator-certified 2026–2027 UCA enrollment and registered category before marking DI as verified. This file does not contain that enrollment form or the team's State/Nationals entry confirmation.</p>
+      <h3>Use the right evidence before narrowing rivals</h3>
+      <p>For States, use the official PIAA school classification, squad category, and qualified-entry list. For Nationals, use the UCA-certified enrollment, earned bid, and registered Performance/Game Day category. Do not map PIAA 3A directly to UCA DI, and do not assume an unsplit regional Small Varsity result represents only DI schools.</p>
+      <p>UCA includes eligible virtual/home-school and co-curricular students and applies combined-enrollment rules to cooperative teams, including single-gender schools using co-op athletes. PIAA's published classification list also reflects cooperative sponsorships and voluntary upgrades. Use each organization's official record rather than a generic enrollment statistic.</p>
+      <p>UCA's rules allow regional divisions to be split or combined based on participation. They also require the Nationals category to match the category in which the team earned its bid, subject to UCA-approved exceptions; PIAA does not permit switching divisions between District and State competition.</p>
+      <p><strong>Championship dates:</strong> PIAA States: January 8–9, 2027, Johnstown; UCA DII: January 29–31, 2027; UCA DI: February 4–7, 2027. <a href="https://www.piaa.org/sports/championship_details.aspx?sport=cheer" target="_blank" rel="noopener noreferrer">PIAA championship page ↗</a> · <a href="https://www.varsity.com/uca/school/competitions/high-school-nationals-2027/" target="_blank" rel="noopener noreferrer">UCA championship page ↗</a></p>
+      <h3>Complete tables. Clear boundaries.</h3><p>This page loads and validates the local repository JSON snapshot. No account, external font, or live source API is needed to explore it. Replacing valid JSON updates the page on reload; use an HTTP server for local preview.</p>
+      <h3>What is included</h3><p id="scope-description"></p>
+      <h3>How the snapshot was collected</h3><p>The Varsity results catalog was searched with both “UCA Regional” and “Regional.” Event dates were checked in America/New_York. Each qualifying division was retrieved from the site's results data endpoint. “View All” links were followed for complete tables rather than accepting the three-row previews.</p><p id="collection-details"></p>
+      <h3>Know what a score means</h3><div class="legend-grid"><div><b>Raw score</b><span>The judge's raw score as published.</span></div><div><b>Deductions</b><span>Penalties reported by Varsity. Zero is an exact numeric zero.</span></div><div><b>Performance score</b><span>The published performance score; it may involve normalization.</span></div><div><b>Event score</b><span>The published final event score. This is not a national rating.</span></div></div>
+      <p>Do not assume raw score minus deductions equals event score: scoring scales and normalization can vary. Do not compare unlike divisions, rounds, or scoring systems as if they were the same ranking.</p>
+      <h3>Using division filters and tables</h3><p>Division filters allow multiple selections. All divisions are selected initially; use Clear to deselect everything, then check the divisions you want. Results match any selected division and must still meet your other filters. Use the arrow beside Competitions to collapse the menu; the arrow on its slim rail expands it again. Places, scores, and Source precede the UCA/PIAA school-size columns. The regional table scrolls with the page and keeps its column headers visible. Championship results and school evidence open in a pop-up with its own scroll area and fixed close control. Close it with Close details, Escape, or a click outside to return to the same result. Swipe table headers or rows horizontally to see more columns.</p>
+      <h3>School identity and incomplete coverage</h3><p>A program can appear in multiple divisions, so “entries” does not mean unique schools. Current program identities use Varsity program IDs—not names. John Glenn, Oak Grove, Oxford, and Sycamore each have multiple program IDs in this snapshot and are kept separate. Matching to external enrollment records uses unambiguous nationwide names or reviewed distinctive name variants; ambiguous candidates are shown without assigning a city or PIAA class. An event venue and the VA/CH/AL routine codes in team details are not evidence of a school's state.</p><p>Location labels identify either the NCES location city or the current PIAA mailing city, with source details available from the school-name link. Separate buildings, ninth-grade centers, magnet/cooperative eligibility, and current enrollment require administrator verification before a historical estimate can be treated as a Nationals designation. Missing values display as a dash. “No qualifying divisions” means the event was checked successfully but had no included division labels. Collection problems are reported separately in Event coverage.</p>
+      <h3>December and future updates</h3><p id="december-coverage"></p>
+      <h3>Cumberland Valley theme</h3><p>Red, black, and white are drawn from <a href="https://en.wikipedia.org/wiki/Cumberland_Valley_High_School" target="_blank" rel="noopener noreferrer">Cumberland Valley High School's listed colors</a>. The custom CV monogram is not an official school logo. This explorer is independent and is not endorsed by the school, UCA, or Varsity.</p>
+    </div>
+  </section>
+</main>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<noscript><p class="notice">JavaScript is required to load and validate repository JSON. Enable JavaScript and reload.</p></noscript>
+<script src="scripts/model.js"></script>
+<script>
+'use strict';
+function initializeExplorer(DATA){
+const $=id=>document.getElementById(id);
+const eventMap=new Map(DATA.events.map(e=>[e.id,e]));
+const schoolMap=new Map(DATA.schools.map(s=>[s.id,s]));
+const schoolNameCounts=new Map();
+DATA.schools.forEach(s=>schoolNameCounts.set(s.name,(schoolNameCounts.get(s.name)||0)+1));
+const locationText=s=>s.city?`${s.city}, ${s.state}`:'City unresolved';
+const schoolLabel=s=>`${s.name} · ${locationText(s)}${schoolNameCounts.get(s.name)>1?' · Varsity #'+s.varsityId:''}`;
+const teams=DATA.schools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).localeCompare(schoolLabel(schoolMap.get(b))));
+const divisions=[...new Set(DATA.rows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
+const rounds=[...new Set(DATA.rows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
+const state={event:'',month:'',sort:'date',direction:-1,page:0,view:'results',divisions:[...divisions],detail:null};
+const PAGE_SIZE=100;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const score=value=>value===null||value===undefined?'—':Number(value).toFixed(2);
+const cv=team=>/cumberland valley/i.test(team);
+const shortEvent=name=>name.replace(new RegExp('^'+DATA.year+'\\s+'),'');
+const day=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const family=row=>/game[\s-]*day/i.test(row.division)?'Game Day':'Traditional';
+const monthOf=row=>eventMap.get(row.eventId).date.slice(5,7).replace(/^0/,'');
+let toastTimer;
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4500)}
+function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.appendChild(o)}
+function sourceLink(url,label){return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`}
+function ucaCell(s){
+  const u=s.uca,enrollment=s.enrollment;
+  const basis={regional:'regional label',estimate:'estimate',conflict:'conflicting labels',unknown:'not established'}[u.basis];
+  const evidence=u.basis==='regional'?sourceLink(u.reported[0].source,'Regional source ↗'):u.basis==='estimate'?sourceLink(enrollment.source,'Enrollment source ↗'):'';
+  const count=enrollment?.complete&&(u.basis==='estimate'||u.review)?`<span class="sub">${enrollment.total.toLocaleString()} · grades 9–12<br>${esc(enrollment.year)}${u.review?' · estimate '+esc(u.estimatedDivision):''}</span>`:'';
+  return `<strong>${esc(u.division||'Unknown')}</strong> <span class="badge">${basis}</span>${count}${u.review?'<span class="sub review-label">Sources differ · review</span>':''}${evidence?'<span class="sub">'+evidence+'</span>':''}${!u.division?'<span class="sub">'+(s.identityStatus==='unresolved'?'School identity unresolved':esc(enrollment?.caveat||'No usable enrollment evidence'))+'</span>':''}`;
+}
+function piaaCell(s){
+  const p=s.piaa;
+  if(p.status==='official')return `<strong>${p.classification}</strong> <span class="badge">official</span><span class="sub">${p.femaleEnrollment.toLocaleString()} girls · grades 9–11<br>2026–2028</span><span class="sub">${sourceLink(p.source,'PIAA source ↗')}</span>`;
+  return `<span class="sub">${p.status==='outside-pa'?'Outside Pennsylvania':p.status==='not-listed'?'Not listed for Competitive Spirit':'School identity unresolved'}</span>`;
+}
+function schoolEvidence(s){
+    const e=s.enrollment;
+    const identity=s.identityStatus==='unresolved'
+      ?`<p><strong>Identity unresolved.</strong> No city or PIAA class has been assigned. ${s.candidates.length?'Possible directory matches—not confirmed entrants:':'No defensible match was found in the consulted directories.'}</p>${s.candidates.length?'<ul>'+s.candidates.map(c=>`<li>${sourceLink(c.source,esc(c.name)+' · '+esc(c.city)+', '+esc(c.state)+' ↗')} <span>(${esc(c.year)})${c.piaaCandidate?' · PIAA '+esc(c.piaaCandidate.classification)+' for this candidate school only':''}</span></li>`).join('')+'</ul>':''}`
+      :`<p>${sourceLink(s.identitySource,esc(s.identityName)+' ↗')} · ${esc(locationText(s))} (${esc(s.cityType)}). ${s.identityStatus==='reviewed-alias'?'Reviewed distinctive name variant; not a verified tournament-registration match.':'Unambiguous consulted-directory name match; not a verified tournament-registration match.'}</p>`;
+    const counts=e?`<p><strong>Enrollment evidence:</strong> ${e.complete?e.total.toLocaleString()+' students in grades 9–12':'Incomplete grades 9–12 campus count'} · ${esc(e.year)}. ${esc(e.caveat)}</p><p>${Object.entries(e.grades).map(([grade,count])=>`Grade ${esc(grade)}: ${Number.isInteger(count)&&count>=0?count.toLocaleString():'not reported'}`).join(' · ')}</p><p>${sourceLink(e.source,'Enrollment dataset / directory ↗')}</p>${e.gradeSources.length?'<p class="grade-links">'+e.gradeSources.map((url,index)=>sourceLink(url,'Grade '+(index+9)+' data ↗')).join('')+'</p>':''}`:'';
+    const reports=s.uca.reported.map(r=>`<p>${sourceLink(r.source,esc(r.label)+' — regional evidence ↗')}</p>`).join('');
+    return `<article><p>Varsity program #${esc(s.varsityId)}. School-size designations do not confirm Nationals/State entry, squad size, or qualification.</p><p><strong>UCA:</strong> ${ucaCell(s)}</p><p><strong>PIAA:</strong> ${piaaCell(s)}${s.piaa.enrollmentDate?' · Enrollment submitted '+esc(s.piaa.enrollmentDate):''}${s.piaa.schoolSource?' · '+sourceLink(s.piaa.schoolSource,'Current PIAA school record ↗'):''}</p>${identity}${counts}${reports}</article>`;
+}
+function closeSchoolDetails(){
+  if($('school-details').open)$('school-details').close();
+  state.detail=null;document.body.classList.remove('detail-open');
+}
+function openSchoolDetails(id,kind='evidence'){
+  const s=schoolMap.get(id);
+  if(!s){toast('That school program is not available in this snapshot.');return}
+  const evidence=kind==='evidence',past=kind==='piaa'?s.pastPiaa:s.pastNationals;
+  if(!evidence&&!past){toast('No Pennsylvania identity or possible PA match is available for this program.');return}
+  state.detail={id,kind};
+  $('detail-title').textContent=schoolLabel(s)+' — '+(evidence?'School evidence':kind==='piaa'?'2026 PIAA State Finals':'2026 UCA Nationals');
+  $('school-evidence').classList.toggle('hidden',!evidence);
+  $('school-evidence').innerHTML=evidence?schoolEvidence(s):'';
+  $('past-standings').classList.toggle('hidden',evidence);
+  const possible=!evidence&&past.status==='possible';
+  $('detail-note').classList.toggle('review-label',possible);
+  $('detail-note').textContent=evidence?'Current school-size evidence and historical enrollment estimates. Use the championship links beside the school for last season’s results.':possible?'Possible name matches only: this program’s school/city is unresolved or its name is shared. These results are not assigned to a confirmed school. Check the source’s school/team name before using them.':kind==='piaa'?'Previous season (2025–2026). Matched within Pennsylvania using the school’s name and verified aliases. This is its published Finals division—not its current enrollment classification.':'Previous season (2025–2026). Name/verified-alias match; Varsity’s older tables provide no program IDs or cities. All included sizes and published rounds are shown, not just the current regional division.';
+  const rows=evidence?[]:past.rows;
+  $('past-table').classList.toggle('hidden',!rows.length);
+  $('past-empty').classList.toggle('hidden',rows.length>0||evidence);
+  $('past-empty').innerHTML=kind==='piaa'?'<h3>Not listed in the five 2026 Finals PDFs.</h3><p>This does not establish whether the school competed in prelims or semifinals.</p>':'<h3>No included 2026 Varsity result found by name.</h3><p>All Varsity sizes were checked in DI and DII. Junior High, Junior Varsity and Non Tumbling are excluded. This is not proof of nonparticipation.</p>';
+  $('past-body').innerHTML=rows.map(r=>`<tr><td class="past-division"><strong>${esc(r.division)}</strong><span class="sub">${esc(r.event)} · ${esc(r.date)}</span><span class="sub">${esc(r.team)}${r.teamDetail?' · '+esc(r.teamDetail):''}</span></td><td class="past-round">${esc(r.round)}</td><td class="place">${esc(r.rank)}${r.tie?'<span class="sub">tie</span>':''}</td><td class="num">${score(r.raw)}<span class="sub">${esc(r.rawLabel)}</span></td><td class="num">${score(r.deductions)}</td><td class="num score">${score(r.score)}<span class="sub">${esc(r.scoreLabel)}</span></td><td class="source-cell">${sourceLink(r.source,kind==='piaa'?'Finals PDF ↗':'Results ↗')}</td></tr>`).join('');
+  $('past-sources').innerHTML=evidence?'':kind==='piaa'?sourceLink(DATA.championshipResearch.piaaSource,'Official 2026 PIAA page ↗'):DATA.championshipResearch.nationalsSources.map((url,index)=>sourceLink(url,index?'2026 DII event ↗':'2026 DI event ↗')).join('');
+  document.body.classList.add('detail-open');
+  if(!$('school-details').open)$('school-details').showModal();
+  if(!evidence)prepareTableHead($('past-table'));
+  $('school-details').querySelector('.detail-content').scrollTop=0;
+  const tableHead=tableHeads.get($('past-table'));
+  if(tableHead){tableHead.scroller.scrollLeft=0;tableHead.pan.scrollLeft=0}
+  $('detail-title').focus({preventScroll:true});
+}
+function schoolMatches(s){
+  const uca=$('uca-class').value,basis=$('uca-basis').value,piaa=$('piaa-class').value,region=$('school-state').value;
+  return (!uca||(uca==='unknown'?!s.uca.division:s.uca.division===uca))
+    &&(!basis||(basis==='review'?s.uca.review:s.uca.basis===basis))
+    &&(!piaa||(piaa==='unresolved'?['unresolved','not-listed'].includes(s.piaa.status):piaa==='outside-pa'?s.piaa.status===piaa:s.piaa.classification===piaa))
+    &&(!region||(region==='unresolved'?!s.state:s.state===region));
+}
+const tableHeads=new Map();
+function syncTableHead(table){
+  const entry=tableHeads.get(table);
+  if(!entry||table.classList.contains('hidden')||!table.getBoundingClientRect().width)return;
+  const cells=table.tBodies[0]?.rows[0]?.cells;
+  if(!cells)return;
+  const headerCells=[...entry.table.tHead.rows[0].cells];
+  [...entry.source.rows[0].cells].forEach((cell,index)=>{
+    const header=headerCells[index],range=document.createRange();range.selectNodeContents(header);
+    const style=getComputedStyle(header),labelWidth=range.getBoundingClientRect().width+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
+    cell.style.minWidth='';
+    cell.style.minWidth=Math.ceil(Math.max(parseFloat(getComputedStyle(cell).minWidth)||0,labelWidth))+'px';
+  });
+  const widths=[...cells].map(cell=>cell.getBoundingClientRect().width);
+  entry.table.style.width=table.getBoundingClientRect().width+'px';
+  headerCells.forEach((cell,index)=>{cell.style.width=widths[index]+'px';cell.style.minWidth='0';cell.style.maxWidth='none'});
+  entry.pan.scrollLeft=entry.scroller.scrollLeft;
+}
+function prepareTableHead(table){
+  const scroller=table.closest('.scroll-table');
+  const previous=tableHeads.get(table);
+  if(previous&&previous.source===table.tHead){previous.head.classList.toggle('hidden',table.classList.contains('hidden'));syncTableHead(table);return}
+  const source=table.tHead;
+  if(!source)return;
+  const head=previous?.head||document.createElement('div');
+  head.className='column-head';
+  head.classList.toggle('hidden',table.classList.contains('hidden'));
+  const pan=document.createElement('div');pan.className='header-pan';
+  const headerTable=document.createElement('table');headerTable.setAttribute('role','presentation');
+  headerTable.className=table.className.replace('hidden','');
+  headerTable.appendChild(source.cloneNode(true));
+  pan.appendChild(headerTable);head.replaceChildren(pan);
+  if(!previous)scroller.before(head);
+  // Keep real column labels in the data table for assistive technology.
+  source.classList.add('body-head');
+  [...source.rows[0].cells].forEach(cell=>{const sortKey=cell.querySelector('[data-sort]')?.dataset.sort;if(sortKey)cell.dataset.sortKey=sortKey;const label=document.createElement('span');label.className='sr-only';label.textContent=cell.textContent.trim().replace(/\s*[↕↑↓]$/,'');cell.replaceChildren(label)});
+  const entry={head,pan,table:headerTable,scroller,source};
+  tableHeads.set(table,entry);
+  pan.addEventListener('scroll',()=>{if(scroller.scrollLeft!==pan.scrollLeft)scroller.scrollLeft=pan.scrollLeft},{passive:true});
+  if(!previous){
+    scroller.addEventListener('scroll',()=>{const current=tableHeads.get(table);if(current.pan.scrollLeft!==scroller.scrollLeft)current.pan.scrollLeft=scroller.scrollLeft},{passive:true});
+    new ResizeObserver(()=>syncTableHead(table)).observe(table);
+  }
+  syncTableHead(table);
+}
+function scrollToTable(table){
+  const entry=tableHeads.get(table);
+  if(!entry)return;
+  const top=window.scrollY+entry.scroller.getBoundingClientRect().top-entry.head.offsetHeight;
+  if(window.scrollY>top)window.scrollTo({top});
+}
+function setupDivisions(triggerId,key,onChange){
+  const trigger=$(triggerId),menu=document.createElement('div');
+  menu.id=trigger.getAttribute('popovertarget');menu.className='division-popover';menu.setAttribute('popover','auto');menu.setAttribute('role','dialog');menu.setAttribute('aria-label','Select results divisions');
+  menu.innerHTML=`<div class="multi-toolbar"><strong>Select divisions</strong><div><button type="button" class="text-button" data-choice="all">All</button><button type="button" class="text-button" data-choice="clear">Clear</button></div></div><div class="multi-options">${divisions.map(name=>`<label><input type="checkbox" value="${esc(name)}" checked><span>${esc(name)}</span></label>`).join('')}</div><div class="multi-bottom"><span class="multi-count"></span><button type="button" class="primary" popovertarget="${menu.id}" popovertargetaction="hide">Done</button></div>`;
+  document.body.appendChild(menu);
+  function refresh(){
+    const selected=state[key],all=selected.length===divisions.length;
+    trigger.firstElementChild.textContent=all?'All divisions':selected.length===1?selected[0]:selected.length+' divisions selected';
+    trigger.title=selected.length?selected.join(', '):'No divisions selected';
+    menu.querySelector('.multi-count').textContent=`${selected.length} of ${divisions.length} selected`;
+    menu.querySelectorAll('input').forEach(input=>input.checked=selected.includes(input.value));
+  }
+  function position(opening=false){
+    if(opening!==true&&!menu.matches(':popover-open'))return;
+    const rect=trigger.getBoundingClientRect();
+    const width=menu.offsetWidth||Math.min(360,window.innerWidth-24),height=menu.offsetHeight||Math.min(440,window.innerHeight-24);
+    menu.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+'px';
+    menu.style.top=Math.max(12,Math.min(rect.bottom+6,window.innerHeight-height-12))+'px';
+  }
+  menu.addEventListener('change',()=>{state[key]=[...menu.querySelectorAll('input:checked')].map(input=>input.value);refresh();onChange()});
+  menu.addEventListener('click',event=>{const button=event.target.closest('[data-choice]');if(button){state[key]=button.dataset.choice==='all'?[...divisions]:[];refresh();onChange()}});
+  menu.addEventListener('toggle',event=>{trigger.setAttribute('aria-expanded',String(event.newState==='open'));position()});
+  menu.addEventListener('beforetoggle',event=>{if(event.newState==='open')position(true)});
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position,{passive:true});
+  refresh();return refresh;
+}
+function setView(view){
+  state.view=view;
+  ['results','coverage','method'].forEach(name=>{const active=name===view;$('view-'+name).hidden=!active;$('tab-'+name).setAttribute('aria-selected',String(active));$('tab-'+name).tabIndex=active?0:-1});
+  requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
+}
+function matches(row){
+  const e=eventMap.get(row.eventId);
+  const s=schoolMap.get(row.schoolId);
+  const query=$('search').value.trim().toLowerCase();
+  const haystack=[row.team,row.teamDetail,row.division,row.round,e.name,e.location,s.identityName,s.city,s.state,s.varsityId].join(' ').toLowerCase();
+  return schoolMatches(s)&&(!query||haystack.includes(query))&&(!state.event||row.eventId===state.event)&&(!state.month||monthOf(row)===state.month)&&state.divisions.includes(row.division)&&(!$('family').value||family(row)===$('family').value)&&(!$('round').value||row.round===$('round').value)&&(!$('zero').checked||row.deductions===0);
+}
+function compareRows(a,b){
+  let av,bv;
+  if(state.sort==='date'){av=eventMap.get(a.eventId).date;bv=eventMap.get(b.eventId).date}
+  else if(state.sort==='uca'){av=schoolMap.get(a.schoolId).uca.division;bv=schoolMap.get(b.schoolId).uca.division}
+  else if(state.sort==='piaa'){av=schoolMap.get(a.schoolId).piaa.classification;bv=schoolMap.get(b.schoolId).piaa.classification}
+  else if(state.sort==='rank'){av=Number.parseFloat(a.rank);bv=Number.parseFloat(b.rank);if(!Number.isFinite(av))av=null;if(!Number.isFinite(bv))bv=null}
+  else{av=a[state.sort];bv=b[state.sort]}
+  if(av===null||av===undefined)return bv===null||bv===undefined?0:1;
+  if(bv===null||bv===undefined)return -1;
+  const c=typeof av==='number'?av-bv:String(av).localeCompare(String(bv));
+  return c*state.direction||eventMap.get(a.eventId).name.localeCompare(eventMap.get(b.eventId).name)||a.division.localeCompare(b.division)||(Number.parseFloat(a.rank)||999)-(Number.parseFloat(b.rank)||999)||a.team.localeCompare(b.team)||a.schoolId.localeCompare(b.schoolId);
+}
+function filtered(){return DATA.rows.filter(matches).sort(compareRows)}
+function renderResults(){
+  const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));state.page=Math.min(state.page,pages-1);
+  const start=state.page*PAGE_SIZE,visible=rows.slice(start,start+PAGE_SIZE);
+  $('result-count').textContent=`${rows.length.toLocaleString()} entries · ${new Set(rows.map(r=>r.schoolId)).size} programs · ${new Set(rows.map(r=>r.eventId)).size} competitions`;
+  $('results-title').textContent=state.event?shortEvent(eventMap.get(state.event).name):'The regional field';
+  $('clear-event').classList.toggle('hidden',!state.event);
+  $('results-empty').classList.toggle('hidden',rows.length>0);$('results-table').classList.toggle('hidden',!rows.length);
+  $('page-label').textContent=rows.length?`${start+1}–${Math.min(start+PAGE_SIZE,rows.length)} of ${rows.length} entries`:'0 entries';
+  $('prev-page').disabled=state.page===0;$('next-page').disabled=state.page>=pages-1;
+  $('result-body').innerHTML=visible.map(row=>{
+    const e=eventMap.get(row.eventId),s=schoolMap.get(row.schoolId);
+    const pastLinks=`${s.pastPiaa?`<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="piaa">2026 States${s.state!=='PA'?'?':''}</button>`:''}<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="nationals">2026 Nationals${s.pastNationals.status==='possible'?'?':''}</button>`;
+    return `<tr class="${cv(row.team)?'cv-row':''}"><td class="team-cell"><button class="team-name" type="button" data-school="${esc(s.id)}" title="Open this school's enrollment and identity evidence">${esc(row.team)}</button>${cv(row.team)?'<span class="badge cv">CV</span>':''}<span class="school-location" title="${esc(s.cityType)}">${s.city?sourceLink(s.piaa.schoolSource||s.identitySource,esc(locationText(s))+' ↗'):'City unresolved'}${schoolNameCounts.get(s.name)>1?' · Varsity #'+esc(s.varsityId):''}</span><span class="sub">${esc(row.teamDetail)}</span><div class="past-links">${pastLinks}</div></td><td class="event-cell">${esc(shortEvent(e.name))}<span class="sub">${day(e.date)}${e.endDate!==e.date?'–'+day(e.endDate):''}${e.location?' · '+esc(e.location):''}</span></td><td class="division-cell">${esc(row.division)}<span class="sub">${esc(row.round)}</span></td><td class="place">${esc(row.rank??'—')}</td><td class="num">${score(row.raw)}</td><td class="num">${score(row.deductions)}</td><td class="num">${score(row.performance)}</td><td class="num score">${score(row.score)}</td><td class="source-cell">${sourceLink(row.source,'Results ↗')}${row.replay?'<span class="sub">'+sourceLink(row.replay,'Replay ↗')+'</span>':''}</td><td class="designation-cell">${ucaCell(s)}</td><td class="designation-cell">${piaaCell(s)}</td></tr>`;
+  }).join('');
+  const event=state.event&&eventMap.get(state.event);
+  const notices=[];
+  if(state.month==='12')notices.push(coverageMessage);
+  if(event&&event.status==='no-matching-divisions')notices.push('This event was checked successfully, but has no included Small Varsity divisions.');
+  if(event&&event.issues.length)notices.push('Coverage is incomplete: '+event.issues.join(' '));
+  $('results-notice').textContent=notices.join(' ');$('results-notice').classList.toggle('hidden',!notices.length);
+  prepareTableHead($('results-table'));
+  document.querySelectorAll('[data-sort]').forEach(button=>{const key=button.dataset.sort;button.parentElement.setAttribute('aria-sort',key===state.sort?(state.direction===1?'ascending':'descending'):'none');const base=button.textContent.replace(/\s*[↕↑↓]$/,'');button.textContent=base+' '+(key===state.sort?(state.direction===1?'↑':'↓'):'↕')});
+  $('results-table').querySelectorAll('[data-sort-key]').forEach(cell=>cell.setAttribute('aria-sort',cell.dataset.sortKey===state.sort?(state.direction===1?'ascending':'descending'):'none'));
+  $('event-select').value=state.event;
+  document.querySelectorAll('.event-button').forEach(button=>button.classList.toggle('active',(button.dataset.event??'')===state.event));
+}
+function changeFilter(){state.page=0;closeSchoolDetails();renderResults()}
+function selectEvent(id){state.event=id;setView('results');changeFilter()}
+function resetFilters(){
+  state.event='';state.month='';state.sort='date';state.direction=-1;
+  state.divisions=[...divisions];refreshResultsDivisions();
+  ['search','family','round','uca-class','uca-basis','piaa-class','school-state'].forEach(id=>$(id).value='');
+  $('zero').checked=false;
+  document.querySelectorAll('[data-month]').forEach(b=>{const active=b.dataset.month==='';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+  changeFilter();
+}
+function renderCoverage(){
+  const failed=DATA.events.filter(e=>e.status==='error'||e.status==='unavailable');
+  $('coverage-notice').textContent=failed.length?`${failed.length} events have collection problems. Details are shown below; do not treat them as events with no teams.`:'All matching events were checked. '+coverageMessage;
+  $('coverage-body').innerHTML=DATA.events.map(e=>{
+    const ok=e.status==='collected',none=e.status==='no-matching-divisions';
+    return `<tr><td class="name-cell">${esc(shortEvent(e.name))}<span class="sub">${esc(e.location||'Location not supplied in catalog')}</span></td><td>${day(e.date)}${e.endDate!==e.date?'–'+day(e.endDate):''}</td><td><span class="badge ${ok?'status-ok':none?'status-none':'status-error'}">${ok?'Complete':none?'No qualifying divisions':'Collection problem'}</span>${e.issues.length?'<span class="sub">'+esc(e.issues.join(' '))+'</span>':''}</td><td class="num">${e.entries}</td><td>${e.divisions.length?e.divisions.map(esc).join('<br>'):'—'}</td><td>${sourceLink(e.source,'Official results ↗')}</td></tr>`;
+  }).join('');
+  prepareTableHead(document.querySelector('.coverage-table'));
+}
+function csvDownload(rows,name){
+  if(!rows.length){toast('There are no results to export.');return}
+  const header=['Event','Date','Event location','Division','Round','School','Team detail','Place','Raw score','Deductions','Performance score','Event score','Results source','Varsity program ID','School city','School state','Location basis','Identity status','Identity source','UCA school size','UCA evidence','UCA needs review','Enrollment-based estimate','Grades 9-12 enrollment','Enrollment year','Enrollment completeness','Enrollment source','PIAA school class','PIAA evidence','PIAA girls grades 9-11','PIAA classification season','PIAA source'];
+  const escapeCsv=value=>{let text=String(value??'');if(/^[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};
+  const lines=[header,...rows.map(row=>{const e=eventMap.get(row.eventId),s=schoolMap.get(row.schoolId),n=s.enrollment;return[e.name,e.date,e.location,row.division,row.round,row.team,row.teamDetail,row.rank,row.raw,row.deductions,row.performance,row.score,row.source,s.varsityId,s.city,s.state,s.cityType,s.identityStatus,s.identitySource,s.uca.division,s.uca.basis,s.uca.review,s.uca.estimatedDivision,n?.total,n?.year,n? (n.complete?'Complete grades 9-12':'Partial / missing grades'):'No matched school',n?.source,s.piaa.classification,s.piaa.status,s.piaa.femaleEnrollment,s.piaa.season,s.piaa.source]})];
+  const blob=new Blob(['\uFEFF'+lines.map(line=>line.map(escapeCsv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(`Exported ${rows.length} entries.`);
+}
+const refreshResultsDivisions=setupDivisions('division','divisions',changeFilter);
+rounds.forEach(name=>option($('round'),name,name));
+[...new Set(DATA.schools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
+DATA.events.forEach(e=>option($('event-select'),e.id,shortEvent(e.name)));
+$('event-count').textContent=DATA.events.length+' found';
+$('event-list').innerHTML=DATA.events.map(e=>`<button type="button" class="event-button" data-event="${esc(e.id)}" aria-label="${esc(shortEvent(e.name))}, ${e.entries} entries"><span class="event-date">${new Date(e.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}<b>${Number(e.date.slice(8))}</b></span><span class="event-label">${esc(shortEvent(e.name))}</span><span class="event-count">${e.entries}</span></button>`).join('');
+$('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> matching events</span><span><strong>${DATA.rows.length.toLocaleString()}</strong> entries</span><span><strong>${teams.length}</strong> programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
+const research=DATA.schoolResearch;
+const championship=DATA.championshipResearch;
+const asOfLabel=new Date(DATA.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'});
+const decemberRows=DATA.rows.filter(row=>eventMap.get(row.eventId).date.slice(5,7)==='12').length;
+const coverageMessage=(decemberRows?`${decemberRows} December entries collected`:'No matching December results available')+` as of ${asOfLabel} Eastern. Future competitions are outside this snapshot.`;
+document.title=`Regional scout · ${DATA.year} UCA results`;
+$('page-title').textContent=`${DATA.year} Regional results`;
+$('snapshot').innerHTML=`<strong>${DATA.year} · October–December</strong><br>Snapshot through ${esc(asOfLabel)} Eastern`;
+$('rail-coverage').textContent=coverageMessage;
+$('scope-description').textContent=DATA.scope;
+$('december-coverage').textContent=coverageMessage;
+$('championship-research-summary').textContent=`Collected ${championship.piaaRows} PIAA Finals entries and ${championship.nationalsRows.toLocaleString()} included Nationals round entries. ${championship.piaaMatched} current programs have a PA-identity-supported Finals name match; ${championship.piaaPossible} have possible PA matches. Nationals: ${championship.nationalsMatched} directory-supported name matches and ${championship.nationalsPossible} identity-unconfirmed name matches. Other programs have no included result found by name.`;
+$('school-research-summary').textContent=`${research.programs} Varsity program identities (${schoolNameCounts.size} display names). ${research.matched} have a directory match; ${research.unresolvedIdentity} retain unresolved school identity. UCA: ${research.reportedUca} have an explicit regional DI/DII label and ${research.estimatedUca} have an enrollment-based estimate. PIAA: ${research.officialPiaa} have an official school class. ${research.reviewUca} UCA records have differing regional and historical-enrollment evidence.`;
+$('collection-details').textContent=`${DATA.events.length} matching events found. ${DATA.events.filter(e=>e.status==='collected').length} contain qualifying entries; ${DATA.events.filter(e=>e.status==='no-matching-divisions').length} have no qualifying divisions. Snapshot retrieved ${new Date(DATA.retrievedAt).toLocaleString('en-US',{timeZone:'America/New_York'})} Eastern.`;
+document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setView(tab.id.replace('tab-','')));tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.tab')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click();list[next].focus()})});
+$('search').addEventListener('input',changeFilter);
+$('toggle-events').addEventListener('click',()=>{
+  const collapsed=$('workspace').classList.toggle('rail-collapsed');
+  const label=collapsed?'Expand competitions':'Collapse competitions';
+  $('toggle-events').setAttribute('aria-label',label);
+  $('toggle-events').title=label;
+  $('toggle-events').setAttribute('aria-expanded',String(!collapsed));
+  requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
+});
+['family','round','zero','uca-class','uca-basis','piaa-class','school-state'].forEach(id=>$(id).addEventListener('change',changeFilter));
+$('event-select').addEventListener('change',event=>selectEvent(event.target.value));
+document.querySelectorAll('[data-month]').forEach(button=>button.addEventListener('click',()=>{state.month=button.dataset.month;document.querySelectorAll('[data-month]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});changeFilter()}));
+$('event-list').addEventListener('click',event=>{const button=event.target.closest('[data-event]');if(button)selectEvent(button.dataset.event)});
+$('all-events').addEventListener('click',()=>selectEvent(''));$('clear-event').addEventListener('click',()=>selectEvent(''));
+$('reset').addEventListener('click',resetFilters);$('empty-reset').addEventListener('click',resetFilters);
+document.addEventListener('click',event=>{const button=event.target.closest('[data-sort]');if(!button)return;const key=button.dataset.sort;if(state.sort===key)state.direction*=-1;else{state.sort=key;state.direction=['raw','performance','score','date'].includes(key)?-1:1}changeFilter();scrollToTable($('results-table'))});
+$('result-body').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
+$('close-school-details').addEventListener('click',closeSchoolDetails);
+$('school-details').addEventListener('cancel',event=>{
+  event.preventDefault();closeSchoolDetails();
+});
+$('school-details').addEventListener('close',()=>{
+  if(!$('school-details').open){state.detail=null;document.body.classList.remove('detail-open')}
+});
+$('school-details').addEventListener('click',event=>{
+  if(event.target!==$('school-details'))return;
+  const rect=$('school-details').getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeSchoolDetails();
+});
+$('export').addEventListener('click',()=>csvDownload(filtered(),`uca-regionals-${DATA.year}-results.csv`));
+$('prev-page').addEventListener('click',()=>{state.page--;renderResults();scrollToTable($('results-table'))});$('next-page').addEventListener('click',()=>{state.page++;renderResults();scrollToTable($('results-table'))});
+renderResults();renderCoverage();
+}
+(async()=>{
+  const status=document.getElementById('data-status');
+  try{
+    async function load(url){
+      const response=await fetch(url,{cache:'no-store'});
+      if(!response.ok)throw new Error(`${url}: HTTP ${response.status}`);
+      return response.json();
+    }
+    const [data,schema]=await Promise.all([load('data/scouting.json'),load('data/scouting.schema.json')]);
+    CheerModel.validate(data,schema);
+    document.getElementById('workspace').style.removeProperty('display');
+    initializeExplorer(data);
+    status.hidden=true;
+  }catch(error){
+    document.getElementById('workspace').style.display='none';
+    status.hidden=false;
+    status.setAttribute('role','alert');
+    status.textContent=`Unable to load scouting data: ${error.message}. Fix the repository JSON/schema and reload. For local preview, use an HTTP server rather than file://.`;
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>
