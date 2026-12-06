@@ -32,7 +32,8 @@ for(const width of [1440,320]){
     await page.locator('#try-simulation').click();
     await expect(selector).toBeHidden();
     await expect(page.locator('#outlook-search')).toHaveValue('Oak Ridge');
-    await expect(page.locator('#simulation-review')).toContainText('School identity is unresolved');
+    await expect(page.locator('#simulation-ranked')).toContainText('Manual override · user-confirmed');
+    await expect(page.locator('#simulation-review details')).toHaveCount(0);
     await page.locator('#tab-results').click();
     await page.goBack();
     await expect(page.locator('#simulation-warning')).toBeVisible();

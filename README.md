@@ -156,6 +156,32 @@ Contradictory possible regional observations put it in review rather than silent
 discarding the override. Weekly refresh and JSON replacement leave this source
 intact.
 
+The December 6 user-review batches also bind **13 exact historical/program
+matches** to their stated Varsity IDs, scoped by audit row ID/source/name/division
+and routine. These are marked **Manual override · user-confirmed**, not changed
+directory identities or official registration:
+
+- Traditional departures: Houston #54051 (Large), Tate #107154 (Medium), Mount
+  Juliet #79368 (Large), Eaglecrest #30101 (Medium), Hamilton SE #49755 (Large).
+- Oak Ridge #76812: incoming Small, with **user-provided DI** planning eligibility.
+  Its regional source remains Small Varsity, performance 79.80; its actual prior
+  Medium DI Finals remains Event score 92.80. The two methods select these
+  respective candidates without changing either source.
+- Traditional identity matches: Arapahoe #11802 (regional Small DI), Canyon
+  #22496, Cardinal Gibbons #22785 and Carmel #19362 (current DI/DII unknown).
+- Game Day: Clarksville #20749 (returning Small DI), Eastern #38278 (Large to
+  Small DI). These confirmations do not confirm their Traditional identities.
+- PA States: Thomas Jefferson #119054, with **user-provided PIAA 3A**. Its regional
+  UCA DII evidence remains distinct; no official PIAA citation is invented.
+
+Unknown classifications stay unknown; confirming identity does not certify
+eligibility. Several second-batch Nationals records ended in Prelims or
+Semi-Finals, not Finals: those scores never become Finals fallbacks. Other
+same-name programs cannot acquire these bindings. Conflicting future observations
+retain the override and require review instead of silently restoring, excluding
+or ranking the team. Overrides remain outside refreshed JSON, so reordering,
+program-name updates and valid weekly/replacement datasets preserve the binding.
+
 The **Traditional placement simulation** view starts with every published 2026
 Small Varsity D1 Traditional Finals entrant, adds supported moves from other prior
 Nationals divisions, and excludes supported current departures. Missing current

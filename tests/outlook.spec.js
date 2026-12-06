@@ -57,8 +57,8 @@ test('mobile outlook stays readable without document or nested vertical-list ove
   expect(await page.getByLabel('CV competition').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await page.locator('#outlook-search').fill('Oak Ridge');
   const oak=page.locator('#outlook-content [data-outlook-school="varsity:76812"]');
-  await expect(oak).toContainText('Unconfirmed');
-  await expect(oak).toContainText('School identity is unresolved');
+  await expect(oak).toContainText('Moving into Small');
+  await expect(oak).toContainText('Manual override · user-confirmed');
   await oak.locator('summary').click();
   await oak.locator('[data-school="varsity:76812"]').first().click();
   await expect(page.locator('#school-evidence')).toContainText('Identity unresolved');

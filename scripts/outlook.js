@@ -39,11 +39,12 @@
   function target(cat,segment){
     return cat.size==='small'&&!cat.coed&&cat.level==='standard'&&cat.routine===segment.routine&&cat.classification===segment.classification;
   }
-  function projected(row,school,segment){
+  function projected(row,school,segment,manual=null){
     const cat=category(row.division);
     cat.classification=segment===segments.states
       ?school?.piaa.status==='official'?school.piaa.classification:null
       :cat.classification||school?.uca.division||null;
+    cat.classification=cat.classification||manual?.classification||null;
     return cat;
   }
   function build(data,audit,segmentId){
@@ -54,15 +55,23 @@
     const observations=[...data.rows,...data.planning.rows];
     const old=segmentId==='states'?audit.piaa:audit.nationals;
     const applicable=old.filter(row=>category(row.division).routine===segment.routine);
+    const identityOverrides=overrides.filter(manual=>manual.kind==='identity'&&manual.segment===segmentId
+      &&manual.routine===segment.routine&&applicable.some(row=>row.id===manual.priorId&&row.source===manual.priorSource
+        &&row.team===manual.team&&row.division===manual.priorDivision));
+    const binding=row=>identityOverrides.find(manual=>row.source===manual.priorSource
+      &&row.team===manual.team&&row.division===manual.priorDivision);
     const keys=school=>new Set([school.name,school.identityName].filter(Boolean).map(nameKey));
-    const matches=(school,row)=>keys(school).has(nameKey(row.team))||(school[segmentId==='states'?'pastPiaa':'pastNationals']?.rows||[]).some(item=>item.source===row.source&&item.id===row.id);
+    const matches=(school,row)=>binding(row)?binding(row).schoolId===school.id
+      :keys(school).has(nameKey(row.team))||(school[segmentId==='states'?'pastPiaa':'pastNationals']?.rows||[]).some(item=>item.source===row.source&&item.id===row.id);
     const records=[];
     const assigned=new Set();
     function record(school,prior,current,id,name){
+      const manual=identityOverrides.find(item=>item.schoolId===id&&prior.some(row=>binding(row)===item));
       const priorBest=deepest(prior);
       const latestDate=current.length?current.map(row=>events.get(row.eventId).date).sort().at(-1):null;
       const latest=deepest(current.filter(row=>events.get(row.eventId).date===latestDate));
-      const categories=current.map(row=>projected(row,school,segment));
+      const categories=current.length?current.map(row=>projected(row,school,segment,manual))
+        :manual?[projected({division:manual.division},school,segment,manual)]:[];
       const distinct=new Set(categories.map(cat=>JSON.stringify(cat)));
       const priorCategories=new Set(prior.map(row=>JSON.stringify(category(row.division))));
       const hadTarget=prior.some(row=>target(category(row.division),segment));
@@ -71,22 +80,26 @@
         const cat=category(row.division);
         return cat.size==='small'&&!cat.coed&&cat.level==='standard'&&cat.routine===segment.routine;
       });
-      if(!hadTarget&&!hasTarget&&!possibleCurrentSmall)return;
+      if(!manual&&!hadTarget&&!hasTarget&&!possibleCurrentSmall)return;
       if(segmentId==='states'&&school?.state!=='PA'&&!prior.length)return;
-      if(!hadTarget&&!hasTarget&&categories.length&&categories.every(cat=>cat.classification&&cat.classification!==segment.classification))return;
+      if(!manual&&!hadTarget&&!hasTarget&&categories.length&&categories.every(cat=>cat.classification&&cat.classification!==segment.classification))return;
       let group='Unconfirmed';
       const reasons=[];
       const historic=school?.[segmentId==='states'?'pastPiaa':'pastNationals'];
       const ambiguous=school&&schools.filter(other=>prior.some(row=>matches(other,row))).length>1;
-      if(!current.length)reasons.push('No current qualifying regional observation. Absence is not departure or nonparticipation.');
-      if(!school||school.identityStatus==='unresolved'||ambiguous)reasons.push('School identity is unresolved or shared; historical names cannot confirm this Varsity program.');
-      if(prior.length&&(!historic||historic.status==='possible'))reasons.push('Prior championship match is name-only/possible, not a confirmed program assignment.');
+      if(!current.length&&!manual)reasons.push('No current qualifying regional observation. Absence is not departure or nonparticipation.');
+      if(!manual&&(!school||school.identityStatus==='unresolved'||ambiguous))reasons.push('School identity is unresolved or shared; historical names cannot confirm this Varsity program.');
+      if(!manual&&prior.length&&(!historic||historic.status==='possible'))reasons.push('Prior championship match is name-only/possible, not a confirmed program assignment.');
       if(!prior.length)reasons.push(segmentId==='states'?'Prior Finals record not found; only the five 2026 Finals PDFs are covered.':'Prior corresponding championship category not found; not proof of nonparticipation.');
       if(distinct.size>1)reasons.push('Multiple regional sizes/categories or enrollment labels observed; no single category is assumed.');
       if(priorCategories.size>1)reasons.push('Multiple corresponding prior categories retained; comparison is not cherry-picked.');
-      if(current.length&&categories.some(cat=>!cat.classification))reasons.push(segmentId==='states'?'Supported PA identity and official current PIAA class are required.':'DI/DII eligibility is not established.');
+      if(categories.length&&categories.some(cat=>!cat.classification)&&!(manual&&hadTarget&&categories.every(cat=>cat.size!=='small'||cat.coed||cat.level!=='standard')))reasons.push(segmentId==='states'?'Supported PA identity and official current PIAA class are required.':'DI/DII eligibility is not established.');
       if(categories.some(cat=>cat.size==='unknown'))reasons.push('Current regional squad size is not stated as Small/Medium/Large/Super.');
-      if(segmentId==='states'&&school?.state!=='PA')reasons.push('Pennsylvania identity is not supported.');
+      if(segmentId==='states'&&school?.state!=='PA'&&!manual)reasons.push('Pennsylvania identity is not supported.');
+      const expected=manual?category(manual.division):null;
+      const manualConflict=!!manual&&categories.some(cat=>['size','coed','routine','level'].some(key=>cat[key]!==expected[key])
+        ||manual.classification&&cat.classification&&cat.classification!==manual.classification);
+      if(manualConflict)reasons.push('Current regional/category evidence conflicts with the user-confirmed planning override; review before ranking.');
       if(!reasons.length){
         group=hadTarget?(hasTarget?'Staying in Small':'Moving out of Small'):hasTarget?'Moving into Small':'Unconfirmed';
         if(group==='Unconfirmed')reasons.push('Not enough evidence for a target-category movement.');
@@ -106,7 +119,8 @@
       }
       records.push({id,name,school,group,reasons,prior:priorBest,priorHistory:prior,current:latest,currentHistory:current,
         hadTarget,hasTarget,change,changes,currentClasses:[...new Set(categories.map(cat=>cat.classification||'Unknown'))],
-        projection:segmentId==='states'?'Official current PIAA class + observed regional squad size; not a new States score.':'Regional category projected to Nationals by planning assumption; not verified registration.'});
+        ...manual?{manualOverride:manual,manualConflict,reasons:[manual.note,...!current.length?['No current regional observation; user-provided planning category retained. Participation remains unconfirmed.']:[],...reasons]}:{},
+        projection:manual?'User-confirmed historical/program binding and labeled planning category; regional observations and official school evidence remain unchanged.':segmentId==='states'?'Official current PIAA class + observed regional squad size; not a new States score.':'Regional category projected to Nationals by planning assumption; not verified registration.'});
     }
     schools.forEach(school=>{
       const prior=applicable.filter(row=>matches(school,row));
@@ -115,12 +129,12 @@
       record(school,prior,current,school.id,school.name);
     });
     const absent=new Map();
-    applicable.filter(row=>target(category(row.division),segment)&&!assigned.has(JSON.stringify([row.source,row.id]))).forEach(row=>{
+    applicable.filter(row=>(target(category(row.division),segment)||binding(row))&&!assigned.has(JSON.stringify([row.source,row.id]))).forEach(row=>{
       const key=nameKey(row.team);const rows=absent.get(key)||[];rows.push(row);absent.set(key,rows);
     });
-    absent.forEach((rows,key)=>record(null,rows,[],'prior:'+key,rows[0].team));
+    absent.forEach((rows,key)=>record(null,rows,[],binding(rows[0])?.schoolId||'prior:'+key,rows[0].team));
     if(segmentId==='traditional'){
-      overrides.forEach(manual=>{
+      overrides.filter(manual=>manual.kind!=='identity').forEach(manual=>{
         const linked=records.filter(item=>item.priorHistory.some(row=>row.id===manual.priorId&&row.source===manual.priorSource&&row.team===manual.team&&row.division===manual.priorDivision));
         if(!linked.length)return;
         const unique=rows=>[...new Map(rows.map(row=>[JSON.stringify([row.source,row.id]),row])).values()];
@@ -160,7 +174,7 @@
       rows.push(row);groups.set(name,rows);
     });
     function entry(record,baseline,incoming,finalRows,useRegional=true){
-      const eligible=useRegional&&record.school?record.currentHistory.filter(row=>target(projected(row,record.school,segments.traditional),segments.traditional)&&Number.isFinite(row.performance)):[];
+      const eligible=useRegional&&record.school?record.currentHistory.filter(row=>target(projected(row,record.school,segments.traditional,record.manualOverride),segments.traditional)&&Number.isFinite(row.performance)):[];
       const maximum=eligible.length?Math.max(...eligible.map(row=>row.performance)):null;
       const best=eligible.filter(row=>row.performance===maximum);
       const fallback=finalRows.filter(row=>depth(row.round)===3);
@@ -192,7 +206,7 @@
         candidatePrograms:matches.map(record=>record.school).filter(Boolean)
       };
       const item=entry(record,true,false,rows,record.group==='Staying in Small');
-      const currentCategories=record.currentHistory.map(row=>projected(row,record.school,segments.traditional));
+      const currentCategories=record.currentHistory.map(row=>projected(row,record.school,segments.traditional,record.manualOverride));
       const possibleDeparture=currentCategories.some(cat=>cat.size!=='small'||cat.coed||cat.level!=='standard'||cat.classification&&cat.classification!=='DI');
       const conflict=new Set(currentCategories.map(({classification,...cat})=>JSON.stringify(cat))).size>1
         ||new Set(currentCategories.map(cat=>cat.classification).filter(Boolean)).size>1;
@@ -200,7 +214,7 @@
         item.reasons=[...item.reasons,'Multiple Finals rows share this name; review rather than choosing a baseline score.'];
         review.push({...item,status:'Ambiguous Finals identity; not assigned a simulated rank'});
       }else if(record.group==='Moving out of Small'){
-        excluded.push({...item,excluded:true,status:record.manualOverride?'Manual override · user-reported Small Varsity Coed; excluded from the non-coed Traditional field':'Observed outside Traditional Small DI; excluded by the planning assumption',
+        excluded.push({...item,excluded:true,status:record.manualOverride?'Manual override · '+record.manualOverride.provenance+' '+record.manualOverride.division+'; excluded from the non-coed Traditional field':'Observed outside Traditional Small DI; excluded by the planning assumption',
           scoreNote:'Excluded from simulation; displayed Finals score is historical reference only.'});
       }else if(record.manualConflict){
         review.push({...item,status:'Manual override conflicts with possible regional evidence; not assigned a simulated rank',
@@ -215,7 +229,7 @@
           scoreNote:'Actual Finals score shown for reference. This unresolved possible departure can change the simulated field.'});
       }
     });
-    records.filter(record=>!handled.has(record.id)&&!record.hadTarget&&record.currentHistory.length).forEach(record=>{
+    records.filter(record=>!handled.has(record.id)&&!record.hadTarget&&(record.currentHistory.length||record.manualOverride?.kind==='identity')).forEach(record=>{
       const item=entry(record,false,record.group==='Moving into Small',record.priorHistory);
       if(item.incoming)(item.score===null?unranked:ranked).push(item);
       else review.push({...item,status:'Potential entrant needs identity, DI or prior-category review; not ranked'});

@@ -42,9 +42,10 @@ test('simulation shows full ranks, maximum/source precision, incoming color and 
   await expect(owasso.locator('.simulation-score')).toHaveText('94.10');
   await expect(owasso).toContainText('Finals reference · Event score');
   await page.locator('#outlook-search').fill('Oak Ridge');
-  await expect(page.locator('#simulation-ranked details')).toHaveCount(0);
-  await expect(page.locator('#simulation-review')).toContainText('School identity is unresolved');
-  await expect(page.locator('#simulation-review .simulation-rank')).toContainText('Not ranked');
+  await expect(page.locator('#simulation-ranked details')).toHaveCount(1);
+  await expect(page.locator('#simulation-ranked')).toContainText('Manual override · user-confirmed');
+  await expect(page.locator('#simulation-ranked .simulation-score')).toHaveText('79.80');
+  await expect(page.locator('#simulation-review details')).toHaveCount(0);
   await page.locator('#outlook-search').fill('');
   await expect(page.locator('#simulation-excluded details')).toHaveCount(simulation.excluded.length);
   await page.locator('[data-cv-home]').click();
