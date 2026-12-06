@@ -119,6 +119,70 @@
     absent.forEach((rows,key)=>record(null,rows,[],'prior:'+key,rows[0].team));
     return records.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
   }
-  const api={segments,category,depth,deepest,build};
+  function simulate(data,audit){
+    const records=build(data,audit,'traditional');
+    const finals=audit.nationals.filter(row=>depth(row.round)===3&&target(category(row.division),segments.traditional));
+    const groups=new Map(),handled=new Set();
+    const ranked=[],review=[],unranked=[],excluded=[];
+    const key=row=>JSON.stringify([row.source,row.id]);
+    const unique=rows=>[...new Map(rows.map(row=>[key(row),row])).values()];
+    finals.forEach(row=>{
+      const name=nameKey(row.team),rows=groups.get(name)||[];
+      rows.push(row);groups.set(name,rows);
+    });
+    function entry(record,baseline,incoming,finalRows){
+      const eligible=record.school?record.currentHistory.filter(row=>target(projected(row,record.school,segments.traditional),segments.traditional)&&Number.isFinite(row.performance)):[];
+      const maximum=eligible.length?Math.max(...eligible.map(row=>row.performance)):null;
+      const best=eligible.filter(row=>row.performance===maximum);
+      const fallback=finalRows.filter(row=>depth(row.round)===3);
+      const source=best.length?{kind:'regional',label:'Performance score',row:best[0],rows:best}
+        :fallback.length===1&&Number.isFinite(fallback[0].score)?{kind:'finals',label:fallback[0].scoreLabel,row:fallback[0],rows:fallback}:null;
+      return {...record,baseline,incoming,rank:null,tie:false,
+        score:source?(source.kind==='regional'?source.row.performance:source.row.score):null,scoreSource:source,
+        status:incoming?'Supported move into Small DI; projected, not registration'
+          :record.currentHistory.length?'Regional category projection; not verified registration'
+            :'Current participation/category unconfirmed; retained Finals baseline',
+        scoreNote:source?source.kind==='regional'?'Highest available relevant regional performance, not necessarily latest.'
+          :'Actual 2026 Nationals Finals fallback; its published score type is retained.'
+          :fallback.length>1?'Multiple published Finals scores; no fallback is chosen.'
+            :'No usable relevant regional performance or published 2026 Nationals Finals score; unranked.'};
+    }
+    groups.forEach((rows,name)=>{
+      const matches=records.filter(record=>record.priorHistory.some(row=>rows.some(final=>key(final)===key(row))));
+      matches.forEach(record=>handled.add(record.id));
+      const record=matches.length===1?matches[0]:{
+        id:'baseline:'+name,name:rows[0].team,school:null,group:'Unconfirmed',reasons:['Multiple possible Varsity programs; the Finals identity is not assigned.'],
+        prior:rows,priorHistory:unique([...rows,...matches.flatMap(record=>record.priorHistory)]),
+        current:matches.flatMap(record=>record.current),currentHistory:unique(matches.flatMap(record=>record.currentHistory)),
+        currentClasses:[...new Set(matches.flatMap(record=>record.currentClasses))],changes:[],
+        projection:'Regional category projected to Nationals by planning assumption; not verified registration.',
+        candidatePrograms:matches.map(record=>record.school).filter(Boolean)
+      };
+      const item=entry(record,true,false,rows);
+      if(rows.length>1){
+        item.reasons=[...item.reasons,'Multiple Finals rows share this name; review rather than choosing a baseline score.'];
+        review.push({...item,status:'Ambiguous Finals identity; not assigned a simulated rank'});
+      }else if(record.group==='Moving out of Small'){
+        excluded.push({...item,excluded:true,status:'Observed outside Traditional Small DI; excluded by the planning assumption',
+          scoreNote:'Excluded from simulation; displayed Finals score is historical reference only.'});
+      }else if(!record.currentHistory.length||record.group==='Staying in Small'){
+        (item.score===null?unranked:ranked).push(item);
+      }else{
+        review.push({...item,status:'Unconfirmed identity/category; not assigned a simulated rank'});
+      }
+    });
+    records.filter(record=>!handled.has(record.id)&&!record.hadTarget&&record.currentHistory.length).forEach(record=>{
+      const item=entry(record,false,record.group==='Moving into Small',record.priorHistory);
+      if(item.incoming)(item.score===null?unranked:ranked).push(item);
+      else review.push({...item,status:'Potential entrant needs identity, DI or prior-category review; not ranked'});
+    });
+    ranked.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+    ranked.forEach((item,index)=>{
+      item.rank=index&&item.score===ranked[index-1].score?ranked[index-1].rank:index+1;
+      item.tie=ranked.filter(other=>other.score===item.score).length>1;
+    });
+    return {baselineCount:finals.length,ranked,review,unranked,excluded};
+  }
+  const api={segments,category,depth,deepest,build,simulate};
   if(typeof module!=='undefined')module.exports=api;else root.CheerOutlook=api;
 })(globalThis);

@@ -1,0 +1,98 @@
+const {test,expect}=require('@playwright/test');
+const outlook=require('../scripts/outlook.js');
+const data=require('../data/scouting.json');
+const audit=require('../data/championships-2026.json');
+
+function fixture(priorDivision='Small Varsity D1',currentDivision='Small Varsity',performance=89){
+  const prior={id:'final',team:'Alpha High School',division:priorDivision,round:'Finals',score:87.6,scoreLabel:'Event score',source:'https://example.com/nationals'};
+  const school={id:'varsity:1',name:'Alpha High School',identityName:'Alpha High School',identityStatus:'directory',
+    uca:{division:'DI'},pastNationals:{status:'name-match',rows:[prior]}};
+  const row={id:'current',schoolId:school.id,eventId:'early',team:school.name,division:currentDivision,round:'Finals',
+    performance,raw:99,source:'https://example.com/regional'};
+  return {data:{schools:[school],rows:[row],events:[{id:'early',date:'2026-11-01'},{id:'late',date:'2026-12-01'}],
+    planning:{schools:[],rows:[]}},audit:{nationals:[prior]},school,row,prior};
+}
+const simulate=f=>outlook.simulate(f.data,f.audit);
+
+test('complete actual Small DI Finals baseline includes CV and preserves inputs',()=>{
+  const before=JSON.stringify({data,audit}),result=outlook.simulate(data,audit);
+  const finals=audit.nationals.filter(row=>row.division==='Small Varsity D1'&&outlook.depth(row.round)===3);
+  const baseline=[...result.ranked,...result.review,...result.unranked,...result.excluded].filter(row=>row.baseline);
+  expect(baseline).toHaveLength(finals.length);
+  for(const final of finals)expect(baseline.some(record=>record.priorHistory.some(row=>row.id===final.id&&row.source===final.source))).toBeTruthy();
+  expect(result.ranked.some(row=>row.id==='varsity:28567')).toBeTruthy();
+  expect(JSON.stringify({data,audit})).toBe(before);
+});
+test('highest relevant performance is selected, not latest, raw, another routine or coed score',()=>{
+  const f=fixture(undefined,undefined,89.1234);
+  f.data.rows.push({...f.row,id:'later',eventId:'late',performance:80,raw:100},
+    {...f.row,id:'game',division:'Small Varsity Game Day',performance:100});
+  const row=simulate(f).ranked[0];
+  expect(row.score).toBe(89.1234);
+  expect(row.scoreSource).toMatchObject({kind:'regional',label:'Performance score',row:{id:'current'}});
+  f.data.rows=[{...f.row,division:'Small Varsity Coed',performance:100}];
+  expect(simulate(f).ranked).toEqual([]);
+});
+test('absent regional data retains baseline Finals fallback with actual published type',()=>{
+  const f=fixture();f.data.rows=[];
+  const row=simulate(f).ranked[0];
+  expect(row).toMatchObject({baseline:true,score:87.6,scoreSource:{kind:'finals',label:'Event score'}});
+  expect(row.status).toContain('unconfirmed');
+  f.data.schools=[];
+  expect(simulate(f).ranked[0].score).toBe(87.6);
+  f.data.schools=[f.school];f.data.rows=[{...f.row,division:'Small Varsity Game Day',performance:100}];
+  expect(simulate(f).ranked[0].score).toBe(87.6);
+});
+test('actual supported departures excluded, while ambiguous identity and categories require review',()=>{
+  const departed=fixture(undefined,'Large Varsity');
+  expect(simulate(departed).excluded).toHaveLength(1);
+  expect(simulate(departed).ranked).toEqual([]);
+  const possible=fixture();possible.school.pastNationals.status='possible';
+  expect(simulate(possible).review).toHaveLength(1);
+  expect(simulate(possible).ranked).toEqual([]);
+  const unknown=fixture();unknown.school.uca.division=null;
+  expect(simulate(unknown).review).toHaveLength(1);
+  const conflict=fixture();conflict.data.rows.push({...conflict.row,id:'medium',division:'Medium Varsity'});
+  expect(simulate(conflict).review).toHaveLength(1);
+  const duplicate=fixture();
+  duplicate.data.schools.push({...duplicate.school,id:'varsity:2'});
+  duplicate.data.rows.push({...duplicate.row,id:'duplicate',schoolId:'varsity:2',division:'Small Varsity D1',performance:99});
+  const result=simulate(duplicate);
+  expect(result.review).toHaveLength(1);
+  expect(result.review[0].candidatePrograms).toHaveLength(2);
+  expect(result.review[0].scoreSource.kind).toBe('finals');
+  expect(result.ranked).toEqual([]);
+});
+test('supported incoming mover is marked; only real Finals can provide its fallback',()=>{
+  const f=fixture('Medium Varsity D1');
+  expect(simulate(f).ranked[0]).toMatchObject({baseline:false,incoming:true,score:89});
+  f.row.performance=null;f.prior.scoreLabel='Performance score';
+  expect(simulate(f).ranked[0]).toMatchObject({incoming:true,score:87.6,scoreSource:{kind:'finals',label:'Performance score'}});
+  f.prior.round='Semi-Finals';
+  expect(simulate(f).ranked).toEqual([]);
+  expect(simulate(f).unranked[0].score).toBeNull();
+  f.prior.round='Finals';f.prior.score=null;
+  expect(simulate(f).unranked[0].scoreSource).toBeNull();
+  f.row.performance=0;
+  expect(simulate(f).ranked[0].score).toBe(0);
+});
+test('DI, coed and Game Day cannot create a confirmed incoming Traditional Small DI entrant',()=>{
+  for(const division of ['Small Varsity Division II','Small Varsity Coed','Small Varsity Game Day']){
+    expect(simulate(fixture('Medium Varsity D1',division)).ranked).toEqual([]);
+  }
+  const unknown=fixture('Medium Varsity D1');unknown.school.uca.division=null;
+  expect(simulate(unknown).ranked).toEqual([]);
+  expect(simulate(unknown).review).toHaveLength(1);
+  const prior=fixture('Medium Varsity D1');prior.audit.nationals.push({...prior.prior,id:'other',division:'Large Varsity D1'});
+  expect(simulate(prior).ranked).toEqual([]);
+});
+test('ties use competition ranks without rounding or an invented numeric tie breaker',()=>{
+  const f=fixture();
+  for(const [id,score] of [['2',89],['3',88.9999]]){
+    const prior={...f.prior,id:'final'+id,team:'School '+id};
+    f.audit.nationals.push(prior);
+    f.data.schools.push({...f.school,id:'varsity:'+id,name:prior.team,identityName:prior.team,pastNationals:{status:'name-match',rows:[prior]}});
+    f.data.rows.push({...f.row,id:'current'+id,schoolId:'varsity:'+id,performance:score});
+  }
+  expect(simulate(f).ranked.map(row=>[row.score,row.rank,row.tie])).toEqual([[89,1,true],[89,1,true],[88.9999,3,false]]);
+});

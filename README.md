@@ -98,6 +98,30 @@ late first-listed events older than the cutoff need explicit `--backfill`.
 
 ### CV competition outlook
 
+The **Traditional Small DI simulation** mode starts with every published 2026
+Small Varsity D1 Traditional Finals entrant, adds supported moves from other prior
+Nationals divisions, and excludes supported current departures. Missing current
+observations are not departures: those finalists retain their actual Finals score
+with current participation/category explicitly unconfirmed. Possible identities,
+unknown DI evidence and conflicting categories appear in a separate review group,
+not as confirmed ranked entrants.
+
+The simulation selects the **highest relevant regional performance score**, not
+the latest or highest raw score. If unavailable it uses the actual published
+2026 Nationals **Finals** score and original score label; incoming schools may use
+their previous division's Finals score. No Finals record means no fabricated
+fallback. Missing scores are shown unranked; zero is valid. Equal unrounded values
+share competition ranks (1, 1, 3), with no numeric tie-breaker. Incoming entrants
+have both CV-red highlighting and a “Moved into Small DI” badge. Expanded entries
+show the selected source and complete category/round/evidence history.
+
+This is a hypothetical ordering across different rubrics/rounds, **not an official
+ranking, calibrated prediction, comparable score scale or registration claim**.
+Historical DI evidence supports the planning assumption, not certification.
+Search retains full-field ranks. The mode derives entirely from existing JSON
+and the fixed audit; it does not change the schema, weekly refresh, main results,
+Game Day or States scope.
+
 The separate **CV competition outlook** tab has Nationals Traditional Small DI,
 Nationals Game Day Small DI (non-coed), and PA States 3A Small fields. Each leads
 with Moving into Small, Staying in Small, Moving out of Small, and Unconfirmed.
