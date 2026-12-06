@@ -30,6 +30,51 @@ FORM: An operate-mode results workspace, pinned by the user's school-color brief
 .workspace.rail-collapsed{grid-template-columns:56px minmax(0,1fr)}.workspace.rail-collapsed .rail{padding:22px 8px}.workspace.rail-collapsed .rail-content,.workspace.rail-collapsed .rail-title h2,.workspace.rail-collapsed #event-count{display:none}.workspace.rail-collapsed .rail-title{justify-content:center}.workspace.rail-collapsed .rail-toggle svg{transform:rotate(180deg)}.workspace.rail-collapsed .rail-caption{display:block;writing-mode:vertical-rl;margin:0 auto;color:var(--muted);font-size:12px}
 body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32px));max-height:calc(100dvh - 40px);margin:auto;padding:0;overflow:hidden;color:var(--ink)}.school-details[open]{display:flex;flex-direction:column}.school-details::backdrop{background:rgb(20 22 26 / 55%)}.school-details .detail-heading{padding:18px;border-bottom:1px solid var(--line);flex-shrink:0}.detail-content{padding:0 18px 18px;overflow-y:auto;min-height:0;overscroll-behavior-y:contain}
 @media(max-width:760px){.rail-toggle{display:none}}
+.mobile-results-controls,.mobile-result-list{display:none}
+@media(max-width:760px){
+  .mobile-results-controls{display:grid;gap:12px;padding:14px 12px;border-bottom:1px solid var(--line)}
+  .mobile-sort-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.7fr);gap:10px;align-items:end}
+  .mobile-results-controls select,.mobile-results-controls button{min-height:44px;font-size:14px}
+  .mobile-sort-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+  .mobile-sort-shortcuts button{font-size:12px;padding:8px}
+  .mobile-view-toggle{display:flex;gap:8px;align-items:center}
+  .mobile-view-toggle span{margin-right:auto;font-weight:650}
+  .mobile-view-toggle button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+  .mobile-ranking-note{margin:0;color:var(--muted);font-size:12px}
+  #regional-panel[data-mobile-view=list]>.column-head,#regional-panel[data-mobile-view=list] #results-table{display:none}
+  #regional-panel[data-mobile-view=list] .mobile-result-list{display:block}
+  #regional-panel[data-mobile-view=list]~.footer-note{margin-top:14px}
+  .mobile-entry{border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .mobile-entry:last-child{border-bottom:0}
+  .mobile-entry.cv-entry{background:var(--tint)}
+  .mobile-entry summary{cursor:pointer;list-style:none;padding:16px 12px;display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:10px;align-items:start;min-height:44px}
+  .mobile-entry summary::-webkit-details-marker{display:none}
+  .mobile-entry-school{font-size:16px;font-weight:700;line-height:1.4}
+  .mobile-entry-context{display:block;color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}
+  .mobile-entry-division{display:block;font-size:13px;margin-top:7px}
+  .mobile-entry-round{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .mobile-entry-score{text-align:right;font-variant-numeric:tabular-nums}
+  .mobile-entry-score strong{display:block;font-size:20px;line-height:1.3}
+  .mobile-entry-score span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+  .mobile-entry-place{display:block;font-size:13px;margin-top:12px}
+  .mobile-entry-disclosure{display:block;font-size:12px;color:var(--red-dark);margin-top:12px;font-weight:650}
+  .mobile-entry[open] .mobile-entry-disclosure .expand-label,.mobile-entry:not([open]) .mobile-entry-disclosure .collapse-label{display:none}
+  .mobile-entry-extra{padding:0 12px 16px}
+  .mobile-score-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .mobile-score-details dt{font-size:12px;color:var(--muted)}
+  .mobile-score-details dd{font-size:16px;font-weight:650;margin:2px 0 0}
+  .mobile-school-evidence{border-top:1px solid var(--line);padding-top:12px}
+  .mobile-school-evidence p{font-size:13px;margin:8px 0}
+  .mobile-school-evidence .sub{font-size:12px}
+  .mobile-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .mobile-entry-actions button,.mobile-entry-actions a{display:inline-flex;align-items:center;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:white;font-size:13px}
+  .mobile-entry-actions .past-link{font-weight:600;color:var(--red-dark)}
+  .mobile-entry-extra a{overflow-wrap:anywhere}
+  #regional-panel .pager button{min-height:44px}
+  #regional-panel[data-mobile-view=list] .pager{flex-wrap:wrap}
+  .scroll-hint.mobile-list-hint{display:none}
+}
+@media print{.mobile-results-controls,.mobile-result-list{display:none!important}#regional-panel #results-table{display:table}}
 .multi-trigger{min-height:40px;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font-weight:400}.multi-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.division-popover{position:fixed;inset:auto;margin:0;width:360px;max-width:calc(100vw - 24px);max-height:min(440px,calc(100dvh - 24px));overflow-y:auto;background:white;color:var(--ink);border:1px solid #c8cbd1;border-radius:7px;box-shadow:0 8px 28px #0002;padding:0;z-index:30}.division-popover::backdrop{background:transparent}.multi-toolbar{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}.multi-toolbar strong{font-size:14px}.multi-toolbar div{display:flex;gap:10px}.multi-options{padding:8px}.multi-options label{display:flex;gap:9px;align-items:center;padding:8px;border-radius:4px;font-size:13px;cursor:pointer;line-height:1.4}.multi-options label:hover{background:var(--ground)}.multi-options input{min-height:0;flex-shrink:0;accent-color:var(--red);width:16px;height:16px}.multi-options label:has(input:checked){background:var(--tint)}.multi-bottom{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:white;position:sticky;bottom:0}.multi-bottom button{font-size:12px}.multi-caption{margin:0;color:var(--muted);font-size:11px}.result-panel .scroll-table:last-child{border-radius:0 0 7px 7px}
 @media print{.column-head,.division-popover{display:none!important}.body-head,.body-head tr,.body-head th{height:auto!important;padding:8px!important;line-height:normal}.body-head .sr-only{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
 @media print{.masthead{background:white;color:black}.brand-note,.snapshot{color:black}.rail,.filters,.filter-bottom,.tabs,.quick-actions,.pin,.pager,.compare-pick,.team-chips,.toast{display:none!important}.workspace{display:block}.content{padding:15px}.scroll-table{max-height:none;overflow:visible}.team-cell{position:static}.result-panel{border:0}thead th{position:static}.view[hidden]{display:none!important}a{color:black}}
@@ -98,8 +143,24 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
       <p id="past-sources" class="past-sources"></p>
       </div>
     </dialog>
-    <div class="result-panel">
+    <div class="result-panel" id="regional-panel" data-mobile-view="list">
       <div class="table-tools"><div><h2 id="results-title">The regional field</h2><p id="result-count" role="status" aria-live="polite"></p></div><button id="clear-event" class="hidden" type="button">Show all events</button></div>
+      <div class="mobile-results-controls" aria-label="Mobile results controls">
+        <div class="mobile-sort-fields">
+          <div class="field"><label for="mobile-sort">Sort by</label><select id="mobile-sort"></select></div>
+          <button id="mobile-sort-direction" type="button" aria-label="Change sort direction">Newest first</button>
+        </div>
+        <div class="mobile-sort-shortcuts" role="group" aria-label="Quick sort">
+          <button type="button" data-quick-sort="score">Highest score</button>
+          <button type="button" data-quick-sort="deductions">Lowest deductions</button>
+          <button type="button" data-quick-sort="team">School A-Z</button>
+        </div>
+        <div class="mobile-view-toggle" role="group" aria-label="Results display">
+          <span>Results view</span><button type="button" data-results-display="list" aria-pressed="true" aria-controls="mobile-result-list">List</button><button type="button" data-results-display="table" aria-pressed="false" aria-controls="results-scroll">Table</button>
+        </div>
+        <p class="mobile-ranking-note">Place belongs to the listed competition, division and round. Scores across competitions are not a unified ranking.</p>
+      </div>
+      <div id="mobile-result-list" class="mobile-result-list" aria-label="Compact competition results"></div>
       <div class="scroll-table" id="results-scroll"><table id="results-table" aria-label="Small Varsity competition standings">
         <thead><tr><th class="team-cell" scope="col"><button type="button" data-sort="team">School / city ↕</button></th><th class="event-cell" scope="col"><button type="button" data-sort="date">Competition / date ↓</button></th><th class="division-cell" scope="col"><button type="button" data-sort="division">Division / round ↕</button></th><th class="place" scope="col"><button type="button" data-sort="rank">Place ↕</button></th><th class="num" scope="col"><button type="button" data-sort="raw">Raw ↕</button></th><th class="num" scope="col"><button type="button" data-sort="deductions">Ded. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="performance">Perf. ↕</button></th><th class="num" scope="col"><button type="button" data-sort="score">Event score ↕</button></th><th class="source-cell" scope="col">Source</th><th class="designation-cell" scope="col"><button type="button" data-sort="uca">UCA school size ↕</button></th><th class="designation-cell" scope="col"><button type="button" data-sort="piaa">PIAA school class ↕</button></th></tr></thead><tbody id="result-body"></tbody>
       </table><div id="results-empty" class="empty hidden"><h3>No results match these filters.</h3><p>Try another team or month, or clear your filters.</p><button type="button" id="empty-reset">Show all results</button></div></div>
@@ -169,7 +230,14 @@ const schoolLabel=s=>`${s.name} · ${locationText(s)}${schoolNameCounts.get(s.na
 const teams=DATA.schools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).localeCompare(schoolLabel(schoolMap.get(b))));
 const divisions=[...new Set(DATA.rows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
 const rounds=[...new Set(DATA.rows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
-const state={event:'',month:'',sort:'date',direction:-1,page:0,view:'results',divisions:[...divisions],detail:null};
+const state={event:'',month:'',sort:'date',direction:-1,page:0,view:'results',divisions:[...divisions],detail:null,mobileDisplay:'list',expanded:new Set()};
+const sortOptions={score:'Event score',deductions:'Deductions',rank:'Place',team:'School',date:'Competition date',division:'Division',raw:'Raw score',performance:'Performance score',uca:'UCA school size',piaa:'PIAA school class'};
+const defaultDirection=key=>['raw','performance','score','date'].includes(key)?-1:1;
+function directionLabel(){
+  if(state.sort==='date')return state.direction===1?'Oldest first':'Newest first';
+  if(['team','division','uca','piaa'].includes(state.sort))return state.direction===1?'A-Z':'Z-A';
+  return state.direction===1?'Lowest first':'Highest first';
+}
 const rangeLabel=DATA.resultsRange.startDate.slice(0,4)+'–'+DATA.resultsRange.endDate.slice(0,4);
 const scheduleStatus=status=>({'scheduled':'Scheduled / upcoming','awaiting-results':'Awaiting published results','collected':'Results collected','no-matching-divisions':'No qualifying published divisions','no-longer-listed':'No longer in source schedule — verify'})[status];
 const PAGE_SIZE=100;
@@ -184,6 +252,9 @@ let toastTimer;
 function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4500)}
 function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.appendChild(o)}
 function sourceLink(url,label){return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`}
+function championshipLinks(s){
+  return `${s.pastPiaa?`<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="piaa">2026 States${s.state!=='PA'?'?':''}</button>`:''}<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="nationals">2026 Nationals${s.pastNationals.status==='possible'?'?':''}</button>`;
+}
 function ucaCell(s){
   const u=s.uca,enrollment=s.enrollment;
   const basis={regional:'regional label',estimate:'estimate',conflict:'conflicting labels',unknown:'not established'}[u.basis];
@@ -289,6 +360,11 @@ function prepareTableHead(table){
   syncTableHead(table);
 }
 function scrollToTable(table){
+  if(table===$('results-table')&&window.matchMedia('(max-width:760px)').matches&&state.mobileDisplay==='list'){
+    const top=window.scrollY+$('mobile-result-list').getBoundingClientRect().top;
+    if(window.scrollY>top)window.scrollTo({top});
+    return;
+  }
   const entry=tableHeads.get(table);
   if(!entry)return;
   const top=window.scrollY+entry.scroller.getBoundingClientRect().top-entry.head.offsetHeight;
@@ -346,6 +422,39 @@ function compareRows(a,b){
   return c*state.direction||eventMap.get(a.eventId).name.localeCompare(eventMap.get(b.eventId).name)||a.division.localeCompare(b.division)||(Number.parseFloat(a.rank)||999)-(Number.parseFloat(b.rank)||999)||a.team.localeCompare(b.team)||a.schoolId.localeCompare(b.schoolId);
 }
 function filtered(){return DATA.rows.filter(matches).sort(compareRows)}
+function renderMobileEntries(rows){
+  $('mobile-result-list').innerHTML=rows.map((row,index)=>{
+    const e=eventMap.get(row.eventId),s=schoolMap.get(row.schoolId);
+    return `<details class="mobile-entry${cv(row.team)?' cv-entry':''}" data-entry="${esc(row.id)}"${state.expanded.has(row.id)?' open':''}>
+      <summary aria-expanded="${state.expanded.has(row.id)}" aria-controls="mobile-entry-${index}">
+        <span><span class="mobile-entry-school">${esc(row.team)}${cv(row.team)?' <span class="badge cv">CV</span>':''}</span><span class="mobile-entry-context">${esc(shortEvent(e.name))}<br>${day(e.date)}${e.endDate!==e.date?'–'+day(e.endDate):''} · ${esc(e.date.slice(0,4))}</span><span class="mobile-entry-division">${esc(row.division)}</span><span class="mobile-entry-round">${esc(row.round)}</span><span class="mobile-entry-disclosure"><span class="expand-label">More scores &amp; school details +</span><span class="collapse-label">Hide details −</span></span></span>
+        <span class="mobile-entry-score"><strong>${score(row.score)}</strong><span>Event score</span><b class="mobile-entry-place">Place ${esc(row.rank??'—')}</b></span>
+      </summary>
+      <div class="mobile-entry-extra" id="mobile-entry-${index}">
+        <dl class="mobile-score-details"><div><dt>Raw score</dt><dd>${score(row.raw)}</dd></div><div><dt>Deductions</dt><dd>${score(row.deductions)}</dd></div><div><dt>Performance score</dt><dd>${score(row.performance)}</dd></div><div><dt>Event score</dt><dd>${score(row.score)}</dd></div></dl>
+        <div class="mobile-school-evidence"><p>${esc(e.location||'Competition location not supplied')}${row.teamDetail?' · '+esc(row.teamDetail):''}</p><p><strong>${esc(locationText(s))}</strong> · Varsity #${esc(s.varsityId)}${s.identityStatus==='unresolved'?' · Identity unresolved':''}</p><p><strong>UCA school size:</strong> ${ucaCell(s)}</p><p><strong>PIAA school class:</strong> ${piaaCell(s)}</p><p>School-size evidence is not current registration or championship participation confirmation.</p></div>
+        <div class="mobile-entry-actions"><button type="button" data-school="${esc(s.id)}">School evidence</button>${championshipLinks(s)}${sourceLink(row.source,'Official results ↗')}${row.replay?sourceLink(row.replay,'Replay ↗'):''}</div>
+      </div></details>`;
+  }).join('');
+  $('mobile-result-list').querySelectorAll('details').forEach(entry=>entry.addEventListener('toggle',()=>{
+    entry.querySelector('summary').setAttribute('aria-expanded',String(entry.open));
+    if(entry.open)state.expanded.add(entry.dataset.entry);else state.expanded.delete(entry.dataset.entry);
+  }));
+}
+function syncResultsDisplay(){
+  $('regional-panel').dataset.mobileView=state.mobileDisplay;
+  document.querySelectorAll('[data-results-display]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.resultsDisplay===state.mobileDisplay)));
+  $('mobile-sort').value=state.sort;
+  $('mobile-sort-direction').textContent=directionLabel();
+  $('mobile-sort-direction').setAttribute('aria-label',`${sortOptions[state.sort]}: ${directionLabel()}. Change sort direction`);
+  $('mobile-sort-direction').title=state.direction===1?'Switch to descending order':'Switch to ascending order';
+  $('mobile-sort-direction').dataset.direction=state.direction===1?'ascending':'descending';
+  $('view-results').querySelector('.scroll-hint').classList.toggle('mobile-list-hint',state.mobileDisplay==='list');
+  requestAnimationFrame(()=>syncTableHead($('results-table')));
+}
+function sortResults(key,direction){
+  state.sort=key;state.direction=direction;changeFilter();
+}
 function renderResults(){
   const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));state.page=Math.min(state.page,pages-1);
   const start=state.page*PAGE_SIZE,visible=rows.slice(start,start+PAGE_SIZE);
@@ -357,9 +466,10 @@ function renderResults(){
   $('prev-page').disabled=state.page===0;$('next-page').disabled=state.page>=pages-1;
   $('result-body').innerHTML=visible.map(row=>{
     const e=eventMap.get(row.eventId),s=schoolMap.get(row.schoolId);
-    const pastLinks=`${s.pastPiaa?`<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="piaa">2026 States${s.state!=='PA'?'?':''}</button>`:''}<button class="past-link" type="button" data-school="${esc(s.id)}" data-past="nationals">2026 Nationals${s.pastNationals.status==='possible'?'?':''}</button>`;
+    const pastLinks=championshipLinks(s);
     return `<tr class="${cv(row.team)?'cv-row':''}"><td class="team-cell"><button class="team-name" type="button" data-school="${esc(s.id)}" title="Open this school's enrollment and identity evidence">${esc(row.team)}</button>${cv(row.team)?'<span class="badge cv">CV</span>':''}<span class="school-location" title="${esc(s.cityType)}">${s.city?sourceLink(s.piaa.schoolSource||s.identitySource,esc(locationText(s))+' ↗'):'City unresolved'}${schoolNameCounts.get(s.name)>1?' · Varsity #'+esc(s.varsityId):''}</span><span class="sub">${esc(row.teamDetail)}</span><div class="past-links">${pastLinks}</div></td><td class="event-cell">${esc(shortEvent(e.name))}<span class="sub">${day(e.date)}${e.endDate!==e.date?'–'+day(e.endDate):''}${e.location?' · '+esc(e.location):''}</span></td><td class="division-cell">${esc(row.division)}<span class="sub">${esc(row.round)}</span></td><td class="place">${esc(row.rank??'—')}</td><td class="num">${score(row.raw)}</td><td class="num">${score(row.deductions)}</td><td class="num">${score(row.performance)}</td><td class="num score">${score(row.score)}</td><td class="source-cell">${sourceLink(row.source,'Results ↗')}${row.replay?'<span class="sub">'+sourceLink(row.replay,'Replay ↗')+'</span>':''}</td><td class="designation-cell">${ucaCell(s)}</td><td class="designation-cell">${piaaCell(s)}</td></tr>`;
   }).join('');
+  renderMobileEntries(visible);
   const event=state.event&&eventMap.get(state.event);
   const notices=[];
   if(state.month==='12')notices.push(coverageMessage);
@@ -371,6 +481,7 @@ function renderResults(){
   $('results-table').querySelectorAll('[data-sort-key]').forEach(cell=>cell.setAttribute('aria-sort',cell.dataset.sortKey===state.sort?(state.direction===1?'ascending':'descending'):'none'));
   $('event-select').value=state.event;
   document.querySelectorAll('.event-button').forEach(button=>button.classList.toggle('active',(button.dataset.event??'')===state.event));
+  syncResultsDisplay();
 }
 function changeFilter(){state.page=0;closeSchoolDetails();renderResults()}
 function selectEvent(id){
@@ -405,6 +516,7 @@ function csvDownload(rows,name){
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(`Exported ${rows.length} entries.`);
 }
 const refreshResultsDivisions=setupDivisions('division','divisions',changeFilter);
+Object.entries(sortOptions).forEach(([key,label])=>option($('mobile-sort'),key,label));
 rounds.forEach(name=>option($('round'),name,name));
 [...new Set(DATA.schools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
 DATA.events.forEach(e=>option($('event-select'),e.id,shortEvent(e.name)));
@@ -448,7 +560,12 @@ document.querySelectorAll('[data-month]').forEach(button=>button.addEventListene
 $('event-list').addEventListener('click',event=>{const button=event.target.closest('[data-event]');if(button)selectEvent(button.dataset.event)});
 $('all-events').addEventListener('click',()=>selectEvent(''));$('clear-event').addEventListener('click',()=>selectEvent(''));
 $('reset').addEventListener('click',resetFilters);$('empty-reset').addEventListener('click',resetFilters);
-document.addEventListener('click',event=>{const button=event.target.closest('[data-sort]');if(!button)return;const key=button.dataset.sort;if(state.sort===key)state.direction*=-1;else{state.sort=key;state.direction=['raw','performance','score','date'].includes(key)?-1:1}changeFilter();scrollToTable($('results-table'))});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-sort]');if(!button)return;const key=button.dataset.sort;sortResults(key,state.sort===key?-state.direction:defaultDirection(key));scrollToTable($('results-table'))});
+$('mobile-sort').addEventListener('change',event=>sortResults(event.target.value,defaultDirection(event.target.value)));
+$('mobile-sort-direction').addEventListener('click',()=>sortResults(state.sort,-state.direction));
+document.querySelectorAll('[data-quick-sort]').forEach(button=>button.addEventListener('click',()=>sortResults(button.dataset.quickSort,defaultDirection(button.dataset.quickSort))));
+document.querySelectorAll('[data-results-display]').forEach(button=>button.addEventListener('click',()=>{state.mobileDisplay=button.dataset.resultsDisplay;syncResultsDisplay()}));
+$('mobile-result-list').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
 $('result-body').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
 $('close-school-details').addEventListener('click',closeSchoolDetails);
 $('school-details').addEventListener('cancel',event=>{

@@ -165,6 +165,15 @@ are included in the Pages artifact.
 
 ## Browser checks
 
+On screens up to 760px, results default to a compact **List**. Use **Sort by**
+and the separate direction button, or **Highest score / Lowest deductions /
+School A-Z** shortcuts. Every desktop sort key is reachable here. Tap an entry
+to expand its other published scores, source links, school-size evidence and
+2026 championship links. **Table** retains horizontal scrolling/sticky headers;
+switching views or resizing preserves sorting, filters and pagination. Desktop
+keeps the original results table. Scores remain event/division/round-specific,
+not a unified cross-event ranking.
+
 ```sh
 npm ci
 npx playwright install chromium

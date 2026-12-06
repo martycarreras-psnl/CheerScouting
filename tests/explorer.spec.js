@@ -226,6 +226,7 @@ test('native championship dialog retains records, backdrop/Escape and exact row 
 test('mobile popup has one vertical scroll area, fixed close and aligned sticky headers', async ({page}) => {
   await page.setViewportSize({width: 390, height: 700});
   await ready(page);
+  await page.locator('[data-results-display="table"]').click();
   await cv(page);
   await expect(page.locator('#toggle-events')).toBeHidden();
   await expect(page.locator('#event-select')).toBeVisible();
@@ -263,6 +264,7 @@ test('mobile popup has one vertical scroll area, fixed close and aligned sticky 
 test('mobile regional table scrolls with the page and synchronizes sticky header', async ({page}) => {
   await page.setViewportSize({width: 390, height: 700});
   await ready(page);
+  await page.locator('[data-results-display="table"]').click();
   await page.locator('#results-scroll').evaluate(e => {
     e.scrollLeft = 400;
     window.scrollTo(0, window.scrollY + e.getBoundingClientRect().top + 100);
