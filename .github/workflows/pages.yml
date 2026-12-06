@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p _site/data _site/scripts
           cp index.html _site/
-          cp scripts/model.js scripts/outlook.js _site/scripts/
+          cp scripts/model.js scripts/outlook-overrides.js scripts/outlook.js _site/scripts/
           cp data/scouting.json data/scouting.schema.json data/championships-2026.json _site/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

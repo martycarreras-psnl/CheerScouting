@@ -30,12 +30,12 @@ test('outlook segments, movement groups, CV scores, round/source disclosure and 
   await expect(page.locator('#school-details')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
-  await page.locator('[data-outlook-segment=gameday]').click();
+  await page.getByLabel('Choose an outlook view').selectOption('gameday');
   await expect(page.locator('#outlook-reference')).toContainText(reference('gameday').group);
   await expect(page.locator('#outlook-reference')).toContainText('Super Varsity D1 Game Day');
   await expect(page.locator('#outlook-reference')).toContainText('Performance score 83.00');
   await expect(page.locator('#outlook-reference')).toContainText(`Regional performance ${published(reference('gameday').current[0].performance)}`);
-  await page.locator('[data-outlook-segment=states]').click();
+  await page.getByLabel('Choose an outlook view').selectOption('states');
   await expect(page.locator('#outlook-reference')).toContainText('3A Small');
   await expect(page.locator('#outlook-reference')).toContainText('Total 90.00');
   await page.locator('#outlook-search').fill('NoSuchSchoolZZZ');
@@ -53,9 +53,7 @@ test('mobile outlook stays readable without document or nested vertical-list ove
   await page.locator('#outlook-reference summary').click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
   expect(await page.locator('#outlook-content').evaluate(element=>getComputedStyle(element).overflowY)).toBe('visible');
-  for(const button of await page.locator('[data-outlook-segment]').all()){
-    expect(await button.evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
-  }
+  expect(await page.getByLabel('Choose an outlook view').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await page.locator('#outlook-search').fill('Oak Ridge');
   const oak=page.locator('#outlook-content [data-outlook-school="varsity:76812"]');
   await expect(oak).toContainText('Unconfirmed');

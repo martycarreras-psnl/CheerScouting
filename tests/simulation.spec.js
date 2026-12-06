@@ -9,7 +9,7 @@ async function open(page){
   await page.goto('/');
   await expect(page.locator('#data-status')).toBeHidden();
   await page.locator('#tab-outlook').click();
-  await page.locator('[data-outlook-mode=simulation]').click();
+  await page.getByLabel('Choose an outlook view').selectOption('simulation');
 }
 test('simulation shows full ranks, maximum/source precision, incoming color and labels, review and departures',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
@@ -35,23 +35,25 @@ test('simulation shows full ranks, maximum/source precision, incoming color and 
   await expect(mover.locator('.incoming-badge')).toHaveText('Moved into Small DI');
   expect(await mover.evaluate(element=>getComputedStyle(element).backgroundColor)).not.toBe('rgb(255, 255, 255)');
   await page.locator('#outlook-search').fill('Owasso');
-  const owasso=page.locator('#simulation-ranked details');
+  await expect(page.locator('#simulation-ranked details')).toHaveCount(0);
+  const owasso=page.locator('#simulation-excluded details');
   await expect(owasso).toHaveCount(1);
-  await expect(owasso).toContainText('Current participation/category unconfirmed');
+  await expect(owasso).toContainText('Manual override · user-reported');
+  await expect(owasso).toContainText('Small Varsity Coed');
   await expect(owasso.locator('.simulation-score')).toHaveText('94.10');
-  await expect(owasso).toContainText('Finals fallback · Event score');
+  await expect(owasso).toContainText('Finals reference · Event score');
   await page.locator('#outlook-search').fill('Oak Ridge');
   await expect(page.locator('#simulation-ranked details')).toHaveCount(0);
   await expect(page.locator('#simulation-review')).toContainText('School identity is unresolved');
   await expect(page.locator('#simulation-review .simulation-rank')).toContainText('Not ranked');
   await page.locator('#outlook-search').fill('');
   await expect(page.locator('#simulation-excluded details')).toHaveCount(simulation.excluded.length);
-  await page.locator('[data-outlook-segment=gameday]').click();
+  await page.getByLabel('Choose an outlook view').selectOption('gameday');
   await expect(page.locator('#simulation-warning')).toBeHidden();
-  await expect(page.locator('[data-outlook-mode=movement]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByLabel('Choose an outlook view')).toHaveValue('gameday');
   await expect(page.locator('#outlook-reference')).toContainText('Super Varsity D1 Game Day');
-  await page.locator('[data-outlook-mode=simulation]').click();
-  await expect(page.locator('[data-outlook-segment=traditional]')).toHaveAttribute('aria-pressed','true');
+  await page.getByLabel('Choose an outlook view').selectOption('simulation');
+  await expect(page.locator('#outlook-context')).toHaveText('Nationals Traditional · Small DI · placement simulation');
   expect(errors).toEqual([]);
 });
 test('mobile simulation uses touch controls, readable disclosures and retains main results scope',async({page})=>{
@@ -60,15 +62,28 @@ test('mobile simulation uses touch controls, readable disclosures and retains ma
   await page.locator('#simulation-ranked details').first().locator('summary').click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   expect(await page.locator('#outlook-content').evaluate(element=>getComputedStyle(element).overflowY)).toBe('visible');
-  for(const control of await page.locator('[data-outlook-mode]').all()){
-    expect(await control.evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
-  }
+  expect(await page.getByLabel('Choose an outlook view').evaluate(element=>element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await page.locator('#outlook-search').fill('NoSuchSchoolZZ');
   await expect(page.locator('#outlook-content details')).toHaveCount(0);
   await expect(page.locator('#outlook-reference')).toContainText('CV:');
   await page.locator('#tab-results').click();
   await expect(page.locator('#mobile-result-list')).toBeVisible();
   await expect(page.locator('#totals')).toContainText(`${data.rows.length} entries`);
+});
+test('all baseline finalists without departure/conflict contribute Finals fallback in rendered standings',async({page})=>{
+  await open(page);
+  for(const record of simulation.ranked.filter(record=>record.baseline&&record.scoreSource.kind==='finals')){
+    const entry=page.locator(`#simulation-ranked [data-simulation-school="${record.id}"]`);
+    await expect(entry.locator('.simulation-score')).toHaveText(published(record.score));
+    await expect(entry).toContainText(`Finals fallback · ${record.scoreSource.label}`);
+    await expect(entry).toContainText('unconfirmed');
+    await entry.locator('summary').click();
+    await expect(entry.locator('a').first()).toHaveAttribute('href',record.scoreSource.row.source);
+  }
+  await expect(page.locator('#outlook-coverage')).toContainText('Missing or uncertain current identity alone does not block a Finals baseline score');
+  for(const record of simulation.review.filter(record=>record.baseline)){
+    await expect(page.locator(`#simulation-review [data-simulation-school="${record.id}"]`)).toContainText('Possible departure');
+  }
 });
 test('simulation keeps published precision in both ranking and source disclosure',async({page})=>{
   const replacement=structuredClone(data);

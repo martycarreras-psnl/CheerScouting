@@ -20,6 +20,19 @@ test('complete actual Small DI Finals baseline includes CV and preserves inputs'
   const baseline=[...result.ranked,...result.review,...result.unranked,...result.excluded].filter(row=>row.baseline);
   expect(baseline).toHaveLength(finals.length);
   for(const final of finals)expect(baseline.some(record=>record.priorHistory.some(row=>row.id===final.id&&row.source===final.source))).toBeTruthy();
+  for(const record of baseline){
+    if(record.currentHistory.length===0&&!record.manualOverride)expect(result.ranked).toContain(record);
+    if(result.ranked.includes(record)&&record.scoreSource.kind==='finals'){
+      const final=finals.find(row=>record.priorHistory.some(prior=>prior.source===row.source&&prior.id===row.id));
+      expect(record.score).toBe(final.score);
+      expect(record.scoreSource.row).toBe(final);
+      expect(record.scoreSource.label).toBe(final.scoreLabel);
+    }
+    if(result.review.includes(record))expect(record.status).toContain('Possible departure');
+  }
+  for(const name of ['Bartram Trail High School','Jefferson High School','Springfield High School','Oak Grove High School']){
+    expect(result.ranked.find(record=>record.name===name).scoreSource.kind).toBe('finals');
+  }
   expect(result.ranked.some(row=>row.id==='varsity:28567')).toBeTruthy();
   expect(JSON.stringify({data,audit})).toBe(before);
 });
@@ -48,20 +61,26 @@ test('actual supported departures excluded, while ambiguous identity and categor
   expect(simulate(departed).excluded).toHaveLength(1);
   expect(simulate(departed).ranked).toEqual([]);
   const possible=fixture();possible.school.pastNationals.status='possible';
-  expect(simulate(possible).review).toHaveLength(1);
-  expect(simulate(possible).ranked).toEqual([]);
+  expect(simulate(possible).ranked[0]).toMatchObject({score:87.6,scoreSource:{kind:'finals'}});
+  expect(simulate(possible).ranked[0].status).toContain('unconfirmed');
   const unknown=fixture();unknown.school.uca.division=null;
-  expect(simulate(unknown).review).toHaveLength(1);
+  expect(simulate(unknown).ranked[0]).toMatchObject({score:87.6,scoreSource:{kind:'finals'}});
+  const possibleDeparture=fixture(undefined,'Large Varsity');possibleDeparture.school.pastNationals.status='possible';
+  expect(simulate(possibleDeparture).review[0].status).toContain('Possible departure');
+  expect(simulate(possibleDeparture).ranked).toEqual([]);
   const conflict=fixture();conflict.data.rows.push({...conflict.row,id:'medium',division:'Medium Varsity'});
   expect(simulate(conflict).review).toHaveLength(1);
   const duplicate=fixture();
   duplicate.data.schools.push({...duplicate.school,id:'varsity:2'});
   duplicate.data.rows.push({...duplicate.row,id:'duplicate',schoolId:'varsity:2',division:'Small Varsity D1',performance:99});
   const result=simulate(duplicate);
-  expect(result.review).toHaveLength(1);
-  expect(result.review[0].candidatePrograms).toHaveLength(2);
-  expect(result.review[0].scoreSource.kind).toBe('finals');
-  expect(result.ranked).toEqual([]);
+  expect(result.ranked).toHaveLength(1);
+  expect(result.ranked[0].candidatePrograms).toHaveLength(2);
+  expect(result.ranked[0].scoreSource.kind).toBe('finals');
+  expect(result.ranked[0].score).toBe(87.6);
+  duplicate.data.rows[1].division='Large Varsity';
+  expect(simulate(duplicate).ranked).toEqual([]);
+  expect(simulate(duplicate).review).toHaveLength(1);
 });
 test('supported incoming mover is marked; only real Finals can provide its fallback',()=>{
   const f=fixture('Medium Varsity D1');

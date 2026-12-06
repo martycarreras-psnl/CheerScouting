@@ -98,13 +98,35 @@ late first-listed events older than the cutoff need explicit `--backfill`.
 
 ### CV competition outlook
 
-The **Traditional Small DI simulation** mode starts with every published 2026
+The outlook uses one **Choose an outlook view** selector: Traditional category
+changes, Game Day category changes, PA States category changes, or Traditional
+placement simulation. The selected view's heading states the exact field; only
+its applicable caution is shown. The native selector supports keyboard/touch
+navigation, preserves school search when switching views, and keeps simulation
+explicitly Traditional-only.
+
+`scripts/outlook-overrides.js` is a checked-in, deployed planning-override source,
+separate from refreshed/replaced regional JSON. The user-reported **Owasso High
+School → Small Varsity Coed** override (December 6, 2026) binds only the exact
+2026 Traditional Small D1 Finals row ID/source/name/division. It excludes that
+entrant from the non-coed Traditional field, is visibly marked **Manual override ·
+user-reported**, and does not invent a current Varsity ID, location, enrollment
+class, regional result or registration confirmation. Its prior Finals score stays
+historical reference; Game Day and other Owasso identities are unaffected.
+Contradictory possible regional observations put it in review rather than silently
+discarding the override. Weekly refresh and JSON replacement leave this source
+intact.
+
+The **Traditional placement simulation** view starts with every published 2026
 Small Varsity D1 Traditional Finals entrant, adds supported moves from other prior
 Nationals divisions, and excludes supported current departures. Missing current
 observations are not departures: those finalists retain their actual Finals score
-with current participation/category explicitly unconfirmed. Possible identities,
-unknown DI evidence and conflicting categories appear in a separate review group,
-not as confirmed ranked entrants.
+with current participation/category explicitly unconfirmed. Missing or uncertain
+current identity/DI evidence alone does not block that baseline fallback; uncertain
+regional scores are not assigned to it. Baseline cases with possible departures
+or conflicting current categories remain in review, with their Finals reference
+and possible impact visible. Unconfirmed incoming schools remain in review rather
+than being asserted as entrants.
 
 The simulation selects the **highest relevant regional performance score**, not
 the latest or highest raw score. If unavailable it uses the actual published

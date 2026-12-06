@@ -3,6 +3,7 @@ import concurrent.futures
 import datetime as dt
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
@@ -138,6 +139,26 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(list(Path(directory).iterdir()), [path])
             refresh.atomic_replace(path, candidate)
             self.assertEqual(refresh.read(path)["scope"], candidate["scope"])
+
+    def test_atomic_json_refresh_retains_checked_in_manual_planning_override(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scouting.json"
+            candidate = copy.deepcopy(self.data)
+            candidate["scope"] += " Refreshed metadata."
+            refresh.atomic_replace(path, candidate)
+            result = subprocess.run(
+                ["node", "-e",
+                 "const fs=require('node:fs');const [modulePath,dataPath,auditPath]=process.argv.slice(1);"
+                 "const model=require(modulePath),data=JSON.parse(fs.readFileSync(dataPath)),audit=JSON.parse(fs.readFileSync(auditPath));"
+                 "const row=model.simulate(data,audit).excluded.find(row=>row.name==='Owasso High School');"
+                 "console.log(JSON.stringify({manual:row.manualOverride.division,score:row.score,school:row.school}));",
+                 str(root / "scripts/outlook.js"), str(path), str(root / "data/championships-2026.json")],
+                check=True, capture_output=True, text=True,
+            )
+            self.assertEqual(json.loads(result.stdout), {
+                "manual": "Small Varsity Coed", "score": 94.1, "school": None,
+            })
 
     def test_lost_standings_and_network_failure_never_write(self):
         regional = copy.deepcopy(self.data)

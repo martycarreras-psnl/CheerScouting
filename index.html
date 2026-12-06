@@ -75,11 +75,11 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
   .scroll-hint.mobile-list-hint{display:none}
 }
 @media print{.mobile-results-controls,.mobile-result-list{display:none!important}#regional-panel #results-table{display:table}}
-.outlook-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.outlook-controls button{min-height:44px}.outlook-controls button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.outlook-navigation{max-width:520px;margin:20px 0}.outlook-navigation select{min-height:48px;width:100%}.outlook-context{font-size:18px;margin:24px 0 8px}
 .outlook-heading{font-size:22px;margin:0 0 8px}.outlook-coverage{color:var(--muted);font-size:12px;max-width:100ch}.outlook-search{max-width:440px;margin:20px 0}.outlook-groups{display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0}.outlook-group{scroll-margin-top:16px;margin:28px 0}.outlook-group h3{font-size:18px;margin:0 0 12px}.outlook-group h3 span{color:var(--muted);font-size:13px;font-weight:500}
 .outlook-entry{background:white;border:1px solid var(--line);margin:8px 0;overflow-wrap:anywhere}.outlook-entry.cv-reference{background:var(--tint);border-color:#dfc5c9}.outlook-entry>summary{cursor:pointer;padding:16px;display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:20px;list-style:none}.outlook-entry>summary::-webkit-details-marker{display:none}.outlook-entry h4{font-size:16px;margin:0 0 4px}.outlook-entry .comparison-label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:650;color:var(--muted)}.outlook-entry .comparison-result{margin-top:7px;font-size:13px}.outlook-entry .comparison-result strong{font-variant-numeric:tabular-nums}.outlook-entry .comparison-uncertainty{color:var(--red-dark);font-size:12px;margin-top:8px}.outlook-entry .comparison-more{font-size:12px;color:var(--red-dark);font-weight:650;margin-top:12px}.outlook-entry[open] .comparison-more{display:none}.outlook-history{padding:0 16px 16px;border-top:1px solid var(--line)}.outlook-history h5{font-size:14px;margin:18px 0 7px}.outlook-history ul{padding-left:20px;margin:8px 0}.outlook-history li{padding:5px 0;font-size:13px}.outlook-history .past-links button{min-height:44px}.outlook-entry p{margin:7px 0;font-size:13px}
 .simulation-entry>summary{grid-template-columns:64px minmax(180px,1fr) minmax(0,1fr)}.simulation-entry .outlook-school{grid-column:auto}.simulation-entry.incoming{background:var(--tint)}.simulation-entry .incoming-badge{background:var(--red-dark);color:white}.simulation-rank{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.simulation-rank .sub{font-size:11px;font-weight:500}.simulation-score{font-size:20px;font-variant-numeric:tabular-nums}.simulation-source{font-size:12px;color:var(--muted)}.simulation-warning{max-width:75ch;margin:18px 0}
-@media(max-width:760px){.outlook-entry>summary{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:16px 12px}.outlook-school{grid-column:1/-1}.outlook-controls{display:grid;grid-template-columns:1fr}.outlook-entry h4{font-size:17px}.outlook-history{padding:0 14px 14px}.outlook-groups a{min-height:44px;display:inline-flex;align-items:center}.outlook-entry .comparison-result{font-size:12px}}
+@media(max-width:760px){.outlook-entry>summary{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:16px 12px}.outlook-school{grid-column:1/-1}.outlook-entry h4{font-size:17px}.outlook-history{padding:0 14px 14px}.outlook-groups a{min-height:44px;display:inline-flex;align-items:center}.outlook-entry .comparison-result{font-size:12px}}
 @media(max-width:760px){.simulation-entry>summary{grid-template-columns:44px minmax(0,1fr)}.simulation-entry .simulation-source{grid-column:2}.simulation-entry .outlook-school{grid-column:2}}
 .multi-trigger{min-height:40px;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font-weight:400}.multi-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.division-popover{position:fixed;inset:auto;margin:0;width:360px;max-width:calc(100vw - 24px);max-height:min(440px,calc(100dvh - 24px));overflow-y:auto;background:white;color:var(--ink);border:1px solid #c8cbd1;border-radius:7px;box-shadow:0 8px 28px #0002;padding:0;z-index:30}.division-popover::backdrop{background:transparent}.multi-toolbar{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);z-index:1}.multi-toolbar strong{font-size:14px}.multi-toolbar div{display:flex;gap:10px}.multi-options{padding:8px}.multi-options label{display:flex;gap:9px;align-items:center;padding:8px;border-radius:4px;font-size:13px;cursor:pointer;line-height:1.4}.multi-options label:hover{background:var(--ground)}.multi-options input{min-height:0;flex-shrink:0;accent-color:var(--red);width:16px;height:16px}.multi-options label:has(input:checked){background:var(--tint)}.multi-bottom{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);background:white;position:sticky;bottom:0}.multi-bottom button{font-size:12px}.multi-caption{margin:0;color:var(--muted);font-size:11px}.result-panel .scroll-table:last-child{border-radius:0 0 7px 7px}
 @media print{.column-head,.division-popover{display:none!important}.body-head,.body-head tr,.body-head th{height:auto!important;padding:8px!important;line-height:normal}.body-head .sr-only{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
@@ -163,18 +163,19 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
   </section>
   <section id="view-outlook" class="view" role="tabpanel" aria-labelledby="tab-outlook" hidden>
     <h2 class="outlook-heading">CV competition outlook</h2>
-    <p class="subhead">Last season's category beside this season's regional evidence. Size movement, not a cross-event ranking.</p>
-    <div class="notice"><strong>Planning projection, not registration or qualification:</strong> this season's regional category is used for upcoming Nationals. CV targets Small Traditional and non-coed Small Game Day (DI), and 3A Small States. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas.</div>
-    <div class="outlook-controls" role="group" aria-label="CV championship field">
-      <button type="button" data-outlook-segment="traditional" aria-pressed="true">Nationals Traditional · Small DI</button>
-      <button type="button" data-outlook-segment="gameday" aria-pressed="false">Nationals Game Day · Small DI · non-coed</button>
-      <button type="button" data-outlook-segment="states" aria-pressed="false">PA States · 3A Small</button>
+    <div class="field outlook-navigation">
+      <label for="outlook-view">Choose an outlook view</label>
+      <select id="outlook-view">
+        <option value="traditional">Traditional category changes</option>
+        <option value="gameday">Game Day category changes</option>
+        <option value="states">PA States category changes</option>
+        <option value="simulation">Traditional placement simulation</option>
+      </select>
     </div>
-    <div class="outlook-controls" role="group" aria-label="Outlook mode">
-      <button type="button" data-outlook-mode="movement" aria-pressed="true">Category movement</button>
-      <button type="button" data-outlook-mode="simulation" aria-pressed="false">Traditional Small DI simulation</button>
-    </div>
-    <div id="simulation-warning" class="notice simulation-warning" hidden><strong>Hypothetical placement, not an official or calibrated prediction.</strong> Regional and Nationals rubrics/rounds differ. This orders the highest relevant regional performance, or actual 2026 Nationals Finals score when absent; it does not make those scores comparable. No guaranteed placement or normalized improvement. Equal unrounded scores share competition ranks (1, 1, 3). Unconfirmed assignments stay in review; absent finalists remain with explicitly unconfirmed current participation.</div>
+    <h3 id="outlook-context" class="outlook-context">Nationals Traditional · Small DI</h3>
+    <p id="outlook-description" class="subhead">Category changes: last season's category beside this season's regional evidence.</p>
+    <div id="outlook-notice" class="notice"><strong>Planning projection, not registration or qualification:</strong> this season's regional category is used for upcoming Nationals. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas or a cross-event ranking.</div>
+    <div id="simulation-warning" class="notice simulation-warning" hidden><strong>Hypothetical placement, not an official or calibrated prediction.</strong> Use the highest safely attributable regional performance; otherwise use the actual 2026 Finals score. Unobserved or uncertain-identity finalists retain their Finals baseline unless current evidence suggests a possible departure/conflict. Different rubrics/rounds are not comparable or guaranteed placements. Equal unrounded scores share ranks (1, 1, 3). Possible departures and unconfirmed incoming schools stay in review.</div>
     <nav id="outlook-groups" class="outlook-groups" aria-label="Category movement groups"></nav>
     <div id="outlook-reference"></div>
     <p id="outlook-coverage" class="outlook-coverage"></p>
@@ -244,6 +245,7 @@ body.detail-open{overflow:hidden}.school-details{width:min(1200px,calc(100% - 32
 </dialog>
 <noscript><p class="notice">JavaScript is required to load and validate repository JSON. Enable JavaScript and reload.</p></noscript>
 <script src="scripts/model.js"></script>
+<script src="scripts/outlook-overrides.js"></script>
 <script src="scripts/outlook.js"></script>
 <script>
 'use strict';
@@ -431,8 +433,7 @@ function setView(view){
   if(view==='outlook')renderOutlook();
   requestAnimationFrame(()=>tableHeads.forEach((entry,table)=>syncTableHead(table)));
 }
-let outlookSegment='traditional';
-let outlookMode='movement';
+let outlookExperience='traditional';
 const outlookCache=new Map();
 const movementGroups=['Moving into Small','Staying in Small','Moving out of Small','Unconfirmed'];
 function priorComparison(row,links=false,format=score){
@@ -444,13 +445,13 @@ function currentComparison(row,links=false,format=score){
 }
 function outlookEntry(record,reference=false){
   return `<details class="outlook-entry${reference?' cv-reference':''}" data-outlook-school="${esc(record.id)}"><summary aria-expanded="false">
-    <div class="outlook-school"><h4>${esc(record.name)}${reference?' <span class="badge cv">CV reference</span>':''}</h4><span class="sub">${record.school?esc(locationText(record.school))+' · Varsity #'+esc(record.school.varsityId):'Prior championship entrant · no assigned current program'}</span><p><strong>${esc(record.group)}</strong></p>${record.changes.map(change=>`<p>${esc(change)}</p>`).join('')}${record.reasons.length?`<div class="comparison-uncertainty">${record.reasons.map(esc).join(' ')}</div>`:''}<div class="comparison-more">Round history, sources &amp; evidence +</div></div>
+    <div class="outlook-school"><h4>${esc(record.name)}${reference?' <span class="badge cv">CV reference</span>':''}</h4><span class="sub">${record.school?esc(locationText(record.school))+' · Varsity #'+esc(record.school.varsityId):'Prior championship entrant · no assigned current program'}</span><p><strong>${esc(record.group)}</strong></p>${record.manualOverride?'<span class="badge cv">Manual override · user-reported</span>':''}${record.changes.map(change=>`<p>${esc(change)}</p>`).join('')}${record.reasons.length?`<div class="comparison-uncertainty">${record.reasons.map(esc).join(' ')}</div>`:''}<div class="comparison-more">Round history, sources &amp; evidence +</div></div>
     <div><span class="comparison-label">Prior championship · 2026</span>${record.prior.length?record.prior.map(row=>priorComparison(row)).join(''):'<p>Prior corresponding record not found.</p>'}</div>
-    <div><span class="comparison-label">Latest regional evidence</span>${record.current.length?record.current.map(row=>currentComparison(row)).join('')+`<span class="sub">Projected school class: ${record.currentClasses.map(esc).join(' / ')} · ${outlookSegment==='states'?'official PIAA evidence':'regional / historical evidence, not registration'}</span>`:'<p>No current qualifying observation.</p>'}</div>
+    <div><span class="comparison-label">${record.manualOverride?'User-reported planning category':'Latest regional evidence'}</span>${record.manualOverride?'<p><strong>'+esc(record.manualOverride.division)+'</strong></p><span class="sub">Manual override · '+esc(record.manualOverride.reportedAt)+' · no regional score or enrollment class asserted</span>':''}${record.current.length?record.current.map(row=>currentComparison(row)).join('')+`<span class="sub">Projected school class: ${record.currentClasses.map(esc).join(' / ')} · ${outlookExperience==='states'?'official PIAA evidence':'regional / historical evidence, not registration'}</span>`:'<p>No current qualifying observation.</p>'}</div>
     </summary>${outlookHistory(record)}</details>`;
 }
 function outlookHistory(record,format=score){
-  return `<div class="outlook-history"><p>${esc(record.projection)}</p>${record.school?`<p>Current UCA: ${ucaCell(record.school)} · Current PIAA: ${piaaCell(record.school)}</p><div class="past-links"><button class="past-link" type="button" data-school="${esc(record.id)}">School evidence</button>${championshipLinks(record.school)}</div>`:''}
+  return `<div class="outlook-history"><p>${esc(record.projection)}</p>${record.manualOverride?'<p><strong>Manual override · user-reported:</strong> '+esc(record.manualOverride.division)+' · reported '+esc(record.manualOverride.reportedAt)+'. '+esc(record.manualOverride.note)+'</p>':''}${record.school?`<p>Current UCA: ${ucaCell(record.school)} · Current PIAA: ${piaaCell(record.school)}</p><div class="past-links"><button class="past-link" type="button" data-school="${esc(record.id)}">School evidence</button>${championshipLinks(record.school)}</div>`:''}
     ${record.candidatePrograms?.length?`<p>Possible programs—not assigned to this Finals entrant:</p><div class="past-links">${record.candidatePrograms.map(school=>`<button class="past-link" type="button" data-school="${esc(school.id)}">${esc(school.name)} · Varsity #${esc(school.varsityId)}</button>`).join('')}</div>`:''}
     <h5>All corresponding prior championship rounds</h5>${record.priorHistory.length?'<ul>'+record.priorHistory.map(row=>'<li>'+priorComparison(row,true,format)+'</li>').join('')+'</ul>':'<p>Not found in the retained audit. PIAA covers Finals only, not all participants.</p>'}
     <h5>All current regional observations for this routine</h5>${record.currentHistory.length?'<ul>'+[...record.currentHistory].sort((a,b)=>eventMap.get(b.eventId).date.localeCompare(eventMap.get(a.eventId).date)).map(row=>'<li><span class="sub">'+esc(row.team)+' · '+esc(row.schoolId)+'</span>'+currentComparison(row,true,format)+'</li>').join('')+'</ul>':'<p>Not observed. This is not evidence of departure or nonparticipation.</p>'}</div>`;
@@ -465,17 +466,17 @@ function simulationEntry(record){
   const source=record.scoreSource,row=source?.row,event=source?.kind==='regional'?eventMap.get(row.eventId):null;
   return `<details class="outlook-entry simulation-entry${record.incoming?' incoming':''}${record.id==='varsity:28567'?' cv-reference':''}" data-simulation-school="${esc(record.id)}"><summary aria-expanded="false">
     <div class="simulation-rank">${record.rank??'—'}<span class="sub">${record.rank===null?'Not ranked':record.tie?'Shared rank':'Model rank'}</span></div>
-    <div class="outlook-school"><h4>${esc(record.name)}${record.id==='varsity:28567'?' <span class="badge cv">CV</span>':''}</h4>${record.incoming?'<span class="badge incoming-badge">Moved into Small DI</span>':''}<p>${esc(record.status)}</p><span class="sub">${record.school?esc(locationText(record.school))+' · '+esc(record.id):'Prior Finals identity; no assigned current program'}</span>${record.changes.map(change=>'<p>'+esc(change)+'</p>').join('')}${record.reasons.length?'<p class="comparison-uncertainty">'+record.reasons.map(esc).join(' ')+'</p>':''}<div class="comparison-more">Categories, scores &amp; sources +</div></div>
+    <div class="outlook-school"><h4>${esc(record.name)}${record.id==='varsity:28567'?' <span class="badge cv">CV</span>':''}</h4>${record.incoming?'<span class="badge incoming-badge">Moved into Small DI</span>':''}${record.manualOverride?'<span class="badge cv">Manual override · user-reported</span>':''}<p>${esc(record.status)}</p><span class="sub">${record.school?esc(locationText(record.school))+' · '+esc(record.id):'Prior Finals identity; no assigned current program'}</span>${record.changes.map(change=>'<p>'+esc(change)+'</p>').join('')}${record.reasons.length?'<p class="comparison-uncertainty">'+record.reasons.map(esc).join(' ')+'</p>':''}<div class="comparison-more">Categories, scores &amp; sources +</div></div>
     <div class="simulation-source"><strong class="simulation-score">${simulationScore(record.score)}</strong>${source?`<span class="sub">${source.kind==='regional'?'Highest regional':record.excluded?'2026 Nationals Finals reference':'2026 Nationals Finals fallback'} · ${esc(source.label)}</span><p>${esc(row.division)} · ${esc(row.round)}</p><span class="sub">${event?esc(shortEvent(event.name))+' · '+esc(event.date):esc(row.event)+' · '+esc(row.date)}</span>`:'<p>'+esc(record.scoreNote)+'</p>'}</div>
     </summary><div class="outlook-history"><h5>Selected score source</h5><p>${esc(record.scoreNote)}</p>${source?source.rows.map(item=>source.kind==='regional'?currentComparison(item,true,simulationPrecision):priorComparison(item,true,simulationPrecision)).join(''):''}</div>${outlookHistory(record,simulationPrecision)}</details>`;
 }
 function renderSimulation(query){
   if(!outlookCache.has('simulation'))outlookCache.set('simulation',CheerOutlook.simulate(DATA,AUDIT));
   const simulation=outlookCache.get('simulation');
-  const groups=[['ranked','Hypothetical ranked field'],['review','Unconfirmed / review—not ranked'],['unranked','Eligible but missing a usable score'],['excluded','Observed departures—excluded']];
+  const groups=[['ranked','Hypothetical ranked field'],['review','Unconfirmed / review—not ranked'],['unranked','Eligible but missing a usable score'],['excluded','Departures / manual exclusions']];
   const cv=[...simulation.ranked,...simulation.review,...simulation.unranked,...simulation.excluded].find(record=>record.id==='varsity:28567');
   $('outlook-reference').innerHTML=cv?`<p class="notice"><strong>CV:</strong> ${cv.rank===null?cv.excluded?'excluded by observed category':'not ranked; review evidence':'hypothetical rank '+cv.rank+(cv.tie?' (shared)':'')+' among '+simulation.ranked.length+' ranked rows'} · ${simulationScore(cv.score)} · ${esc(cv.scoreSource?.label||'No usable score')}. ${esc(cv.scoreNote)} Review cases can change the field.</p>`:'<p class="notice">CV reference unavailable; inspect source evidence.</p>';
-  $('outlook-coverage').textContent=`Baseline: ${simulation.baselineCount} published 2026 Nationals Traditional Small DI Finals entrants. ${simulation.excluded.length} supported departures excluded; ${simulation.ranked.filter(record=>record.incoming).length} scored supported incoming moves. ${simulation.review.filter(record=>record.baseline).length} baseline finalists are retained for review, outside ranked positions. ${DATA.planning.events.length}/${DATA.events.length} broader regional inventories checked; ${DATA.planning.pendingEvents.length} pending. Unobserved finalists remain; name-only matches, DI uncertainty and category conflicts require review. Historical DI estimates support a planning projection, not current registration. Search preserves ranks from the full hypothetical field.`;
+  $('outlook-coverage').textContent=`Baseline: ${simulation.baselineCount} published 2026 Nationals Traditional Small DI Finals entrants. ${simulation.excluded.filter(record=>!record.manualOverride).length} supported departures + ${simulation.excluded.filter(record=>record.manualOverride).length} labeled manual overrides excluded; ${simulation.ranked.filter(record=>record.incoming).length} scored supported incoming moves. ${simulation.ranked.filter(record=>record.baseline&&record.scoreSource?.kind==='finals').length} ranked finalists use their actual Finals fallback. ${simulation.review.filter(record=>record.baseline).length} baseline finalists have possible departure/conflict evidence and remain in review, outside ranked positions. ${DATA.planning.events.length}/${DATA.events.length} broader regional inventories checked; ${DATA.planning.pendingEvents.length} pending. Missing or uncertain current identity alone does not block a Finals baseline score. Historical DI estimates support a planning projection, not current registration. Search preserves full-field ranks.`;
   $('outlook-groups').innerHTML=groups.map(([key,label])=>`<a href="#simulation-${key}">${esc(label)} (${simulation[key].filter(record=>!query||[record.name,record.school?.city,record.id].join(' ').toLowerCase().includes(query)).length})</a>`).join('');
   $('outlook-content').innerHTML=groups.map(([key,label])=>{
     const shown=simulation[key].filter(record=>!query||[record.name,record.school?.city,record.id].join(' ').toLowerCase().includes(query));
@@ -483,14 +484,21 @@ function renderSimulation(query){
   }).join('');
 }
 function renderOutlook(){
-  $('simulation-warning').hidden=outlookMode!=='simulation';
-  document.querySelectorAll('[data-outlook-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outlookMode===outlookMode)));
-  document.querySelectorAll('[data-outlook-segment]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outlookSegment===outlookSegment)));
-  if(outlookMode==='simulation'){
+  const simulation=outlookExperience==='simulation';
+  $('outlook-view').value=outlookExperience;
+  $('outlook-context').textContent=simulation?'Nationals Traditional · Small DI · placement simulation':CheerOutlook.segments[outlookExperience].label;
+  $('outlook-description').textContent=simulation?'Hypothetical placements from the 2026 Finals field and supported incoming schools.':'Category changes: last season’s category beside this season’s regional evidence.';
+  $('outlook-notice').innerHTML=outlookExperience==='states'
+    ?'<strong>Planning projection, not registration or qualification:</strong> official current PIAA class and observed regional squad size inform this field. Enrollment class is not squad size. Regional performance is not a new States score; different rubrics/rounds are not improvement deltas or a cross-event ranking.'
+    :'<strong>Planning projection, not registration or qualification:</strong> this season\'s regional category is used for upcoming Nationals. Enrollment class is not squad size. Prior championship and regional performance scores use different rubrics/rounds—not improvement deltas or a cross-event ranking.';
+  $('outlook-notice').hidden=simulation;
+  $('simulation-warning').hidden=!simulation;
+  if(simulation){
     renderSimulation($('outlook-search').value.trim().toLowerCase());
     $('view-outlook').querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>details.querySelector('summary').setAttribute('aria-expanded',String(details.open))));
     return;
   }
+  const outlookSegment=outlookExperience;
   if(!outlookCache.has(outlookSegment))outlookCache.set(outlookSegment,CheerOutlook.build(DATA,AUDIT,outlookSegment));
   const records=outlookCache.get(outlookSegment),query=$('outlook-search').value.trim().toLowerCase();
   const reference=records.find(record=>record.id==='varsity:28567');
@@ -499,7 +507,6 @@ function renderOutlook(){
   $('outlook-coverage').textContent=`Broader Varsity: ${DATA.planning.events.length} of ${DATA.events.length} events checked; ${DATA.planning.pendingEvents.length} pending. ${DATA.planning.rows.length} other-size + ${DATA.rows.length} Small observations; main results stay Small-only. Checked ${new Date(DATA.planning.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York'})} Eastern. Prior audit: ${AUDIT.nationals.length} Nationals / ${AUDIT.piaa.length} PA Finals rows. Finals-only coverage is not a participant list; absence is not departure. Coed/Intermediate and conflicting categories stay distinct. Groups count rivals; CV is shown separately.`;
   $('outlook-groups').innerHTML=movementGroups.map((group,index)=>`<a href="#outlook-group-${index}">${esc(group)} (${shown.filter(record=>record.group===group).length})</a>`).join('');
   $('outlook-content').innerHTML=movementGroups.map((group,index)=>{const entries=shown.filter(record=>record.group===group);return `<section class="outlook-group" id="outlook-group-${index}"><h3>${esc(group)} <span>${entries.length} schools</span></h3>${entries.length?entries.map(record=>outlookEntry(record)).join(''):'<p class="outlook-coverage">No schools with this evidence in the selected field/search.</p>'}</section>`}).join('');
-  document.querySelectorAll('[data-outlook-segment]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outlookSegment===outlookSegment)));
   $('view-outlook').querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>details.querySelector('summary').setAttribute('aria-expanded',String(details.open))));
 }
 function matches(row){
@@ -647,8 +654,7 @@ $('collection-details').textContent=`${DATA.events.length} completed results eve
 document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setView(tab.id.replace('tab-','')));tab.addEventListener('keydown',event=>{const list=[...document.querySelectorAll('.tab')],index=list.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%list.length;else if(event.key==='ArrowLeft')next=(index+list.length-1)%list.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=list.length-1;else return;event.preventDefault();list[next].click();list[next].focus()})});
 $('search').addEventListener('input',changeFilter);
 $('outlook-search').addEventListener('input',renderOutlook);
-document.querySelectorAll('[data-outlook-segment]').forEach(button=>button.addEventListener('click',()=>{outlookSegment=button.dataset.outlookSegment;outlookMode='movement';renderOutlook()}));
-document.querySelectorAll('[data-outlook-mode]').forEach(button=>button.addEventListener('click',()=>{outlookMode=button.dataset.outlookMode;if(outlookMode==='simulation')outlookSegment='traditional';renderOutlook()}));
+$('outlook-view').addEventListener('change',()=>{outlookExperience=$('outlook-view').value;renderOutlook()});
 $('view-outlook').addEventListener('click',event=>{const button=event.target.closest('[data-school]');if(button)openSchoolDetails(button.dataset.school,button.dataset.past||'evidence')});
 $('toggle-events').addEventListener('click',()=>{
   const collapsed=$('workspace').classList.toggle('rail-collapsed');
