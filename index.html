@@ -109,6 +109,8 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
 @media(max-width:760px){#regional-panel[data-mobile-view=table] .mobile-result-list{display:none}}
 .search-row .search-field{grid-column:auto}.table-note{font-size:12px;color:var(--muted);margin:8px 0}
 @media(max-width:760px){#regional-panel[data-mobile-view=list] .table-note{display:none}}
+.search-row{grid-template-columns:minmax(0,1fr) minmax(180px,.5fr) auto;align-items:end}.search-row .field{min-width:0}
+@media(max-width:760px){.search-row{grid-template-columns:minmax(0,1fr) auto}.search-row .search-field{grid-column:1/-1}.search-row select{width:100%;min-width:0}}
 </style>
 </head>
 <body>
@@ -149,6 +151,7 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
     <h1 id="page-title" class="page-title">Regional results</h1><p id="results-intro" class="lede"></p>
     <div class="filters"><div class="search-row">
       <div class="field search-field"><label for="search">Search schools, cities, or events</label><input id="search" type="search" placeholder="Try Cumberland Valley or Mechanicsburg" autocomplete="off"></div>
+      <div class="field"><label for="result-size">Squad size</label><select id="result-size"><option value="small">Small — CV default</option><option value="">All four Varsity sizes</option><option value="medium">Medium</option><option value="large">Large</option><option value="super">Super</option></select></div>
       <button id="filter-toggle" aria-expanded="false" aria-controls="filter-body" type="button">Filters <span id="filter-count">0</span></button></div>
       <div id="filter-body" class="filter-body" hidden><div class="filter-grid">
       <div class="field"><label for="event-select">Competition</label><select id="event-select"><option value="">All regional events</option></select></div>
@@ -204,7 +207,7 @@ main{max-width:1160px;margin:auto;padding:30px 24px 60px;min-height:60vh}.page-t
     <div class="more-list">
     <details><summary>Snapshot &amp; sources</summary><p id="freshness-detail"></p><div id="totals" class="totals"></div><p id="planning-totals"></p><p id="schedule-summary"></p><p id="scope-description"></p><p id="collection-details"></p><p id="december-coverage"></p><p id="schedule-research-detail"></p><p><a href="https://tv.varsity.com/results" target="_blank" rel="noopener noreferrer">Varsity results directory ↗</a></p></details>
     <details><summary>Why a school can need confirmation</summary><p>Older Nationals records have names, not program IDs or cities. Possible matches are not confirmed identities; duplicate programs stay separate. Missing results do not prove departure or nonparticipation. Manual overrides are user-reported planning facts, not new regional results.</p><button data-info="evidence" type="button">Read evidence labels</button></details>
-    <details><summary>Export regional results</summary><p>Export all currently filtered Small Varsity entries with original scores, school evidence and source links. It is not a new data refresh.</p><div class="row"><button id="export-more" type="button">Export filtered results CSV</button><button id="choose-filters" type="button">Choose filters first</button></div></details>
+    <details><summary>Export regional results</summary><p>Export all currently filtered Varsity entries for the selected squad sizes with original scores, school evidence and source links. It is not a new data refresh.</p><div class="row"><button id="export-more" type="button">Export filtered results CSV</button><button id="choose-filters" type="button">Choose filters first</button></div></details>
     <details id="method-details"><summary>Detailed methods, rules &amp; championship sources</summary>
     <div class="method">
       <h2>States and Nationals use different enrollment counts.</h2>
@@ -267,13 +270,16 @@ function initializeExplorer(DATA,AUDIT){
 const $=id=>document.getElementById(id);
 const eventMap=new Map(DATA.events.map(e=>[e.id,e]));
 const schoolMap=new Map([...DATA.schools,...DATA.planning.schools].map(s=>[s.id,s]));
+const squadSize=row=>row.division.match(/\b(Small|Medium|Large|Super)\b/i)?.[1].toLowerCase();
+const resultsRows=[...DATA.rows,...DATA.planning.rows.filter(row=>['medium','large','super'].includes(squadSize(row)))];
+const resultsSchools=[...new Set(resultsRows.map(row=>row.schoolId))].map(id=>schoolMap.get(id));
 const schoolNameCounts=new Map();
-DATA.schools.forEach(s=>schoolNameCounts.set(s.name,(schoolNameCounts.get(s.name)||0)+1));
+resultsSchools.forEach(s=>schoolNameCounts.set(s.name,(schoolNameCounts.get(s.name)||0)+1));
 const locationText=s=>s.city?`${s.city}, ${s.state}`:'City unresolved';
 const schoolLabel=s=>`${s.name} · ${locationText(s)}${schoolNameCounts.get(s.name)>1?' · Varsity #'+s.varsityId:''}`;
-const teams=DATA.schools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).localeCompare(schoolLabel(schoolMap.get(b))));
-const divisions=[...new Set(DATA.rows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
-const rounds=[...new Set(DATA.rows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
+const teams=resultsSchools.map(s=>s.id).sort((a,b)=>schoolLabel(schoolMap.get(a)).localeCompare(schoolLabel(schoolMap.get(b))));
+const divisions=[...new Set(resultsRows.map(r=>r.division))].sort((a,b)=>a.localeCompare(b));
+const rounds=[...new Set(resultsRows.map(r=>r.round))].sort((a,b)=>a.localeCompare(b));
 const state={event:'',month:'',sort:'score',direction:-1,page:0,view:'cv',divisions:[...divisions],detail:null,mobileDisplay:'list',expanded:new Set()};
 const sortOptions={score:'Event score',deductions:'Deductions',rank:'Place',team:'School',date:'Competition date',division:'Division',round:'Round',raw:'Raw score',performance:'Performance score',uca:'UCA school size',piaa:'PIAA school class'};
 const defaultDirection=key=>['raw','performance','score','date'].includes(key)?-1:1;
@@ -284,7 +290,7 @@ function directionLabel(){
 }
 const rangeLabel=DATA.resultsRange.startDate.slice(0,4)+'–'+DATA.resultsRange.endDate.slice(0,4);
 const scheduleStatus=status=>({'scheduled':'Scheduled / upcoming','awaiting-results':'Awaiting published results','collected':'Results collected','no-matching-divisions':'No qualifying published divisions','no-longer-listed':'No longer in source schedule — verify'})[status];
-const pageSize=()=> $('page-size').value==='all'?Math.max(1,DATA.rows.length):Number($('page-size').value);
+const pageSize=()=> $('page-size').value==='all'?Math.max(1,resultsRows.length):Number($('page-size').value);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=value=>value===null||value===undefined?'—':Number(value).toFixed(2);
 const cv=team=>/cumberland valley/i.test(team);
@@ -605,7 +611,7 @@ function renderOutlook(){
   const reference=records.find(record=>record.id==='varsity:28567');
   $('outlook-reference').innerHTML=reference?outlookEntry(reference,true):'<p class="notice">CV reference is unavailable in this segment; inspect the source evidence.</p>';
   const shown=records.filter(record=>record!==reference&&recordMatches(record,query));
-  $('outlook-coverage').textContent=`Broader Varsity: ${DATA.planning.events.length} of ${DATA.events.length} events checked; ${DATA.planning.pendingEvents.length} pending. ${DATA.planning.rows.length} other-size + ${DATA.rows.length} Small observations; main results stay Small-only. Checked ${new Date(DATA.planning.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York'})} Eastern. Prior audit: ${AUDIT.nationals.length} Nationals / ${AUDIT.piaa.length} PA Finals rows. Finals-only coverage is not a participant list; absence is not departure. Coed/Intermediate and conflicting categories stay distinct. Groups count rivals; CV is shown separately.`;
+  $('outlook-coverage').textContent=`Broader Varsity: ${DATA.planning.events.length} of ${DATA.events.length} events checked; ${DATA.planning.pendingEvents.length} pending. ${DATA.planning.rows.length} other-size + ${DATA.rows.length} Small observations; Results can search Small, Medium, Large and Super without changing this CV field. Checked ${new Date(DATA.planning.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York'})} Eastern. Prior audit: ${AUDIT.nationals.length} Nationals / ${AUDIT.piaa.length} PA Finals rows. Finals-only coverage is not a participant list; absence is not departure. Coed/Intermediate and conflicting categories stay distinct. Groups count rivals; CV is shown separately.`;
   $('outlook-groups').innerHTML=movementGroups.map((group,index)=>`<a href="#outlook-${outlookSegment}-group-${index}">${esc(movementNames[index])} (${shown.filter(record=>record.group===group).length})</a>`).join('');
   $('outlook-content').innerHTML=movementGroups.map((group,index)=>{const entries=shown.filter(record=>record.group===group);return `<section class="outlook-group" id="outlook-group-${index}"><h3>${esc(movementNames[index])} <span>${entries.length} schools</span></h3>${entries.length?entries.map(record=>outlookEntry(record)).join(''):'<p class="outlook-coverage">No schools with this evidence in the selected field/search.</p>'}</section>`}).join('');
   $('view-outlook').querySelectorAll('details').forEach(details=>details.addEventListener('toggle',()=>details.querySelector('summary').setAttribute('aria-expanded',String(details.open))));
@@ -615,7 +621,7 @@ function matches(row){
   const s=schoolMap.get(row.schoolId);
   const query=$('search').value.trim().toLowerCase();
   const haystack=[row.team,row.teamDetail,row.division,row.round,e.name,e.location,s.identityName,s.city,s.state,s.varsityId].join(' ').toLowerCase();
-  return schoolMatches(s)&&(!query||(query==='cv'&&row.schoolId==='varsity:28567')||haystack.includes(query))&&(!state.event||row.eventId===state.event)&&(!state.month||monthOf(row)===state.month)&&state.divisions.includes(row.division)&&(!$('family').value||family(row)===$('family').value)&&(!$('round').value||row.round===$('round').value)&&(!$('zero').checked||row.deductions===0);
+  return (!$('result-size').value||squadSize(row)===$('result-size').value)&&schoolMatches(s)&&(!query||(query==='cv'&&row.schoolId==='varsity:28567')||haystack.includes(query))&&(!state.event||row.eventId===state.event)&&(!state.month||monthOf(row)===state.month)&&state.divisions.includes(row.division)&&(!$('family').value||family(row)===$('family').value)&&(!$('round').value||row.round===$('round').value)&&(!$('zero').checked||row.deductions===0);
 }
 function compareRows(a,b){
   let av,bv;
@@ -629,7 +635,7 @@ function compareRows(a,b){
   const c=typeof av==='number'?av-bv:String(av).localeCompare(String(bv));
   return c*state.direction||eventMap.get(a.eventId).name.localeCompare(eventMap.get(b.eventId).name)||a.division.localeCompare(b.division)||(Number.parseFloat(a.rank)||999)-(Number.parseFloat(b.rank)||999)||a.team.localeCompare(b.team)||a.schoolId.localeCompare(b.schoolId);
 }
-function filtered(){return DATA.rows.filter(matches).sort(compareRows)}
+function filtered(){return resultsRows.filter(matches).sort(compareRows)}
 function renderMobileEntries(rows){
   $('mobile-result-list').innerHTML=rows.map((row,index)=>{
     const e=eventMap.get(row.eventId),s=schoolMap.get(row.schoolId);
@@ -667,7 +673,9 @@ function renderResults(){
   const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));state.page=Math.min(state.page,pages-1);
   const start=state.page*PAGE_SIZE,visible=rows.slice(start,start+PAGE_SIZE);
   $('result-count').textContent=`${rows.length.toLocaleString()} entries · ${new Set(rows.map(r=>r.schoolId)).size} programs · ${new Set(rows.map(r=>r.eventId)).size} competitions`;
-  const active=['family','round','uca-class','uca-basis','piaa-class','school-state'].filter(id=>$(id).value).length+Number(!!state.event)+Number(!!state.month)+Number($('zero').checked)+Number(state.divisions.length!==divisions.length);
+  const active=['family','round','uca-class','uca-basis','piaa-class','school-state'].filter(id=>$(id).value).length+Number(!!state.event)+Number(!!state.month)+Number($('zero').checked)+Number(state.divisions.length!==divisions.length)+Number($('result-size').value!=='small');
+  const sizeLabel=$('result-size').selectedOptions[0].textContent;
+  $('results-intro').textContent=`${DATA.rows.length.toLocaleString()} Small + ${(resultsRows.length-DATA.rows.length).toLocaleString()} Medium / Large / Super Varsity entries available · showing ${sizeLabel} · ${asOfLabel} snapshot. Broader sizes use ${DATA.planning.events.length}/${DATA.events.length} checked inventories; ${DATA.planning.pendingEvents.length} pending.`;
   $('filter-count').textContent=active;
   $('clear-event').classList.toggle('hidden',!state.event);
   $('results-empty').classList.toggle('hidden',rows.length>0);$('results-table').classList.toggle('hidden',!rows.length);
@@ -702,6 +710,7 @@ function resetFilters(){
   state.divisions=[...divisions];refreshResultsDivisions();
   ['search','family','round','uca-class','uca-basis','piaa-class','school-state','result-month'].forEach(id=>$(id).value='');
   $('zero').checked=false;
+  $('result-size').value='small';
   changeFilter();
 }
 function renderCoverage(){
@@ -738,10 +747,10 @@ $('division-checks').addEventListener('change',()=>{state.divisions=[...$('divis
 for(const [id,all] of [['all-divisions',true],['no-divisions',false]])$(id).addEventListener('click',()=>{state.divisions=all?[...divisions]:[];refreshResultsDivisions();changeFilter()});
 Object.entries(sortOptions).forEach(([key,label])=>option($('mobile-sort'),key,label));
 rounds.forEach(name=>option($('round'),name,name));
-[...new Set(DATA.schools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
+[...new Set(resultsSchools.map(s=>s.state).filter(Boolean))].sort().forEach(region=>option($('school-state'),region,region));
 DATA.events.forEach(e=>option($('event-select'),e.id,shortEvent(e.name)));
 option($('event-select'),'schedule','Scheduled / upcoming regionals');
-$('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> results events</span><span><strong>${DATA.rows.length.toLocaleString()}</strong> entries</span><span><strong>${teams.length}</strong> programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
+$('totals').innerHTML=`<span><strong>${DATA.events.length}</strong> results events</span><span><strong>${DATA.rows.length}</strong> entries in retained Small partition</span><span><strong>${resultsRows.length.toLocaleString()}</strong> searchable entries across four sizes</span><span><strong>${teams.length}</strong> searchable programs</span><span><strong>${divisions.length}</strong> division labels</span>`;
 const research=DATA.schoolResearch;
 const championship=DATA.championshipResearch;
 const asOfLabel=new Date(DATA.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'});
@@ -799,6 +808,7 @@ $('event-select').addEventListener('change',event=>selectEvent(event.target.valu
 $('result-month').addEventListener('change',()=>{state.month=$('result-month').value;changeFilter()});
 $('clear-event').addEventListener('click',()=>selectEvent(''));
 $('reset').addEventListener('click',resetFilters);$('empty-reset').addEventListener('click',resetFilters);
+$('result-size').addEventListener('change',changeFilter);
 document.addEventListener('click',event=>{const button=event.target.closest('[data-sort]');if(!button)return;const key=button.dataset.sort;sortResults(key,state.sort===key?-state.direction:defaultDirection(key));scrollToTable($('results-table'))});
 $('mobile-sort').addEventListener('change',event=>sortResults(event.target.value,defaultDirection(event.target.value)));
 $('mobile-sort-direction').addEventListener('click',()=>sortResults(state.sort,-state.direction));

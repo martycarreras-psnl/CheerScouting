@@ -113,7 +113,16 @@ cropped browser icon in `assets/`; Pages stages both PNGs. The header reads
 Overview scores, dates, counts, availability and placements derive from the loaded
 validated model; the review prototype's frozen snapshot is never embedded.
 
-Results keeps the complete Small-only dataset. **Filters** opens competition,
+Results defaults to the complete **Small** dataset for CV. The prominent **Squad
+size** control adds **Medium, Large, Super**, or **All four Varsity sizes** to
+search, lists/tables, sorting, pagination and filtered CSV. The extra sizes come
+from the existing validated `planning.rows` inventory, not a new collection or
+schema change. Traditional and Game Day coverage follows the existing collector,
+including coed/level variants where labeled; Junior Varsity, recreation and
+Non Tumbling remain excluded. Unspecified-size planning observations are not
+added to these four-size Results. Reset and “See CV's regional results” restore
+Small; changing Results filters never changes CV outlook/scenario cohorts,
+scores or assumptions. **Filters** opens competition,
 month, routine and division multiselect; **School evidence & more filters**
 contains round/state/UCA/PIAA/zero-deduction controls. Active counts and reset stay
 available. Sorting/direction, quick sorts, mobile list/table, desktop synchronized
@@ -310,7 +319,9 @@ Nationals Game Day Small DI (non-coed), and PA States 3A Small fields. Each lead
 with Moving into Small, Staying in Small, Moving out of Small, and Unconfirmed.
 CV stays visible as a reference; school search and expandable comparisons retain
 every corresponding prior round and current observation, source links and school
-evidence/championship dialogs. Main filters, results totals and CSV remain Small-only.
+evidence/championship dialogs. Results defaults to Small and can include Medium,
+Large and Super via its independent squad-size filter; the stored Small partition
+and CV cohort inputs remain unchanged.
 
 The explicit planning assumption projects this season's regional category to
 Nationals; it is **not verified registration or qualification**. States combines
