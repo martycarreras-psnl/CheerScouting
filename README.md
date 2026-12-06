@@ -128,7 +128,18 @@ or conflicting current categories remain in review, with their Finals reference
 and possible impact visible. Unconfirmed incoming schools remain in review rather
 than being asserted as entrants.
 
-The simulation selects the **highest relevant regional performance score**, not
+The simulation's **Simulation scoring method** selector offers exactly:
+**Regional score; Finals if unavailable** (default), and **Highest of Regional or
+Finals**. Both use the highest safely attributable relevant regional performance
+and the actual 2026 Nationals Finals candidate. The default prefers regional even
+when Finals is higher; the second selects the higher numeric candidate, or the
+available candidate if one is missing. Zero is available, not missing. Equal
+candidates select the regional source deterministically and are labeled as a
+candidate tie. Switching methods recomputes ranks and source labels without
+changing the field, school search, overrides, or data. Both methods remain
+hypothetical cross-rubric comparisons, not calibrated predictions.
+
+The regional candidate is the **highest relevant regional performance score**, not
 the latest or highest raw score. If unavailable it uses the actual published
 2026 Nationals **Finals** score and original score label; incoming schools may use
 their previous division's Finals score. No Finals record means no fabricated

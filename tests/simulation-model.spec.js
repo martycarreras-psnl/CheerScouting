@@ -115,3 +115,42 @@ test('ties use competition ranks without rounding or an invented numeric tie bre
   }
   expect(simulate(f).ranked.map(row=>[row.score,row.rank,row.tie])).toEqual([[89,1,true],[89,1,true],[88.9999,3,false]]);
 });
+test('scoring methods select regional first or highest candidate with missing, zero and equal values',()=>{
+  for(const [regional,finals,first,highest,kind] of [
+    [80,90,80,90,'finals'],[95,90,95,95,'regional'],
+    [null,90,90,90,'finals'],[95,null,95,95,'regional'],
+    [0,90,0,90,'finals'],[null,0,0,0,'finals'],
+    [0,0,0,0,'regional'],[90,90,90,90,'regional'],
+    [null,null,null,null,undefined],
+  ]){
+    const f=fixture(undefined,undefined,regional);f.prior.score=finals;
+    const get=method=>{const result=outlook.simulate(f.data,f.audit,method);return [...result.ranked,...result.unranked][0];};
+    expect(get('regional').score).toBe(first);
+    expect(get('highest').score).toBe(highest);
+    expect(get('highest').scoreSource?.kind).toBe(kind);
+    expect(get('highest').candidateTie).toBe(regional!==null&&finals!==null&&regional===finals);
+  }
+  const f=fixture(undefined,undefined,80);f.prior.round='Semi-Finals';
+  expect(outlook.simulate(f.data,f.audit,'highest').ranked).toEqual([]);
+  const incoming=fixture('Medium Varsity D1',undefined,null);incoming.prior.round='Semi-Finals';
+  expect(outlook.simulate(incoming.data,incoming.audit,'highest').unranked[0].scoreCandidates.finals).toBeNull();
+  expect(()=>outlook.simulate(data,audit,'invalid')).toThrow('Unknown simulation scoring method');
+});
+test('both methods preserve field safeguards, manual exclusions, precision and competition ties',()=>{
+  const before=JSON.stringify({data,audit});
+  const first=outlook.simulate(data,audit),highest=outlook.simulate(data,audit,'highest');
+  for(const group of ['review','excluded','unranked']){
+    expect(highest[group].map(row=>row.id).sort()).toEqual(first[group].map(row=>row.id).sort());
+  }
+  expect(highest.excluded.find(row=>row.name==='Owasso High School').manualOverride.division).toBe('Small Varsity Coed');
+  const f=fixture(undefined,undefined,80.1234);f.prior.score=90.1234;
+  const secondPrior={...f.prior,id:'second',team:'Beta High School'};
+  f.audit.nationals.push(secondPrior);
+  f.data.schools.push({...f.school,id:'varsity:2',name:secondPrior.team,identityName:secondPrior.team,pastNationals:{status:'name-match',rows:[secondPrior]}});
+  f.data.rows.push({...f.row,id:'second-current',schoolId:'varsity:2',performance:90.1234});
+  expect(outlook.simulate(f.data,f.audit).ranked.map(row=>row.name)).toEqual(['Beta High School','Alpha High School']);
+  expect(outlook.simulate(f.data,f.audit,'highest').ranked.map(row=>[row.score,row.rank,row.tie])).toEqual([[90.1234,1,true],[90.1234,1,true]]);
+  f.data.rows.push({...f.row,id:'conflict',division:'Large Varsity'});
+  expect(outlook.simulate(f.data,f.audit,'highest').review.some(row=>row.id===f.school.id)).toBeTruthy();
+  expect(JSON.stringify({data,audit})).toBe(before);
+});

@@ -147,7 +147,8 @@
     }
     return records.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
   }
-  function simulate(data,audit){
+  function simulate(data,audit,method='regional'){
+    if(!['regional','highest'].includes(method))throw new Error('Unknown simulation scoring method');
     const records=build(data,audit,'traditional');
     const finals=audit.nationals.filter(row=>depth(row.round)===3&&target(category(row.division),segments.traditional));
     const groups=new Map(),handled=new Set();
@@ -163,15 +164,19 @@
       const maximum=eligible.length?Math.max(...eligible.map(row=>row.performance)):null;
       const best=eligible.filter(row=>row.performance===maximum);
       const fallback=finalRows.filter(row=>depth(row.round)===3);
-      const source=best.length?{kind:'regional',label:'Performance score',row:best[0],rows:best}
-        :fallback.length===1&&Number.isFinite(fallback[0].score)?{kind:'finals',label:fallback[0].scoreLabel,row:fallback[0],rows:fallback}:null;
+      const regional=best.length?{kind:'regional',label:'Performance score',score:maximum,row:best[0],rows:best}:null;
+      const finals=fallback.length===1&&Number.isFinite(fallback[0].score)?{kind:'finals',label:fallback[0].scoreLabel,score:fallback[0].score,row:fallback[0],rows:fallback}:null;
+      const candidateTie=!!regional&&!!finals&&regional.score===finals.score;
+      const source=method==='highest'&&finals&&(!regional||finals.score>regional.score)?finals:regional||finals;
       return {...record,baseline,incoming,rank:null,tie:false,
-        score:source?(source.kind==='regional'?source.row.performance:source.row.score):null,scoreSource:source,
+        score:source?.score??null,scoreSource:source,scoreCandidates:{regional,finals},candidateTie,
         status:incoming?'Supported move into Small DI; projected, not registration'
           :record.currentHistory.length?'Regional category projection; not verified registration'
             :'Current participation/category unconfirmed; retained Finals baseline',
-        scoreNote:source?source.kind==='regional'?'Highest available relevant regional performance, not necessarily latest.'
-          :'Actual 2026 Nationals Finals fallback; its published score type is retained.'
+        scoreNote:source?(candidateTie?'Regional and Finals candidates tie; regional source selected deterministically. '
+          :'')+(source.kind==='regional'?'Highest available relevant regional performance, not necessarily latest.'
+          :regional?'Actual 2026 Nationals Finals score is higher than the regional candidate; its published score type is retained.'
+          :'Actual 2026 Nationals Finals fallback; its published score type is retained.')
           :fallback.length>1?'Multiple published Finals scores; no fallback is chosen.'
             :'No usable relevant regional performance or published 2026 Nationals Finals score; unranked.'};
     }
@@ -220,7 +225,7 @@
       item.rank=index&&item.score===ranked[index-1].score?ranked[index-1].rank:index+1;
       item.tie=ranked.filter(other=>other.score===item.score).length>1;
     });
-    return {baselineCount:finals.length,ranked,review,unranked,excluded};
+    return {method,baselineCount:finals.length,ranked,review,unranked,excluded};
   }
   const api={segments,category,depth,deepest,build,simulate};
   if(typeof module!=='undefined')module.exports=api;else root.CheerOutlook=api;
