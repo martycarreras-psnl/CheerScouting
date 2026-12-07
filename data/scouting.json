@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-05T22:14:46.129363-05:00",
-  "retrievedAt": "2026-12-05T23:44:20.016214-05:00",
+  "asOf": "2026-12-07T08:23:27.053126-05:00",
+  "retrievedAt": "2026-12-07T08:24:47.641432-05:00",
   "year": 2026,
   "months": [
     10,
@@ -569,6 +569,24 @@
         "Small Varsity Game Day"
       ],
       "entries": 7,
+      "issues": []
+    },
+    {
+      "id": "16506561",
+      "name": "2026 UCA Keystone Regional",
+      "date": "2026-12-06",
+      "endDate": "2026-12-06",
+      "location": "Santander Arena · Reading, PA",
+      "url": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional",
+      "source": "https://tv.varsity.com/events/16506561/results",
+      "status": "collected",
+      "divisions": [
+        "Small Varsity",
+        "Small Varsity Coed",
+        "Small Varsity Coed Game Day",
+        "Small Varsity Game Day"
+      ],
+      "entries": 18,
       "issues": []
     }
   ],
@@ -8684,9 +8702,297 @@
       "source": "https://tv.varsity.com/events/16506556/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Small+Varsity+Intermediate%22%7D",
       "replay": null,
       "schoolId": "varsity:842"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-0-109262",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Smithtown High School East",
+      "teamDetail": "Smithtown High School East VA CH AL",
+      "rank": "1",
+      "raw": 82.5,
+      "deductions": 1.0,
+      "performance": 81.5,
+      "score": 81.5,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:109262"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-1-38423",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Easton Area High School",
+      "teamDetail": "Easton Area High School VA CH AL",
+      "rank": "2",
+      "raw": 85.1,
+      "deductions": 4.0,
+      "performance": 81.1,
+      "score": 81.1,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:38423"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-2-23250",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Central Bucks South High School",
+      "teamDetail": "Central Bucks South High School VA CH AL",
+      "rank": "3",
+      "raw": 81.3,
+      "deductions": 6.0,
+      "performance": 75.3,
+      "score": 75.3,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:23250"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-3-13144",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Bellwood-Antis High School",
+      "teamDetail": "Bellwood-Antis High School VA CH AL",
+      "rank": "4",
+      "raw": 70.2,
+      "deductions": 2.5,
+      "performance": 67.7,
+      "score": 67.7,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:13144"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-4-51220",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Interboro High School",
+      "teamDetail": "Interboro High School VA CH AL",
+      "rank": "5",
+      "raw": 70.2,
+      "deductions": 3.25,
+      "performance": 66.95,
+      "score": 66.95,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:51220"
+    },
+    {
+      "id": "16506561:Small Varsity:Finals:row-5-29831",
+      "eventId": "16506561",
+      "division": "Small Varsity",
+      "round": "Finals",
+      "team": "Downingtown East High School",
+      "teamDetail": "Downingtown East High School VA CH AL",
+      "rank": "6",
+      "raw": 70.4,
+      "deductions": 4.5,
+      "performance": 65.9,
+      "score": 65.9,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:29831"
+    },
+    {
+      "id": "16506561:Small Varsity Coed:Finals:row-0-18835",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Butler Area High School",
+      "teamDetail": "Butler Area High School VA CH AL",
+      "rank": "1",
+      "raw": 79.4,
+      "deductions": 2.0,
+      "performance": 77.4,
+      "score": 77.4,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:18835"
+    },
+    {
+      "id": "16506561:Small Varsity Coed:Finals:row-1-80194",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "New Oxford High School",
+      "teamDetail": "New Oxford High School VA CH AL",
+      "rank": "2",
+      "raw": 77.2,
+      "deductions": 1.25,
+      "performance": 75.95,
+      "score": 75.95,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:80194"
+    },
+    {
+      "id": "16506561:Small Varsity Coed:Finals:row-2-101466",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Quakertown Community High School",
+      "teamDetail": "Quakertown Community High School VA CH AL",
+      "rank": "3",
+      "raw": 77.1,
+      "deductions": 3.75,
+      "performance": 73.35,
+      "score": 73.35,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:101466"
+    },
+    {
+      "id": "16506561:Small Varsity Coed:Finals:row-3-47519",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed",
+      "round": "Finals",
+      "team": "Johnson City High School",
+      "teamDetail": "Johnson City High School VA CH AL",
+      "rank": "4",
+      "raw": 70.9,
+      "deductions": 2.0,
+      "performance": 68.9,
+      "score": 68.9,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:47519"
+    },
+    {
+      "id": "16506561:Small Varsity Coed Game Day:Finals:row-0-101466",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed Game Day",
+      "round": "Finals",
+      "team": "Quakertown Community High School",
+      "teamDetail": "Quakertown Community High School VA CH AL",
+      "rank": "1",
+      "raw": 88.3,
+      "deductions": 0.5,
+      "performance": 87.8,
+      "score": 87.8,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:101466"
+    },
+    {
+      "id": "16506561:Small Varsity Coed Game Day:Finals:row-1-80194",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed Game Day",
+      "round": "Finals",
+      "team": "New Oxford High School",
+      "teamDetail": "New Oxford High School VA CH AL",
+      "rank": "2",
+      "raw": 84.7,
+      "deductions": 0.0,
+      "performance": 84.7,
+      "score": 84.7,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:80194"
+    },
+    {
+      "id": "16506561:Small Varsity Coed Game Day:Finals:row-2-13185",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed Game Day",
+      "round": "Finals",
+      "team": "Bishop Shanahan High School",
+      "teamDetail": "Bishop Shanahan High School VA CH AL",
+      "rank": "3",
+      "raw": 84.3,
+      "deductions": 0.5,
+      "performance": 83.8,
+      "score": 83.8,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:13185"
+    },
+    {
+      "id": "16506561:Small Varsity Coed Game Day:Finals:row-3-47519",
+      "eventId": "16506561",
+      "division": "Small Varsity Coed Game Day",
+      "round": "Finals",
+      "team": "Johnson City High School",
+      "teamDetail": "Johnson City High School VA CH AL",
+      "rank": "4",
+      "raw": 83.3,
+      "deductions": 1.0,
+      "performance": 82.3,
+      "score": 82.3,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Coed+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:47519"
+    },
+    {
+      "id": "16506561:Small Varsity Game Day:Finals:row-0-104903",
+      "eventId": "16506561",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Souderton High School",
+      "teamDetail": "Souderton High School VA CH AL",
+      "rank": "1",
+      "raw": 90.4,
+      "deductions": 0.0,
+      "performance": 90.4,
+      "score": 90.4,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:104903"
+    },
+    {
+      "id": "16506561:Small Varsity Game Day:Finals:row-1-105329",
+      "eventId": "16506561",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Southern Lehigh High School",
+      "teamDetail": "Southern Lehigh High School VA CH AL",
+      "rank": "2",
+      "raw": 85.6,
+      "deductions": 0.0,
+      "performance": 85.6,
+      "score": 85.6,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:105329"
+    },
+    {
+      "id": "16506561:Small Varsity Game Day:Finals:row-2-40289",
+      "eventId": "16506561",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Freehold Township High School",
+      "teamDetail": "Freehold Township High School VA CH AL",
+      "rank": "3",
+      "raw": 82.6,
+      "deductions": 0.0,
+      "performance": 82.6,
+      "score": 82.6,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:40289"
+    },
+    {
+      "id": "16506561:Small Varsity Game Day:Finals:row-3-130886",
+      "eventId": "16506561",
+      "division": "Small Varsity Game Day",
+      "round": "Finals",
+      "team": "Upper Dublin High School",
+      "teamDetail": "Upper Dublin High School VA CH AL",
+      "rank": "4",
+      "raw": 82.2,
+      "deductions": 1.0,
+      "performance": 81.2,
+      "score": 81.2,
+      "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Small+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+      "replay": null,
+      "schoolId": "varsity:130886"
     }
   ],
-  "scope": "Events whose titles contain UCA and Regional, October 2026–January 2027, through December 05, 2026 Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded. Future schedule inventory is separate from published standings.",
+  "scope": "Events whose titles contain UCA and Regional, October 2026–January 2027, through December 07, 2026 Eastern. Small Varsity variants only; Junior Varsity and Non Tumbling excluded. Incremental new/pending events only; existing standings and scheduled source inventory are retained.",
   "catalogChecks": [
     "UCA Regional",
     "Regional"
@@ -8696,7 +9002,7 @@
   "notes": [
     "Scores are event-local, not a common cross-event ranking. Divisions and rounds may use different scoring rubrics.",
     "Results are a frozen snapshot, not a live feed. Open official source links for updates.",
-    "Coverage stops at December 05, 2026 Eastern; future competitions and events absent from the source catalog are not included.",
+    "Coverage stops at December 07, 2026 Eastern; events absent from discovery require a reviewed backfill.",
     "Team identity uses the exact program name supplied by Varsity. Team aliases are not automatically merged."
   ],
   "schemaVersion": 4,
@@ -8710,7 +9016,7 @@
       "state": "NY",
       "location": "Hofstra University - David S. Mack Complex",
       "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7361",
-      "status": "scheduled",
+      "status": "awaiting-results",
       "entries": null,
       "divisions": null,
       "resultsEventId": null,
@@ -8725,10 +9031,15 @@
       "state": "PA",
       "location": "Santander Arena",
       "source": "https://events.myvarsity.com/events/search?eventType=competitions&eventId=7365",
-      "status": "scheduled",
-      "entries": null,
-      "divisions": null,
-      "resultsEventId": null,
+      "status": "collected",
+      "entries": 18,
+      "divisions": [
+        "Small Varsity",
+        "Small Varsity Coed",
+        "Small Varsity Coed Game Day",
+        "Small Varsity Game Day"
+      ],
+      "resultsEventId": "16506561",
       "lastSeenAt": "2026-12-05T22:14:43.633675-05:00"
     },
     {
@@ -8792,11 +9103,11 @@
     "publicYear": "2024–2025",
     "privateYear": "2023–2024",
     "piaaSeason": "2026–2027 / 2027–2028",
-    "programs": 362,
-    "matched": 201,
+    "programs": 368,
+    "matched": 207,
     "reportedUca": 139,
-    "estimatedUca": 121,
-    "officialPiaa": 31,
+    "estimatedUca": 127,
+    "officialPiaa": 36,
     "reviewUca": 4,
     "unresolvedIdentity": 161
   },
@@ -8811,8 +9122,8 @@
     "nationalsRows": 1668,
     "piaaRows": 39,
     "nationalsMatched": 125,
-    "nationalsPossible": 104,
-    "piaaMatched": 12,
+    "nationalsPossible": 107,
+    "piaaMatched": 13,
     "piaaPossible": 5
   },
   "schools": [
@@ -11161,6 +11472,61 @@
         "rows": []
       },
       "pastPiaa": null
+    },
+    {
+      "id": "varsity:13144",
+      "varsityId": "13144",
+      "name": "Bellwood-Antis High School",
+      "city": "Bellwood",
+      "state": "PA",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "Bellwood-Antis HS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420330000917",
+      "candidates": [],
+      "enrollment": {
+        "total": 378,
+        "grades": {
+          "9": 106,
+          "10": 91,
+          "11": 84,
+          "12": 97
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420330000917",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DII",
+        "basis": "estimate",
+        "estimatedDivision": "DII",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": "2A",
+        "status": "official",
+        "femaleEnrollment": 150,
+        "district": 6,
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=6",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11241"
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": {
+        "status": "not-found",
+        "rows": []
+      }
     },
     {
       "id": "varsity:9479",
@@ -18155,6 +18521,118 @@
         ]
       },
       "pastPiaa": null
+    },
+    {
+      "id": "varsity:38423",
+      "varsityId": "38423",
+      "name": "Easton Area High School",
+      "city": "Easton",
+      "state": "PA",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "Easton Area HS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420885003482",
+      "candidates": [],
+      "enrollment": {
+        "total": 2778,
+        "grades": {
+          "9": 706,
+          "10": 667,
+          "11": 708,
+          "12": 697
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420885003482",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DI",
+        "basis": "estimate",
+        "estimatedDivision": "DI",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": "3A",
+        "status": "official",
+        "femaleEnrollment": 996,
+        "district": 11,
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=11",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11495"
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479046:23:15",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Semi-Finals - Group D/E/F",
+            "team": "Easton Area High School",
+            "teamDetail": "Easton Area High School",
+            "rank": "16",
+            "raw": 80.5,
+            "deductions": 0.0,
+            "score": 80.5,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479046:27:4",
+            "event": "UCA Nationals DI",
+            "date": "2026-02-06 – 2026-02-08",
+            "division": "Small Varsity D1",
+            "round": "Prelims - Group D",
+            "team": "Easton Area High School",
+            "teamDetail": "Easton Area High School",
+            "rank": "5",
+            "raw": 82.7,
+            "deductions": 0.0,
+            "score": 82.7,
+            "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": {
+        "status": "name-match",
+        "rows": [
+          {
+            "id": "piaa:3A Small Varsity:13",
+            "event": "PIAA States",
+            "date": "2026-01-10",
+            "division": "3A Small Varsity",
+            "round": "Finals",
+            "team": "Easton Area High School",
+            "teamDetail": "",
+            "rank": "13",
+            "raw": 81.0,
+            "deductions": 2.5,
+            "score": 78.5,
+            "rawLabel": "Base score",
+            "scoreLabel": "Total",
+            "cheer": 25.5,
+            "building": 31.3,
+            "overall": 24.2,
+            "source": "https://www.piaa.org/assets/web/documents/3A%20SMALL%20FINALS.pdf#page=1"
+          }
+        ]
+      }
     },
     {
       "id": "varsity:34721",
@@ -30050,6 +30528,80 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:80194",
+      "varsityId": "80194",
+      "name": "New Oxford High School",
+      "city": "New Oxford",
+      "state": "PA",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "New Oxford SHS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420655000017",
+      "candidates": [],
+      "enrollment": {
+        "total": 1229,
+        "grades": {
+          "9": 288,
+          "10": 306,
+          "11": 315,
+          "12": 320
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420655000017",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DII",
+        "basis": "estimate",
+        "estimatedDivision": "DII",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": "3A",
+        "status": "official",
+        "femaleEnrollment": 457,
+        "district": 3,
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=3",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11098"
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:8:9",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII",
+            "round": "Prelims - Group A",
+            "team": "New Oxford High School",
+            "teamDetail": "New Oxford High School",
+            "rank": "10",
+            "raw": 71.8,
+            "deductions": 1.0,
+            "score": 70.8,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          }
+        ]
+      },
+      "pastPiaa": {
+        "status": "not-found",
+        "rows": []
+      }
+    },
+    {
       "id": "varsity:75745",
       "varsityId": "75745",
       "name": "New Washington Middle/High School",
@@ -34381,6 +34933,61 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:101466",
+      "varsityId": "101466",
+      "name": "Quakertown Community High School",
+      "city": "Quakertown",
+      "state": "PA",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "Quakertown Community HS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=421989001128",
+      "candidates": [],
+      "enrollment": {
+        "total": 1570,
+        "grades": {
+          "9": 328,
+          "10": 395,
+          "11": 410,
+          "12": 437
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=421989001128",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DI",
+        "basis": "estimate",
+        "estimatedDivision": "DI",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": "3A",
+        "status": "official",
+        "femaleEnrollment": 648,
+        "district": 1,
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=1",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11024"
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": {
+        "status": "not-found",
+        "rows": []
+      }
+    },
+    {
       "id": "varsity:98257",
       "varsityId": "98257",
       "name": "Ralston High School",
@@ -37221,6 +37828,145 @@
             "rawLabel": "Raw score",
             "maxScore": null,
             "tie": false
+          }
+        ]
+      },
+      "pastPiaa": null
+    },
+    {
+      "id": "varsity:109262",
+      "varsityId": "109262",
+      "name": "Smithtown High School East",
+      "city": "SAINT JAMES",
+      "state": "NY",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "SMITHTOWN HIGH SCHOOL EAST",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=362706005839",
+      "candidates": [],
+      "enrollment": {
+        "total": 1403,
+        "grades": {
+          "9": 340,
+          "10": 324,
+          "11": 364,
+          "12": 375
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=362706005839",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DI",
+        "basis": "estimate",
+        "estimatedDivision": "DI",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": null,
+        "status": "outside-pa",
+        "femaleEnrollment": null
+      },
+      "pastNationals": {
+        "status": "possible",
+        "rows": [
+          {
+            "id": "nationals:14479050:6:3",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII",
+            "round": "Finals",
+            "team": "Smithtown High School East",
+            "teamDetail": "Smithtown East",
+            "rank": "4",
+            "raw": 82.0,
+            "deductions": 1.0,
+            "score": 81.0,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:9:0",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII",
+            "round": "Prelims - Group B",
+            "team": "Smithtown High School East",
+            "teamDetail": "Smithtown East",
+            "rank": "1",
+            "raw": 82.9,
+            "deductions": 0.0,
+            "score": 82.9,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:10:7",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII Game Day",
+            "round": "Finals",
+            "team": "Smithtown High School East",
+            "teamDetail": "Smithtown East",
+            "rank": "8",
+            "raw": 87.3,
+            "deductions": 0.0,
+            "score": 87.3,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": false
+          },
+          {
+            "id": "nationals:14479050:11:2",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII Game Day",
+            "round": "Semi-Finals",
+            "team": "Smithtown High School East",
+            "teamDetail": "Smithtown East",
+            "rank": "2",
+            "raw": 89.4,
+            "deductions": 0.0,
+            "score": 89.4,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": true
+          },
+          {
+            "id": "nationals:14479050:12:7",
+            "event": "UCA Nationals DII",
+            "date": "2026-01-30 – 2026-02-01",
+            "division": "Small Varsity Coed DII Game Day",
+            "round": "Prelims - Group A",
+            "team": "Smithtown High School East",
+            "teamDetail": "Smithtown East",
+            "rank": "7",
+            "raw": 86.7,
+            "deductions": 0.0,
+            "score": 86.7,
+            "source": "https://tv.varsity.com/events/14479050/results/?resultId=36951",
+            "scoreLabel": "Event score",
+            "rawLabel": "Raw score",
+            "maxScore": null,
+            "tie": true
           }
         ]
       },
@@ -40084,6 +40830,61 @@
       "pastPiaa": null
     },
     {
+      "id": "varsity:130886",
+      "varsityId": "130886",
+      "name": "Upper Dublin High School",
+      "city": "Fort Washington",
+      "state": "PA",
+      "cityType": "NCES location city",
+      "identityStatus": "directory",
+      "identityName": "Upper Dublin HS",
+      "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422439005078",
+      "candidates": [],
+      "enrollment": {
+        "total": 1272,
+        "grades": {
+          "9": 309,
+          "10": 295,
+          "11": 331,
+          "12": 337
+        },
+        "complete": true,
+        "year": "2024–2025",
+        "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422439005078",
+        "gradeSources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99"
+        ],
+        "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+      },
+      "uca": {
+        "division": "DII",
+        "basis": "estimate",
+        "estimatedDivision": "DII",
+        "reported": [],
+        "review": false
+      },
+      "piaa": {
+        "classification": "3A",
+        "status": "official",
+        "femaleEnrollment": 475,
+        "district": 1,
+        "season": "2026–2027 / 2027–2028",
+        "source": "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=1",
+        "schoolSource": "https://www.piaa.org/schools/directory/details.aspx?ID=11036"
+      },
+      "pastNationals": {
+        "status": "not-found",
+        "rows": []
+      },
+      "pastPiaa": {
+        "status": "not-found",
+        "rows": []
+      }
+    },
+    {
       "id": "varsity:130940",
       "varsityId": "130940",
       "name": "Upper St Clair High School",
@@ -42375,7 +43176,7 @@
     }
   ],
   "resultsRefresh": {
-    "checkedThrough": "2026-12-05T22:14:46.129363-05:00",
+    "checkedThrough": "2026-12-07T08:23:27.053126-05:00",
     "pendingEvents": [],
     "schoolAttempts": [
       {
@@ -44911,11 +45712,105 @@
         "attemptedAt": null,
         "reason": "Pre-incremental published evidence retained without re-fetch; this is not a new research certification.",
         "sources": []
+      },
+      {
+        "schoolId": "varsity:109262",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=362706005839&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=362706005839",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=362706005839&per_page=100&race=99&sex=99"
+        ]
+      },
+      {
+        "schoolId": "varsity:38423",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=420885003482&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420885003482",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420885003482&per_page=100&race=99&sex=99",
+          "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=11",
+          "https://www.piaa.org/schools/directory/details.aspx?ID=11495"
+        ]
+      },
+      {
+        "schoolId": "varsity:13144",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=420330000917&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420330000917",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420330000917&per_page=100&race=99&sex=99",
+          "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=6",
+          "https://www.piaa.org/schools/directory/details.aspx?ID=11241"
+        ]
+      },
+      {
+        "schoolId": "varsity:80194",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=420655000017&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420655000017",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=420655000017&per_page=100&race=99&sex=99",
+          "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=3",
+          "https://www.piaa.org/schools/directory/details.aspx?ID=11098"
+        ]
+      },
+      {
+        "schoolId": "varsity:101466",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=421989001128&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=421989001128",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=421989001128&per_page=100&race=99&sex=99",
+          "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=1",
+          "https://www.piaa.org/schools/directory/details.aspx?ID=11024"
+        ]
+      },
+      {
+        "schoolId": "varsity:130886",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=422439005078&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=422439005078",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=422439005078&per_page=100&race=99&sex=99",
+          "https://www.piaa.org/schools/classifications/sportDistrict.aspx?sportID=43&district=1",
+          "https://www.piaa.org/schools/directory/details.aspx?ID=11036"
+        ]
       }
     ]
   },
   "planning": {
-    "asOf": "2026-12-05T23:40:05.657137-05:00",
+    "asOf": "2026-12-07T08:23:27.053126-05:00",
     "scope": "All permitted Varsity sizes from the same qualifying UCA Regional events. Small rows are reused from the main results; only additional sizes are stored here. Junior High, Junior Varsity, recreational and Non Tumbling excluded. Regional category is a planning projection, not verified registration.",
     "events": [
       {
@@ -45712,6 +46607,31 @@
           "Small Varsity Game Day"
         ],
         "entries": 11,
+        "issues": []
+      },
+      {
+        "id": "16506561",
+        "name": "2026 UCA Keystone Regional",
+        "date": "2026-12-06",
+        "endDate": "2026-12-06",
+        "location": "Santander Arena · Reading, PA",
+        "url": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional",
+        "source": "https://tv.varsity.com/events/16506561/results",
+        "status": "collected",
+        "divisions": [
+          "Super Varsity Game Day",
+          "Varsity Coed Intermediate",
+          "Varsity Intermediate",
+          "Small Varsity",
+          "Small Varsity Coed",
+          "Small Varsity Coed Game Day",
+          "Small Varsity Game Day",
+          "Medium Varsity",
+          "Medium Varsity Game Day",
+          "Large Varsity",
+          "Large Varsity Game Day"
+        ],
+        "entries": 37,
         "issues": []
       }
     ],
@@ -57571,9 +58491,360 @@
         "source": "https://tv.varsity.com/events/16234046/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Game+Day+Varsity%22%7D",
         "replay": null,
         "schoolId": "varsity:125746"
+      },
+      {
+        "id": "16506561:Super Varsity Game Day:Finals:row-0-83435",
+        "eventId": "16506561",
+        "division": "Super Varsity Game Day",
+        "round": "Finals",
+        "team": "Neshaminy High School",
+        "teamDetail": "Neshaminy High School JV CH AL",
+        "rank": "1",
+        "raw": 87.2,
+        "deductions": 2.0,
+        "performance": 85.2,
+        "score": 85.2,
+        "source": "https://tv.varsity.com/events/16506561/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Super+Varsity+Game+Day%22%7D",
+        "replay": null,
+        "schoolId": "varsity:83435"
+      },
+      {
+        "id": "16506561:Varsity Coed Intermediate:Finals:row-0-125364",
+        "eventId": "16506561",
+        "division": "Varsity Coed Intermediate",
+        "round": "Finals",
+        "team": "Wallenpaupack High School",
+        "teamDetail": "Wallenpaupack High School VA CH AL",
+        "rank": "1",
+        "raw": 64.7,
+        "deductions": 7.0,
+        "performance": 64.1111,
+        "score": 64.1111,
+        "source": "https://tv.varsity.com/events/16506561/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Varsity+Coed+Intermediate%22%7D",
+        "replay": null,
+        "schoolId": "varsity:125364"
+      },
+      {
+        "id": "16506561:Varsity Intermediate:Finals:row-0-12205",
+        "eventId": "16506561",
+        "division": "Varsity Intermediate",
+        "round": "Finals",
+        "team": "Avon Grove High School",
+        "teamDetail": "Avon Grove High School VA CH AL",
+        "rank": "1",
+        "raw": 72.7,
+        "deductions": 1.0,
+        "performance": 79.6667,
+        "score": 79.6667,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Varsity+Intermediate%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:12205"
+      },
+      {
+        "id": "16506561:Varsity Intermediate:Finals:row-1-124055",
+        "eventId": "16506561",
+        "division": "Varsity Intermediate",
+        "round": "Finals",
+        "team": "Unionville High School",
+        "teamDetail": "Unionville High School VA CH AL",
+        "rank": "2",
+        "raw": 67.7,
+        "deductions": 0.0,
+        "performance": 75.2222,
+        "score": 75.2222,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Varsity+Intermediate%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:124055"
+      },
+      {
+        "id": "16506561:Varsity Intermediate:Finals:row-2-22180",
+        "eventId": "16506561",
+        "division": "Varsity Intermediate",
+        "round": "Finals",
+        "team": "Daniel Boone High School",
+        "teamDetail": "Daniel Boone High School VA CH AL",
+        "rank": "3",
+        "raw": 64.9,
+        "deductions": 2.5,
+        "performance": 69.3333,
+        "score": 69.3333,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Varsity+Intermediate%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:22180"
+      },
+      {
+        "id": "16506561:Varsity Intermediate:Finals:row-3-40289",
+        "eventId": "16506561",
+        "division": "Varsity Intermediate",
+        "round": "Finals",
+        "team": "Freehold Township High School",
+        "teamDetail": "Freehold Township High School VA CH AL",
+        "rank": "4",
+        "raw": 65.2,
+        "deductions": 4.5,
+        "performance": 67.4444,
+        "score": 67.4444,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Varsity+Intermediate%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:40289"
+      },
+      {
+        "id": "16506561:Medium Varsity:Finals:row-0-72554",
+        "eventId": "16506561",
+        "division": "Medium Varsity",
+        "round": "Finals",
+        "team": "Longwood High School",
+        "teamDetail": "Longwood High School VA CH AL",
+        "rank": "1",
+        "raw": 81.7,
+        "deductions": 0.5,
+        "performance": 81.2,
+        "score": 81.2,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:72554"
+      },
+      {
+        "id": "16506561:Medium Varsity:Finals:row-1-23243",
+        "eventId": "16506561",
+        "division": "Medium Varsity",
+        "round": "Finals",
+        "team": "Central Bucks East High School",
+        "teamDetail": "Central Bucks East High School VA CH AL",
+        "rank": "2",
+        "raw": 81.9,
+        "deductions": 3.5,
+        "performance": 78.4,
+        "score": 78.4,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:23243"
+      },
+      {
+        "id": "16506561:Medium Varsity:Finals:row-2-49862",
+        "eventId": "16506561",
+        "division": "Medium Varsity",
+        "round": "Finals",
+        "team": "Hazleton Area High School",
+        "teamDetail": "Hazleton Area High School VA CH CS",
+        "rank": "3",
+        "raw": 76.1,
+        "deductions": 5.5,
+        "performance": 70.6,
+        "score": 70.6,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:49862"
+      },
+      {
+        "id": "16506561:Medium Varsity:Finals:row-3-83176",
+        "eventId": "16506561",
+        "division": "Medium Varsity",
+        "round": "Finals",
+        "team": "Nazareth Area High School",
+        "teamDetail": "Nazareth Area High School VA CH AL",
+        "rank": "4",
+        "raw": 74.1,
+        "deductions": 7.0,
+        "performance": 67.1,
+        "score": 67.1,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:83176"
+      },
+      {
+        "id": "16506561:Medium Varsity Game Day:Finals:row-0-23243",
+        "eventId": "16506561",
+        "division": "Medium Varsity Game Day",
+        "round": "Finals",
+        "team": "Central Bucks East High School",
+        "teamDetail": "Central Bucks East High School VA CH AL",
+        "rank": "1",
+        "raw": 88.3,
+        "deductions": 0.5,
+        "performance": 87.8,
+        "score": 87.8,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:23243"
+      },
+      {
+        "id": "16506561:Medium Varsity Game Day:Finals:row-1-51220",
+        "eventId": "16506561",
+        "division": "Medium Varsity Game Day",
+        "round": "Finals",
+        "team": "Interboro High School",
+        "teamDetail": "Interboro High School VA CH AL",
+        "rank": "2",
+        "raw": 83.2,
+        "deductions": 0.0,
+        "performance": 83.2,
+        "score": 83.2,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:51220"
+      },
+      {
+        "id": "16506561:Medium Varsity Game Day:Finals:row-2-12205",
+        "eventId": "16506561",
+        "division": "Medium Varsity Game Day",
+        "round": "Finals",
+        "team": "Avon Grove High School",
+        "teamDetail": "Avon Grove High School VA CH AL",
+        "rank": "3",
+        "raw": 82.9,
+        "deductions": 0.0,
+        "performance": 82.9,
+        "score": 82.9,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:12205"
+      },
+      {
+        "id": "16506561:Medium Varsity Game Day:Finals:row-3-7595",
+        "eventId": "16506561",
+        "division": "Medium Varsity Game Day",
+        "round": "Finals",
+        "team": "Abington High School",
+        "teamDetail": "Abington High School VA CH AL",
+        "rank": "4",
+        "raw": 78.4,
+        "deductions": 0.0,
+        "performance": 78.4,
+        "score": 78.4,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Medium+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:7595"
+      },
+      {
+        "id": "16506561:Large Varsity:Finals:row-0-83436",
+        "eventId": "16506561",
+        "division": "Large Varsity",
+        "round": "Finals",
+        "team": "Neshaminy High School",
+        "teamDetail": "Neshaminy High School VA CH AL",
+        "rank": "1",
+        "raw": 86.0,
+        "deductions": 1.0,
+        "performance": 85.0,
+        "score": 85.0,
+        "source": "https://tv.varsity.com/events/16506561/results?facets=%7B%22class%22%3A+%22Cheer%22%2C+%22division%22%3A+%22Large+Varsity%22%7D",
+        "replay": null,
+        "schoolId": "varsity:83436"
+      },
+      {
+        "id": "16506561:Large Varsity Game Day:Finals:row-0-83176",
+        "eventId": "16506561",
+        "division": "Large Varsity Game Day",
+        "round": "Finals",
+        "team": "Nazareth Area High School",
+        "teamDetail": "Nazareth Area High School VA CH AL",
+        "rank": "1",
+        "raw": 88.6,
+        "deductions": 0.5,
+        "performance": 88.1,
+        "score": 88.1,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Large+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:83176"
+      },
+      {
+        "id": "16506561:Large Varsity Game Day:Finals:row-1-23250",
+        "eventId": "16506561",
+        "division": "Large Varsity Game Day",
+        "round": "Finals",
+        "team": "Central Bucks South High School",
+        "teamDetail": "Central Bucks South High School VA CH AL",
+        "rank": "2",
+        "raw": 88.3,
+        "deductions": 0.25,
+        "performance": 88.05,
+        "score": 88.05,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Large+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:23250"
+      },
+      {
+        "id": "16506561:Large Varsity Game Day:Finals:row-2-109262",
+        "eventId": "16506561",
+        "division": "Large Varsity Game Day",
+        "round": "Finals",
+        "team": "Smithtown High School East",
+        "teamDetail": "Smithtown High School East VA CH AL",
+        "rank": "3",
+        "raw": 84.4,
+        "deductions": 0.0,
+        "performance": 84.4,
+        "score": 84.4,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Large+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:109262"
+      },
+      {
+        "id": "16506561:Large Varsity Game Day:Finals:row-3-49862",
+        "eventId": "16506561",
+        "division": "Large Varsity Game Day",
+        "round": "Finals",
+        "team": "Hazleton Area High School",
+        "teamDetail": "Hazleton Area High School VA CH CS",
+        "rank": "4",
+        "raw": 83.3,
+        "deductions": 0.5,
+        "performance": 82.8,
+        "score": 82.8,
+        "source": "https://tv.varsity.com/events/16506561-2026-uca-keystone-regional/results/view-all?facets=%7B%22class%22%3A%22Cheer%22%2C%22division%22%3A%22Large+Varsity+Game+Day%22%2C%22roundName%22%3A%22Finals%22%7D",
+        "replay": null,
+        "schoolId": "varsity:49862"
       }
     ],
     "schools": [
+      {
+        "id": "varsity:7595",
+        "varsityId": "7595",
+        "name": "Abington High School",
+        "city": null,
+        "state": null,
+        "cityType": "Unresolved",
+        "identityStatus": "unresolved",
+        "identityName": null,
+        "identitySource": null,
+        "candidates": [
+          {
+            "id": "nces:250165000001",
+            "name": "Abington High",
+            "city": "Abington",
+            "state": "MA",
+            "year": "2024–2025",
+            "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=250165000001"
+          },
+          {
+            "id": "nces:420204003241",
+            "name": "Abington SHS",
+            "city": "Abington",
+            "state": "PA",
+            "year": "2024–2025",
+            "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420204003241"
+          }
+        ],
+        "enrollment": null,
+        "uca": {
+          "division": null,
+          "basis": "unknown",
+          "estimatedDivision": null,
+          "reported": [],
+          "review": false
+        },
+        "piaa": {
+          "classification": null,
+          "status": "unresolved",
+          "femaleEnrollment": null
+        },
+        "pastNationals": {
+          "status": "not-found",
+          "rows": []
+        },
+        "pastPiaa": null
+      },
       {
         "id": "varsity:7751",
         "varsityId": "7751",
@@ -66524,6 +67795,54 @@
           "division": "DI",
           "basis": "estimate",
           "estimatedDivision": "DI",
+          "reported": [],
+          "review": false
+        },
+        "piaa": {
+          "classification": null,
+          "status": "outside-pa",
+          "femaleEnrollment": null
+        },
+        "pastNationals": {
+          "status": "not-found",
+          "rows": []
+        },
+        "pastPiaa": null
+      },
+      {
+        "id": "varsity:22180",
+        "varsityId": "22180",
+        "name": "Daniel Boone High School",
+        "city": "Gray",
+        "state": "TN",
+        "cityType": "NCES location city",
+        "identityStatus": "directory",
+        "identityName": "Daniel Boone High School",
+        "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=470438001756",
+        "candidates": [],
+        "enrollment": {
+          "total": 1145,
+          "grades": {
+            "9": 295,
+            "10": 286,
+            "11": 279,
+            "12": 285
+          },
+          "complete": true,
+          "year": "2024–2025",
+          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=470438001756",
+          "gradeSources": [
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99"
+          ],
+          "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+        },
+        "uca": {
+          "division": "DII",
+          "basis": "estimate",
+          "estimatedDivision": "DII",
           "reported": [],
           "review": false
         },
@@ -76942,6 +78261,91 @@
         "pastPiaa": null
       },
       {
+        "id": "varsity:72554",
+        "varsityId": "72554",
+        "name": "Longwood High School",
+        "city": "MIDDLE ISLAND",
+        "state": "NY",
+        "cityType": "NCES location city",
+        "identityStatus": "directory",
+        "identityName": "LONGWOOD HIGH SCHOOL",
+        "identitySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=361923001753",
+        "candidates": [],
+        "enrollment": {
+          "total": 2946,
+          "grades": {
+            "9": 709,
+            "10": 753,
+            "11": 735,
+            "12": 749
+          },
+          "complete": true,
+          "year": "2024–2025",
+          "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=361923001753",
+          "gradeSources": [
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+            "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99"
+          ],
+          "caveat": "Historical enrollment estimate; eligible additional/cooperative students and current registration are unverified."
+        },
+        "uca": {
+          "division": "DI",
+          "basis": "estimate",
+          "estimatedDivision": "DI",
+          "reported": [],
+          "review": false
+        },
+        "piaa": {
+          "classification": null,
+          "status": "outside-pa",
+          "femaleEnrollment": null
+        },
+        "pastNationals": {
+          "status": "possible",
+          "rows": [
+            {
+              "id": "nationals:14479046:11:6",
+              "event": "UCA Nationals DI",
+              "date": "2026-02-06 – 2026-02-08",
+              "division": "Medium Varsity D1",
+              "round": "Semi-Finals - C/D",
+              "team": "Longwood High School",
+              "teamDetail": "",
+              "rank": "7",
+              "raw": 80.4,
+              "deductions": 0.0,
+              "score": 80.4,
+              "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+              "scoreLabel": "Performance score",
+              "rawLabel": "Raw score",
+              "maxScore": null,
+              "tie": false
+            },
+            {
+              "id": "nationals:14479046:15:6",
+              "event": "UCA Nationals DI",
+              "date": "2026-02-06 – 2026-02-08",
+              "division": "Medium Varsity D1",
+              "round": "Prelims - Group D",
+              "team": "Longwood High School",
+              "teamDetail": "Longwood Varsity Cheerleading",
+              "rank": "7",
+              "raw": 81.6,
+              "deductions": 0.0,
+              "score": 81.6,
+              "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+              "scoreLabel": "Event score",
+              "rawLabel": "Raw score",
+              "maxScore": null,
+              "tie": false
+            }
+          ]
+        },
+        "pastPiaa": null
+      },
+      {
         "id": "varsity:65785",
         "varsityId": "65785",
         "name": "Lumberton High School",
@@ -79305,6 +80709,82 @@
         "pastNationals": {
           "status": "not-found",
           "rows": []
+        },
+        "pastPiaa": null
+      },
+      {
+        "id": "varsity:83435",
+        "varsityId": "83435",
+        "name": "Neshaminy High School",
+        "city": null,
+        "state": null,
+        "cityType": "Unresolved",
+        "identityStatus": "unresolved",
+        "identityName": null,
+        "identitySource": null,
+        "candidates": [
+          {
+            "id": "nces:421641006455",
+            "name": "Neshaminy HS",
+            "city": "Langhorne",
+            "state": "PA",
+            "year": "2024–2025",
+            "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=421641006455"
+          }
+        ],
+        "enrollment": null,
+        "uca": {
+          "division": null,
+          "basis": "unknown",
+          "estimatedDivision": null,
+          "reported": [],
+          "review": false
+        },
+        "piaa": {
+          "classification": null,
+          "status": "unresolved",
+          "femaleEnrollment": null
+        },
+        "pastNationals": {
+          "status": "possible",
+          "rows": [
+            {
+              "id": "nationals:14479046:2:14",
+              "event": "UCA Nationals DI",
+              "date": "2026-02-06 – 2026-02-08",
+              "division": "Large Varsity D1",
+              "round": "Semi-Finals",
+              "team": "Neshaminy High School",
+              "teamDetail": "Neshaminy High School",
+              "rank": "15",
+              "raw": 77.3,
+              "deductions": 1.0,
+              "score": 76.3,
+              "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+              "scoreLabel": "Event score",
+              "rawLabel": "Raw score",
+              "maxScore": null,
+              "tie": false
+            },
+            {
+              "id": "nationals:14479046:43:15",
+              "event": "UCA Nationals DI",
+              "date": "2026-02-06 – 2026-02-08",
+              "division": "Super Varsity D1 Game Day",
+              "round": "Prelims - Group C",
+              "team": "Neshaminy High School",
+              "teamDetail": "Neshaminy High School",
+              "rank": "16",
+              "raw": 79.4,
+              "deductions": 1.0,
+              "score": 78.4,
+              "source": "https://tv.varsity.com/events/14479046/results/?resultId=36965",
+              "scoreLabel": "Event score",
+              "rawLabel": "Raw score",
+              "maxScore": null,
+              "tie": false
+            }
+          ]
         },
         "pastPiaa": null
       },
@@ -88148,6 +89628,36 @@
         "pastPiaa": null
       },
       {
+        "id": "varsity:125364",
+        "varsityId": "125364",
+        "name": "Wallenpaupack High School",
+        "city": null,
+        "state": null,
+        "cityType": "Unresolved",
+        "identityStatus": "unresolved",
+        "identityName": null,
+        "identitySource": null,
+        "candidates": [],
+        "enrollment": null,
+        "uca": {
+          "division": null,
+          "basis": "unknown",
+          "estimatedDivision": null,
+          "reported": [],
+          "review": false
+        },
+        "piaa": {
+          "classification": null,
+          "status": "unresolved",
+          "femaleEnrollment": null
+        },
+        "pastNationals": {
+          "status": "not-found",
+          "rows": []
+        },
+        "pastPiaa": null
+      },
+      {
         "id": "varsity:121263",
         "varsityId": "121263",
         "name": "Walnut Hills High School",
@@ -94115,6 +95625,60 @@
         "sources": [
           "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=201287000456",
           "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=363048004099"
+        ]
+      },
+      {
+        "schoolId": "varsity:83435",
+        "status": "unresolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Ambiguous directory or duplicate Varsity program name; no identity guessed.",
+        "sources": [
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=421641006455"
+        ]
+      },
+      {
+        "schoolId": "varsity:125364",
+        "status": "unresolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "No match in the dated public/private lookup index; identity unresolved.",
+        "sources": []
+      },
+      {
+        "schoolId": "varsity:22180",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=470438001756&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=470438001756",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=470438001756&per_page=100&race=99&sex=99"
+        ]
+      },
+      {
+        "schoolId": "varsity:72554",
+        "status": "resolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Targeted/cached historical evidence collected; registration and name-only Nationals remain unverified.",
+        "sources": [
+          "https://educationdata.urban.org/api/v1/schools/ccd/directory/2024/?ncessch_num=361923001753&per_page=100",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=361923001753",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-9/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-10/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-11/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99",
+          "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2024/grade-12/race/sex/?ncessch_num=361923001753&per_page=100&race=99&sex=99"
+        ]
+      },
+      {
+        "schoolId": "varsity:7595",
+        "status": "unresolved",
+        "attemptedAt": "2026-12-07T08:23:27.053126-05:00",
+        "reason": "Ambiguous directory or duplicate Varsity program name; no identity guessed.",
+        "sources": [
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=250165000001",
+          "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=420204003241"
         ]
       }
     ]
