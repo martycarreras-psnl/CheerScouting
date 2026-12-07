@@ -127,3 +127,12 @@ school detail sources, and rejects explicit school override loss. Manual schedul
 collection still validates pagination/counts.
 This intentionally flags source deletions/corrections for review rather than
 publishing silently truncated standings.
+# Separate championship archive v1
+
+`championship-results-2026.json` is independent of the regional v4 model and the retained `championships-2026.json` CV audit. Its machine-readable schema is `championship-results-2026.schema.json`; `scripts/championships.js` additionally validates unique IDs, every row's inventory metadata/provenance, finite/null scores and exact inventory row totals before browser rendering. `collect_championship_results.py --validate` runs JSON Schema, browser-semantic validation and exact retained-audit score equivalence before deployment.
+
+Root: `version:1`, `year:2026`, actual source-snapshot `retrievedAt`, three `events`, full `inventories`, `rows`, catalog `categories`, `excluded` divisions and explicit `gaps`. Events retain official name/date/source/notes. Inventories contain exact division/classification/routine, normalized `round` (Preliminaries, Semi-Finals, Finals), separate original `group`, official source URL, positive row count, and SHA-256 of the acquired PDF or CMS HTML.
+
+Each row preserves a source-scoped ID, inventory/event IDs, exact published `program` and `team` strings, original rank (including ties), raw/deductions/score as number or null, original `rawLabel`/`scoreLabel`, verbatim `advanced` annotation, named PIAA `components`, and official URL including PDF page where applicable. Zero is a score, not missing; scores/components are not recalculated. No regional Varsity IDs, inferred enrollment, assumed class or manual planning overrides are introduced into this archive.
+
+Exact published name/squad tracks are limited to one event and division; duplicate round candidates are not merged. Missing or differently named source records remain unknown, not failed advancement. The archive is manually recollected only from complete official source snapshots; weekly regional refresh never changes it or the CV audit.

@@ -459,3 +459,23 @@ The browser suite starts/stops its own local HTTP server, verifies JSON-only
 replacement and load errors, desktop filters/CSV/sidebar, exact popup focus,
 Escape/backdrop dismissal, and mobile single-scroll/sticky-header behavior.
 Repository-local Copilot instructions: [.github/skills/refresh-cheer-scouting](.github/skills/refresh-cheer-scouting/SKILL.md).
+# Complete 2026 championship results
+
+**Results → 2026 championships** is a separate historical explorer, also shareable at [#championships](https://martycarreras-psnl.github.io/CheerScouting/#championships). Choose PIAA States, UCA Nationals DI or DII, then division, round and published team name. Each result retains its original group, rank, score label, components, advancement annotation and official source. “See team progression” orders available source-scoped rounds; it never treats a missing round as elimination or joins current regional program IDs.
+
+The checked official inventories contain **847 round records / 64 complete tables**: all 17 PIAA PDFs (187 records: 119 preliminaries, 29 semi-finals, 39 finals), plus 47 Nationals Performance tables (660 records across 12 divisions). PIAA includes every published 2A/3A Small/Large round and combined Coed; the source does not assign separate 2A/3A Coed standings. UCA defines **Performance separately from Game Day** ([official rules/scoring](https://www.varsity.com/uca/school/competitions/rules-scoring/)); this archive excludes Game Day, Intermediate, Non-Tumbling and Non-Building, alongside non-Varsity categories. The existing Game Day scenario is unaffected.
+
+Every included published table was collected. Some Nationals divisions publish no preliminaries table; coverage explains this rather than inventing a round. Exact published program/team labels link only within one event/division. Conflicting same-round entries or squad labels remain unlinked; punctuation/name variants are not fuzzy-matched. Source-name tracks are **not certified school identity**. Source scores and unusual PIAA component values are transcribed, not recalculated.
+
+The independent authoritative files are `data/championship-results-2026.json` and its v1 schema. They do not replace the fixed CV Finals audit or change any of the six CV placements, overrides, regional filters, or weekly refresh. Pages validates both datasets before publication; the new area lazily fetches/validates its own JSON and shows an explicit error/retry instead of stale sampled data.
+
+```sh
+.venv/bin/python scripts/collect_championship_results.py --validate
+# Deliberate historical source recollection, not the weekly refresh:
+.venv/bin/python scripts/collect_championship_results.py --source-cache /path/to/official-snapshots --check
+.venv/bin/python scripts/collect_championship_results.py --source-cache /path/to/official-snapshots
+```
+
+Acquire all official PDFs from the [PIAA inventory](https://www.piaa.org/news/details.aspx?ID=4720). Save `piaa-links.json` as ordered `{label,url}` objects and `piaa-0.pdf` through `piaa-16.pdf`: preliminary Small 2A A, 3A A, 2A B, 3A B, then Large 2A, Large 3A, Coed; semi-finals then finals in Small 2A, Small 3A, Large 2A, Large 3A, Coed order. Preserve URLs/labels exactly; the parser checks titles, positions, headers, all original ranks and independently reviewed counts. A changed official layout/count must be reviewed, not bypassed.
+
+Nationals uses official event-hub API response snapshots: save `14479046-inventory.json`, `14479050-inventory.json`, and selected `36965.json`, `36966.json`, `36950.json`, `36951.json`. Obtain each with `collect_results.get('/api/experiences/web/event-hub/ID/results', {'resultId': 'CMS_ID'})`, omitting the second argument for inventories. The collector checks every catalog category and all full selected HTML tables, not preview rows. Direct PIAA downloads can return HTTP 403: acquire the same public PDFs through a working browser; do not treat a blocked request as missing results. Incomplete caches, parser/schema failures, and differences from the retained source scores abort before atomic replacement. Cached source acquisition timestamps remain unchanged on offline reruns.

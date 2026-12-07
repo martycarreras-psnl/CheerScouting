@@ -37,6 +37,8 @@ Automatic refresh runs Monday **08:00 UTC** (`0 8 * * 1`). Actions → **Refresh
 
 ## Troubleshooting
 
+The separate **Results → 2026 championships** archive uses `data/championship-results-2026.json` v1, not the fixed CV audit. Validate it with `python scripts/collect_championship_results.py --validate`. Weekly refresh must leave it untouched. Deliberate recollection requires a complete official source cache, parsed/validated using `--source-cache PATH --check` before atomic replacement; README documents the 17-PDF and four-CMS inventory. Never rebuild it from sampled Finals or infer identities/advancement from missing rounds. PIAA combined Coed remains Combined; Nationals Performance excludes Game Day and requested Intermediate/Non-Tumbling/Non-Building divisions.
+
 - HTTP, API shape, parser, pagination, or validation failures: the command must fail. Keep the prior JSON; inspect the failing URL/layout and fix the collector, never bypass validation.
 - Lost event/row IDs: review the complete source standings. The safety gate also flags legitimate source corrections; make a deliberate reviewed dataset update, not a relaxed automatic deletion rule.
 - New programs without unique dated lookup evidence remain fully shaped unknown identities with an explicit attempted reason. Review/refresh the lookup or retry the specific unresolved ID manually; preserve the original Varsity ID. A blocked NCES/PIAA request is a failure, not evidence of absence.
