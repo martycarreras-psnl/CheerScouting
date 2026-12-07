@@ -135,13 +135,13 @@ test('mobile filters, pagination, CSV and empty states share the same result set
   await expect(page.locator('.mobile-entry')).toHaveCount(100);
   const firstPage = await entryIds(page);
   await page.locator('#next-page').click();
-  await expect(page.locator('#page-label')).toHaveText('101–200 of 507 entries');
+  await expect(page.locator('#page-label')).toHaveText(`101–200 of ${data.rows.length} entries`);
   expect((await entryIds(page)).some(id => firstPage.includes(id))).toBeFalsy();
   await page.locator('[data-results-display="table"]').click();
-  await expect(page.locator('#page-label')).toHaveText('101–200 of 507 entries');
+  await expect(page.locator('#page-label')).toHaveText(`101–200 of ${data.rows.length} entries`);
   await page.locator('[data-results-display="list"]').click();
-  for (let index = 0; index < 4; index++) await page.locator('#next-page').click();
-  await expect(page.locator('.mobile-entry')).toHaveCount(7);
+  for (let index = 2; index < Math.ceil(data.rows.length/100); index++) await page.locator('#next-page').click();
+  await expect(page.locator('.mobile-entry')).toHaveCount(data.rows.length%100||100);
   await expect(page.locator('#next-page')).toBeDisabled();
   const division = data.rows[0].division;
   await page.locator('#no-divisions').click();

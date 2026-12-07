@@ -135,6 +135,11 @@ test('strong current evidence supersedes assumptions and conflicts with explicit
 test('missing current results retain labeled historical assumptions without fabricating attendance, identity or Finals scores',()=>{
   for(const manual of overrides.filter(row=>row.kind==='category-assumption')){
     const record=field(manual.segment).find(row=>row.priorHistory.some(prior=>prior.id===manual.priorId&&prior.source===manual.priorSource));
+    if(record.currentHistory.length){
+      expect(record.categoryAssumption).toBeNull();
+      expect(record.manualOverride).toBeUndefined();
+      continue;
+    }
     expect(record.currentHistory).toEqual([]);
     expect(record.categoryAssumption).toMatchObject({division:manual.division,provenance:'user-assumed'});
     expect(record.manualOverride).toBeUndefined();

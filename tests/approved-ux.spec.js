@@ -89,9 +89,10 @@ for(const width of [320,768,1440]){
     await expect(page.locator('#filter-body')).toBeHidden();
     await page.locator('#tab-coverage').click();
     await page.locator('#competition-status').selectOption('awaiting');
-    if(!data.resultsRefresh.pendingEvents.length)await expect(page.locator('#competition-list')).toContainText('No awaiting-results records');
+    const pendingCount=data.resultsRefresh.pendingEvents.length+data.scheduleEvents.filter(event=>['awaiting-results','no-longer-listed','in-progress'].includes(event.status)).length;
+    if(!pendingCount)await expect(page.locator('#competition-list')).toContainText('No awaiting-results records');
     await page.locator('#competition-status').selectOption('scheduled');
-    await expect(page.locator('#competition-list article')).toHaveCount(data.scheduleEvents.length);
+    await expect(page.locator('#competition-list article')).toHaveCount(data.scheduleEvents.filter(event=>event.status==='scheduled').length);
     await page.goBack();
     await expect(page.locator('#view-results')).toBeVisible();
     await page.locator('#filter-toggle').click();

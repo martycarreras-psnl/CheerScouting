@@ -37,6 +37,14 @@
     return data;
   }
   const nameKey=text=>text.trim().replace(/\s+/g,' ').toLowerCase();
+  function annotation(row){
+    if(row.division!=='3A Small Varsity'||row.round!=='Finals'||
+      row.source!=='https://www.piaa.org/assets/web/documents/3A%20SMALL%20FINALS.pdf#page=1')return '';
+    const program=row.program||row.team;
+    if(program==='Cumberland Valley High School')return '<aside class="piaa-annotation"><strong>Awarded 2nd at the event</strong> · Published PIAA: 3rd, 90.00. <a href="https://www.cvschools.org/article/2637022" target="_blank" rel="noopener noreferrer">CV School District: second / silver ↗</a>. Awarded placement is shown separately; published scores, sorting and simulations are unchanged.</aside>';
+    if(program==='Penn-Trafford High School')return '<aside class="piaa-annotation"><strong>Published PIAA: 2nd, 92.10.</strong> User-reported context: this published score and placement reflect a post-awards correction after a scoring calculation error was found. The timing and explanation are not independently verified; no ceremony score or placement is asserted. <a href="https://www.piaa.org/assets/web/documents/3A%20SMALL%20FINALS.pdf#page=1" target="_blank" rel="noopener noreferrer">Published PIAA Finals ↗</a></aside>';
+    return '';
+  }
   function progression(data,id){
     const selected=data.rows.find(row=>row.id===id);
     if(!selected)fail('unknown progression record');
@@ -161,7 +169,7 @@
       $('champ-division').value=divisions.includes(value)?value:'';
     }
     function scoreDetail(row){
-      return `<span>${esc(row.rawLabel)} ${precision(row.raw)} · Deductions ${precision(row.deductions)}</span>${Object.keys(row.components).length?'<span>'+Object.entries(row.components).map(([key,value])=>esc(key)+' '+precision(value)).join(' · ')+'</span>':''}<a href="${esc(row.source)}" target="_blank" rel="noopener noreferrer">Official ${row.eventId==='piaa'?'round PDF':'results'} ↗</a>`;
+      return `<span>${esc(row.rawLabel)} ${precision(row.raw)} · Deductions ${precision(row.deductions)}</span>${Object.keys(row.components).length?'<span>'+Object.entries(row.components).map(([key,value])=>esc(key)+' '+precision(value)).join(' · ')+'</span>':''}<a href="${esc(row.source)}" target="_blank" rel="noopener noreferrer">Official ${row.eventId==='piaa'?'round PDF':'results'} ↗</a>${annotation(row)}`;
     }
     function renderProgression(id,focus=false){
       selectedId=id;
@@ -186,6 +194,10 @@
       $('champ-count').textContent=`${rows.length} published round records · ${new Set(rows.map(row=>row.division)).size} divisions. Select a team’s progression to see its other safely linked rounds.`;
       $('champ-results').innerHTML=shown.length?shown.map(row=>`<article class="champ-result" data-champ-row="${esc(row.id)}"><div><h2>${esc(row.program)}</h2>${row.team&&row.team!==row.program?'<span class="small">'+esc(row.team)+'</span>':''}<p>${esc(row.division)} · ${esc(row.round)}${row.group?' · '+esc(row.group):''}</p><span>Place ${esc(row.rank)}${row.advanced?' · '+esc(row.advanced):''}</span></div><div class="champ-score"><strong>${precision(row.score)}</strong><span>${esc(row.scoreLabel)}</span></div><details><summary>Score details &amp; source</summary><div class="champ-details">${scoreDetail(row)}</div></details><button type="button" data-champ-progress="${esc(row.id)}" aria-label="${esc('See '+row.program+' progression in '+row.division)}">See team progression</button></article>`).join(''):'<p class="empty">No published results match these championship filters. This does not establish nonparticipation.</p>';
       $('champ-page').textContent=rows.length?`${page*25+1}–${page*25+shown.length} of ${rows.length}`:'0 records';
+      for(const row of shown){
+        const note=annotation(row);
+        if(note)element.querySelector(`[data-champ-row="${CSS.escape(row.id)}"]>div`).insertAdjacentHTML('beforeend',note);
+      }
       $('champ-prev').disabled=page===0;
       $('champ-next').disabled=(page+1)*25>=rows.length;
       renderProgression(selectedId);
@@ -235,7 +247,7 @@
     });
     return {open};
   }
-  const api={validate,progression,overlay,rounds,mount};
+  const api={validate,progression,overlay,annotation,rounds,mount};
   if(typeof module!=='undefined')module.exports=api;
   root.CheerChampionships=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

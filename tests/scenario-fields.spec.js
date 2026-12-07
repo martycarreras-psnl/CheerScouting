@@ -130,7 +130,7 @@ for(const width of [320,1440]){
     const cv=page.locator('[data-simulation-school="varsity:28567"]');
     await cv.locator('summary').click();
     await expect(cv).toContainText('Higher 2026 PIAA States Finals score');
-    await expect(cv.locator('a').first()).toHaveAttribute('href',audit.piaa.find(row=>row.team==='Cumberland Valley High School').source);
+    await expect(cv.getByRole('link',{name:'Published championship source ↗'}).first()).toHaveAttribute('href',audit.piaa.find(row=>row.team==='Cumberland Valley High School').source);
     await page.getByRole('button',{name:'How this works',exact:true}).click();
     await expect(page.locator('#info-content')).toContainText('UCA regional performance is not a predicted PIAA Total');
     await page.keyboard.press('Escape');

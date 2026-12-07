@@ -108,7 +108,7 @@ test('approved destinations retain filters, sorting, CSV and coverage', async ({
   expect(csv).toContain('Cumberland Valley');
   await page.locator('#tab-coverage').click();
   await expect(page.locator('#coverage-body tr')).toHaveCount(initial.events.length);
-  await expect(page.locator('#coverage-notice')).toContainText('December 5, 2026');
+  await expect(page.locator('#coverage-notice')).toContainText(new Date(initial.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',year:'numeric',month:'long',day:'numeric'}));
   expect(errors).toEqual([]);
 });
 
@@ -139,9 +139,9 @@ test('scheduled events remain separate from standings and are reachable on mobil
   await expect(page.locator('#totals')).toContainText(`${initial.events.length} results events`);
   await page.locator('#tab-coverage').click();
   await page.locator('#competition-status').selectOption('scheduled');
-  await expect(page.locator('#competition-list article')).toHaveCount(initial.scheduleEvents.length);
+  await expect(page.locator('#competition-list article')).toHaveCount(upcoming.length);
   await expect(page.locator('#competition-list article .badge').filter({hasText:'Scheduled / upcoming'})).toHaveCount(upcoming.length);
-  await expect(page.locator('#schedule-body tr')).toHaveCount(initial.scheduleEvents.length);
+  await expect(page.locator('#schedule-body tr')).toHaveCount(upcoming.length);
   await expect(page.locator('#schedule-body')).toContainText('Teams / divisions / entries not supplied');
   await expect(page.locator('#schedule-coverage')).toContainText(`${initial.scheduleResearch.sessionsChecked} sessions across ${initial.scheduleResearch.pagesChecked} pages`);
   await expect(page.locator('#schedule-body')).not.toContainText('Nationals');
@@ -159,12 +159,16 @@ test('scheduled events remain separate from standings and are reachable on mobil
   event.resultsEventId = 'test-event';
   event.entries = linked.events.at(-1).entries;
   event.divisions = linked.events.at(-1).divisions;
-  linked.asOf = linked.retrievedAt = event.date + 'T23:00:00-05:00';
   await page.route('**/data/scouting.json', route => route.fulfill({json: linked}));
   await page.reload();
   await expect(page.locator('#data-status')).toBeHidden();
   await page.locator('#tab-coverage').click();
-  await expect(page.locator('#schedule-body tr').first()).toContainText('Results collected');
+  await expect(page.locator('#schedule-body')).not.toContainText(event.name);
+  await expect(page.locator('#competition-list [data-competition="test-event"]')).toHaveCount(1);
+  await page.locator('#competition-status').selectOption('scheduled');
+  await expect(page.locator('#competition-list')).not.toContainText(event.name);
+  await page.locator('#competition-status').selectOption('awaiting');
+  await expect(page.locator('#competition-list')).not.toContainText(event.name);
 });
 
 test('incremental pending availability is visible without invented standings or scores', async ({page}) => {
