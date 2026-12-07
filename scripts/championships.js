@@ -43,7 +43,7 @@
     const candidates=data.rows.filter(row=>row.eventId===selected.eventId&&row.division===selected.division&&nameKey(row.program)===nameKey(selected.program));
     const labels=new Set(candidates.map(row=>nameKey(row.team)).filter(Boolean));
     const team=nameKey(selected.team);
-    const same=candidates.filter(row=>labels.size<=1||team&&nameKey(row.team)===team);
+    const same=candidates.filter(row=>row===selected||labels.size<=1||team&&nameKey(row.team)===team);
     const ambiguous=rounds.some(round=>same.filter(row=>row.round===round).length>1);
     const linked=ambiguous?[selected]:same;
     return {selected,rows:linked.slice().sort((a,b)=>rounds.indexOf(a.round)-rounds.indexOf(b.round)),
@@ -51,12 +51,104 @@
       unlinked:candidates.filter(row=>!linked.includes(row)),
       stages:rounds.map(round=>({round,published:data.inventories.some(inventory=>inventory.eventId===selected.eventId&&inventory.division===selected.division&&inventory.round===round),rows:linked.filter(row=>row.round===round)}))};
   }
+    function overlay(data,eventId,division){
+      if(!eventId.startsWith('nationals-')||!division)return [];
+      const seen=new Set(),tracks=[];
+      const candidates=data.rows.filter(row=>row.eventId===eventId&&row.division===division);
+      for(const row of candidates){
+        const result=progression(data,row.id);
+        const ids=result.rows.map(value=>value.id).sort();
+        const key=JSON.stringify(ids);
+        if(seen.has(key))continue;
+        seen.add(key);
+        const finals=result.rows.find(value=>value.round==='Finals');
+        tracks.push({id:ids[0],program:row.program,team:row.team,ambiguous:result.ambiguous,
+          finalsRank:finals?finals.rank:null,
+          points:rounds.map(round=>result.rows.find(value=>value.round===round)||null)});
+      }
+      tracks.sort((a,b)=>(a.finalsRank===null)-(b.finalsRank===null)||
+        (a.finalsRank!==null&&b.finalsRank!==null?Number.parseFloat(a.finalsRank)-Number.parseFloat(b.finalsRank):0)||
+        a.program.localeCompare(b.program)||a.team.localeCompare(b.team)||a.id.localeCompare(b.id));
+      return tracks;
+    }
   function mount(element){
     const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const precision=value=>value===null?'—':value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:20});
     const $=id=>element.querySelector('#'+id);
     let data=null,promise=null,page=0,selectedId=null;
     element.innerHTML=`<h1 id="championship-title" class="page-title">2026 championships</h1><p class="lede">PIAA States · UCA Nationals Performance · published rounds, not projections.</p><div id="championship-status" role="status">Choose championships to load the separate official-results snapshot.</div><button id="championship-retry" type="button" hidden>Retry championship data</button><div id="championship-content" hidden><p id="championship-freshness" class="small muted"></p><div class="filters champ-filters"><div class="field"><label for="champ-event">Championship</label><select id="champ-event"></select></div><div class="field"><label for="champ-division">Championship division</label><select id="champ-division"></select></div><div class="field"><label for="champ-round">Championship round</label><select id="champ-round"><option value="">All rounds</option>${rounds.map(round=>`<option>${round}</option>`).join('')}</select></div><div class="field"><label for="champ-search">Find a championship team</label><input id="champ-search" type="search" placeholder="Published program or team name"></div><button id="champ-reset" type="button">Reset championship filters</button></div><p class="small muted">Place belongs to its division, round and group. Performance excludes Game Day, Intermediate, Non-Tumbling and Non-Building. PIAA Coed is published as one combined division, not separate 2A/3A standings.</p><section id="champ-progression" hidden aria-labelledby="champ-progression-title"></section><p id="champ-count" role="status" class="small"></p><div id="champ-results"></div><div class="pager"><button id="champ-prev" type="button">Previous championship page</button><span id="champ-page"></span><button id="champ-next" type="button">Next championship page</button></div><details id="champ-coverage"><summary>Official source inventory &amp; coverage</summary><div id="champ-coverage-content"></div></details></div>`;
+    let overlayKey='',overlayTracks=[],overlaySelected=new Set();
+    const overlayRoot=document.createElement('section');
+    overlayRoot.id='champ-overlay';
+    $('champ-progression').before(overlayRoot);
+    function renderOverlay(){
+      const eventId=$('champ-event').value,division=$('champ-division').value;
+      overlayRoot.hidden=!eventId.startsWith('nationals-');
+      if(overlayRoot.hidden)return;
+      if(!division){overlayRoot.innerHTML='<h2>Division score overlay</h2><p class="small muted">Choose a Nationals division above to compare every team’s published round scores.</p>';return}
+      const pickerOpen=$('champ-team-picker')?.open||false;
+      const key=eventId+'|'+division;
+      if(key!==overlayKey){
+        overlayKey=key;overlayTracks=overlay(data,eventId,division);
+        overlaySelected=new Set(overlayTracks.map(track=>track.id));
+      }
+      overlayRoot.innerHTML=`<h2>Division score overlay</h2><p class="small muted">Scores, not round places · ${esc(division)}. All rounds are shown regardless of the standings search/round filter. Lines connect adjacent observed rounds only; gaps are not estimated. Groups and original score labels remain attached to each point.</p><details id="champ-team-picker"><summary>Choose teams · <span id="champ-overlay-selected"></span></summary><div class="row"><button type="button" id="champ-overlay-all">Select all teams</button><button type="button" id="champ-overlay-clear">Clear teams</button></div><p class="small muted">Finalists first, in published Finals order; ties retain their place. Others follow alphabetically with no invented Finals place.</p><div class="champ-team-options">${overlayTracks.map((track,index)=>`<label><input type="checkbox" value="${esc(track.id)}" ${overlaySelected.has(track.id)?'checked':''}><span>${index+1}. ${esc(track.program)}${track.team&&track.team!==track.program?' · '+esc(track.team):''} — ${track.finalsRank!==null?'Finals place '+esc(track.finalsRank):'No Finals record'}${track.ambiguous?' · Identity ambiguity; source-scoped only':''}</span></label>`).join('')}</div></details><p class="small muted">Exact source-name/squad tracks, not verified school identities. Ambiguous same-round entrants appear only as isolated records, never stitched. Click or focus a point for its original values and source.</p><div id="champ-overlay-plot"></div><p id="champ-overlay-point" role="status" class="small">Choose a point to inspect its score.</p><details id="champ-overlay-values"><summary>Finals-ordered legend &amp; accessible score values</summary><div id="champ-overlay-legend"></div></details>`;
+      $('champ-team-picker').open=pickerOpen;
+      $('champ-team-picker').onkeydown=event=>{if(event.key==='Escape'){$('champ-team-picker').open=false;$('champ-team-picker').querySelector('summary').focus()}};
+      const paint=()=>{
+        const visible=overlayTracks.filter(track=>overlaySelected.has(track.id));
+        $('champ-overlay-selected').textContent=`${visible.length} of ${overlayTracks.length}`;
+        const numeric=visible.flatMap(track=>track.points.filter(point=>point&&point.score!==null).map(point=>point.score));
+        const low=numeric.length?Math.floor(Math.min(...numeric)-1):0,high=numeric.length?Math.ceil(Math.max(...numeric)+1):100;
+        const x=index=>68+index*256,y=score=>270-(score-low)/(high-low)*220;
+        const color=index=>`hsl(${(index*137.508)%360} 65% 32%)`;
+        let svg='<svg viewBox="0 0 640 325" role="group" aria-label="Nationals division published scores across rounds">';
+        for(let tick=0;tick<=4;tick++){
+          const value=low+(high-low)*tick/4;
+          svg+=`<line x1="68" x2="580" y1="${y(value)}" y2="${y(value)}" stroke="#d7d9df"/><text x="58" y="${y(value)+4}" text-anchor="end">${precision(value)}</text>`;
+        }
+        svg+='<text x="68" y="22">Published round score · zoomed scale</text>';
+        rounds.forEach((round,index)=>{svg+=`<text x="${x(index)}" y="308" text-anchor="middle">${round}</text>`});
+        for(const track of visible){
+          const index=overlayTracks.indexOf(track),stroke=color(index);
+          track.points.forEach((point,i)=>{
+            if(!point||point.score===null)return;
+            const prior=track.points[i-1];
+            if(prior&&prior.score!==null)svg+=`<line data-overlay-line="${esc(track.id)}" x1="${x(i-1)}" x2="${x(i)}" y1="${y(prior.score)}" y2="${y(point.score)}" stroke="${stroke}" stroke-width="2" opacity=".7"/>`;
+            const label=`${track.program} · ${point.round} · ${point.group||'Unsplit standings'} · ${point.scoreLabel} ${precision(point.score)}`;
+            svg+=`<circle data-overlay-point="${esc(point.id)}" tabindex="0" role="button" aria-label="${esc(label)}" cx="${x(i)}" cy="${y(point.score)}" r="5" fill="${stroke}" stroke="white"><title>${esc(label)}</title></circle>`;
+          });
+        }
+        svg+='</svg>';
+        $('champ-overlay-plot').innerHTML=visible.length?svg+(visible.length<=8?'<div class="champ-visible-key">'+visible.map(track=>`<span><b style="color:${color(overlayTracks.indexOf(track))}" aria-hidden="true">●</b> ${esc(track.program)} · ${track.finalsRank!==null?'Finals '+esc(track.finalsRank):'No Finals record'}</span>`).join('')+'</div>':''):'<p class="empty">No teams selected. Choose multiple teams or select all to restore the overlay.</p>';
+        $('champ-overlay-legend').innerHTML=visible.map(track=>{
+          const index=overlayTracks.indexOf(track);
+          return `<article data-overlay-track="${esc(track.id)}"><h3><span style="color:${color(index)}" aria-hidden="true">●</span> ${esc(track.program)}${track.team&&track.team!==track.program?' · '+esc(track.team):''} · ${track.finalsRank!==null?'Finals place '+esc(track.finalsRank):'No Finals record'}${track.ambiguous?' · Identity ambiguity':''}</h3>${rounds.map((round,i)=>{
+            const point=track.points[i];
+            return `<p>${round}: ${point?`${esc(point.scoreLabel)} ${precision(point.score)} · ${esc(point.group||'Unsplit standings')} · <a href="${esc(point.source)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:'No safely linked record — not an inferred failure'}</p>`;
+          }).join('')}</article>`;
+        }).join('');
+        $('champ-overlay-point').textContent='Choose a point to inspect its score.';
+      };
+      $('champ-team-picker').onchange=event=>{
+        const input=event.target;
+        if(input.type!=='checkbox')return;
+        if(input.checked)overlaySelected.add(input.value);else overlaySelected.delete(input.value);
+        paint();
+      };
+      $('champ-overlay-all').onclick=()=>{overlaySelected=new Set(overlayTracks.map(track=>track.id));overlayRoot.querySelectorAll('input').forEach(input=>input.checked=true);paint()};
+      $('champ-overlay-clear').onclick=()=>{overlaySelected.clear();overlayRoot.querySelectorAll('input').forEach(input=>input.checked=false);paint()};
+      const inspect=event=>{
+        const target=event.target.closest('[data-overlay-point]');
+        if(!target)return;
+        const point=data.rows.find(row=>row.id===target.dataset.overlayPoint);
+        $('champ-overlay-point').innerHTML=`<strong>${esc(point.program)}</strong> · ${esc(point.team)} · ${point.round} · ${esc(point.group||'Unsplit standings')} · ${esc(point.scoreLabel)} ${precision(point.score)} · <a href="${esc(point.source)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`;
+      };
+      $('champ-overlay-plot').onfocusin=inspect;
+      $('champ-overlay-plot').onclick=inspect;
+      $('champ-overlay-plot').onkeydown=event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();inspect(event)}};
+      paint();
+    }
     function updateUrl(){
       const params=new URLSearchParams();
       for(const [id,key] of [['champ-event','event'],['champ-division','division'],['champ-round','round'],['champ-search','q']])if($(id).value)params.set(key,$(id).value);
@@ -85,6 +177,7 @@
       if(focus){$('champ-progression-title').focus();$('champ-progression').scrollIntoView({block:'start'})}
     }
     function render(){
+      renderOverlay();
       const q=nameKey($('champ-search').value);
       const rows=data.rows.filter(row=>row.eventId===$('champ-event').value&&(!$('champ-division').value||row.division===$('champ-division').value)&&(!$('champ-round').value||row.round===$('champ-round').value)&&(!q||nameKey(row.program+' '+row.team).includes(q)));
       rows.sort((a,b)=>a.division.localeCompare(b.division)||rounds.indexOf(a.round)-rounds.indexOf(b.round)||a.group.localeCompare(b.group)||Number(a.rank)-Number(b.rank)||a.program.localeCompare(b.program));
@@ -142,7 +235,7 @@
     });
     return {open};
   }
-  const api={validate,progression,rounds,mount};
+  const api={validate,progression,overlay,rounds,mount};
   if(typeof module!=='undefined')module.exports=api;
   root.CheerChampionships=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

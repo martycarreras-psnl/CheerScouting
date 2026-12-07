@@ -469,6 +469,8 @@ Every included published table was collected. Some Nationals divisions publish n
 
 The independent authoritative files are `data/championship-results-2026.json` and its v1 schema. They do not replace the fixed CV Finals audit or change any of the six CV placements, overrides, regional filters, or weekly refresh. Pages validates both datasets before publication; the new area lazily fetches/validates its own JSON and shows an explicit error/retry instead of stale sampled data.
 
+Select a **Nationals division** for its score overlay: every source-scoped team is selected initially, with ordered rounds on the x-axis and original published scores on a zoomed y-axis. The multi-select team dropdown and accessible legend are ordered by published Finals place (ties preserved), followed by non-Finalists alphabetically labeled “No Finals record.” Clear/select-all controls focus the overlay; click or keyboard-focus points for exact values and official sources. Standings search/round filters do not hide overlay rounds. Missing scores/rounds break lines; ambiguous same-round entrants remain isolated points, never stitched. Scores are not normalized, and line segments between adjacent observations are visual guides, not additional observed scores.
+
 ```sh
 .venv/bin/python scripts/collect_championship_results.py --validate
 # Deliberate historical source recollection, not the weekly refresh:
