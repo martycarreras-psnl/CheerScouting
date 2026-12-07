@@ -71,10 +71,70 @@ notes preserve the source's definitions (District 3: Score 1 Music Building,
 Score 2 Music Overall, Score 3 Cheer). Names
 are source observations, not school-ID matches, and are never merged across
 districts/divisions. Coverage includes checked links, source caveats and table
-counts. Regional weekly/manual refresh, its watermark, CV scenarios, school
-overrides and the fixed 2026 championships remain untouched.
+counts. Regional collection and its watermark, CV scenarios, school
+overrides and the fixed 2026 championships remain isolated.
 
-There is **no new automation**. For a deliberate reviewed District 3 re-import,
+The existing **Refresh regional results** action now checks districts as well,
+on the same **Monday 08:00 UTC** schedule (`0 8 * * 1`) and its existing
+**Run workflow** option. There is no separate automation or schedule.
+Regional and district collectors run independently. Valid changes to either
+JSON trigger one validated commit and Pages deployment, even when the other
+collector requires attention. Source/network/parser failures or unsupported
+results produce a failed Actions outcome and per-district diagnostics; they
+cannot remove or replace retained standings. Metadata reporting those failures
+can be published alongside valid independent changes.
+
+```sh
+python scripts/refresh_districts.py --check-live  # discover/validate without writing
+python scripts/refresh_districts.py               # validated atomic district update
+```
+
+**Automatic discovery is not universal automatic import.** Only the reviewed
+District 3 complete-sheet format can currently import standings; its separate
+order-of-finish sheet is cross-checked. Existing published sheets are fetched
+to compare fingerprints, never automatically replaced on correction. Newly
+discovered result formats, unknown seasons, changed published PDFs, inaccessible
+pages and possible inline standings require a reviewed adapter/source correction,
+not a guessed parse or a successful completeness claim. A new unsupported
+publication therefore alerts the Monday action rather than immediately appearing
+as imported scores.
+
+The bounded official-source inventory covers all 12 districts:
+
+| District | Automatically monitored discovery surface |
+| --- | --- |
+| 1 | Competitive Spirit general/championship information pages |
+| 2 | Cheer championship page and Competitive Spirit category |
+| 3 | Official Competitive Spirit sports navigation, complete results and companion order of finish |
+| 4 | 2026-27 championship calendar's Spirit row and its linked official Drive document |
+| 5 | Sports index's Competitive Cheer information block |
+| 6 | Cheer page and its embedded official sport-chair information |
+| 7 | WPIAL championship page's structured schedule/results content |
+| 8 | Pittsburgh Public Schools official athletics homepage; no dedicated current Spirit result index is verified |
+| 9 | Official Competitive Spirit news category, with article dates |
+| 10 | Official tournaments page's hosted structured Spirit assets |
+| 11 | Official Competitive Spirit page |
+| 12 | Official Competitive Cheer page |
+
+Discovery also follows one level of same-site sport pages, with explicit link,
+download-size and host limits. It is not a general web search or an exhaustive
+archive crawl. The District 4 Drive PDF was inspected: it is the **2026-27
+championship handbook**, not results. Its reviewed SHA-256 is checked; changed
+contents require review. The old, mislabeled District 5 golf link is not a Spirit
+results source. District 8's generic page and unlinked/external result hosts remain
+coverage limitations. A new host, viewer, image-only PDF or changed site layout
+must be reviewed rather than silently skipped.
+
+Optional `automation` metadata records each district's state and candidate/source
+links in the coverage directory. `recordedAt` is the time that **state changed**,
+not the last Monday execution or an all-district completeness checkpoint.
+Equivalent checks preserve bytes/timestamps; the first metadata addition is a
+valid dataset change. The manual source snapshot `checkedAt`, dated upcoming/
+unverified findings, existing rows and source inventories remain intact.
+New supported inventories get their own `verifiedAt`; an elapsed scheduled date
+alone never becomes proof of completion or unpublished results.
+
+For a deliberate reviewed District 3 re-import,
 download the actual PDF using the official page's Download/View Full Screen link
 (the `.pdf` page itself may return an HTML viewer), then:
 
@@ -91,6 +151,8 @@ it validates a temporary candidate before atomic replacement and rejects
 concurrent disk edits. Adding another district requires reviewing its entire
 official source and inventory, preserving original labels/ranks/precision/ties,
 and updating only the independent dataset and its dated coverage findings.
+Add/test its discovery and complete-results adapter before promising automatic
+capture. Do not relax inventory checks to make an unfamiliar source pass.
 Do not advance the all-district `checkedAt` for a single-district recheck.
 The versioned [district contract](data/district-results-2026-2027.schema.json)
 and runtime validator reject partial/inconsistent inventories; Pages validates

@@ -8,6 +8,16 @@ const outlook=require('../scripts/outlook.js');
 const protectedPaths=['data/scouting.json','data/championships-2026.json','data/championship-results-2026.json','scripts/outlook.js','scripts/outlook-overrides.js'];
 const baseline=protectedPaths.map(path=>fs.readFileSync(path));
 const cloned=()=>structuredClone(data);
+const monitored=()=>{
+  const changed=cloned();
+  changed.automation={version:1,policy:'Bounded official-source discovery, not statewide completeness.',districts:changed.districts.map(district=>({
+    number:district.number,status:district.number===8?'error':district.number===3?'unchanged':'pending',
+    reason:district.number===8?'HTTP 403: official source inaccessible; retained results unchanged.':'No additional supported results captured.',
+    recordedAt:'2026-12-14T03:00:00-05:00',indexes:[district.evidence[0].url],documents:[],
+    candidates:district.number===3?[{url:changed.inventories[0].source,label:'2026-27 Complete Results',season:'current',sha256:changed.inventories[0].sourceSha256,status:'unchanged'}]:[]
+  }))};
+  return changed;
+};
 
 test('district contract preserves complete source observations and rejects corrupt, prior-season and unsupported status data',()=>{
   model.validate(data);
@@ -47,6 +57,38 @@ test('district selection keeps ties, rounds, groups, zero/null and joint source 
   expect(rows.find(row=>row.id==='missing-score').score).toBeNull();
   expect(model.select(changed,{district:'5',q:base.team,round:'Finals'})).toEqual([missing]);
   expect(model.select(changed,{district:'1'})).toHaveLength(0);
+});
+test('optional district monitor validates all twelve states without advancing manual source coverage',()=>{
+  const changed=monitored();
+  model.validate(changed);
+  expect(changed.checkedAt).toBe(data.checkedAt);
+  const edits=[
+    bad=>bad.automation.districts.pop(),
+    bad=>bad.automation.districts[1].number=1,
+    bad=>bad.automation.districts[0].status='complete',
+    bad=>bad.automation.districts[0].recordedAt='yesterday',
+    bad=>bad.automation.districts[0].indexes=['javascript:alert(1)'],
+    bad=>bad.automation.districts[2].candidates[0].sha256='bad',
+    bad=>bad.automation.districts[2].candidates[0].season='old',
+    bad=>bad.inventories[0].verifiedAt='not a timestamp'
+  ];
+  for(const edit of edits){const bad=structuredClone(changed);edit(bad);expect(()=>model.validate(bad)).toThrow(/District data/)}
+});
+test('monitoring failures and state timestamps are visible without hiding retained comparisons',async({page})=>{
+  const changed=monitored();
+  changed.automation.districts[7].reason+=' <script>throw new Error("not executable")</script>';
+  await page.route('**/data/district-results-2026-2027.json',route=>route.fulfill({json:changed}));
+  await page.goto('/#districts');
+  await expect(page.locator('[data-district-row]')).toHaveCount(27);
+  await expect(page.locator('#district-snapshot time')).toHaveAttribute('datetime',data.checkedAt);
+  await page.locator('#district-coverage>summary').click();
+  const district8=page.locator('.district-coverage-item').filter({has:page.locator('a[href="#districts?district=8"]')});
+  await expect(district8).toContainText('HTTP 403: official source inaccessible');
+  await expect(district8).toContainText('not a completeness or last-job checkpoint');
+  await expect(district8.locator('script')).toHaveCount(0);
+  await expect(page.locator('#district-directory a').filter({hasText:'2026-27 Complete Results'})).toHaveAttribute('href',data.inventories[0].source);
+  await page.locator('#regional-scope').click();
+  await expect(page.locator('#regional-results')).toBeVisible();
 });
 test('comparison tables isolate source, division, round, group and unlike score columns',()=>{
   const base=data.rows[0];

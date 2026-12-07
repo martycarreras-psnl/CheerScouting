@@ -1,8 +1,9 @@
-"""Deliberate, independent district source import; never part of regional refresh."""
+"""Validate district data or deliberately import a reviewed District 3 PDF."""
 
 import argparse
 from collections import Counter
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -71,6 +72,47 @@ def validate(path):
     schema = json.loads((ROOT / "data/district-results-2026-2027.schema.json").read_text())
     Draft202012Validator(schema).validate(json.loads(Path(path).read_text()))
 
+def district3_inventory(raw):
+    return {
+        "id": "d3-complete", "districts": [3], "season": "2026-2027",
+        "name": "District III WellSpan Health Competitive Spirit Championship",
+        "eventDate": "2026-12-05", "source": SOURCE,
+        "sourceSha256": hashlib.sha256(raw).hexdigest(),
+        "rows": sum(EXPECTED.values()), "divisions": EXPECTED.copy(),
+        "notes": [
+            "All five division tables and both AA/AAA ranking columns retained; no round name is published.",
+            "The sheet states SIX AA ADVANCE, TWELVE AAA ADVANCE and DIVISION WINNERS AUTO QUALIFY, and colors some ranking cells yellow or green without a color legend or per-team status field. Rules and highlights are not converted into individual qualification statuses.",
+            "Score 1 = Music Building; Score 2 = Music Overall; Score 3 = Cheer, as labeled on the sheet.",
+            "Original published team names and score precision are retained. The separate order-of-finish PDF uses Central Dauphin East for CD East and Northern for Northern York.",
+            "No same-name school is linked to a Varsity ID or CV scenario."
+        ]
+    }
+
+
+def check_district3_finish(raw, rows):
+    reader = PdfReader(BytesIO(raw))
+    if len(reader.pages) != 1:
+        raise ValueError("District 3 order-of-finish page inventory changed")
+    text = reader.pages[0].extract_text()
+    if not re.search(r"2026-(?:20)?27", text) or "COMPETITIVE SPIRIT" not in text.upper():
+        raise ValueError("District 3 order-of-finish season/title changed")
+    divisions = {"Coed Division": "AAA CO-ED", "Class 2A Small Squad": "AA Small",
+                 "Class 3A Small Squad": "AAA Small", "Class 2A Large Squad": "AA Large",
+                 "Class 3A Large Squad": "AAA Large"}
+    aliases = {"Central Dauphin East": "CD East", "Northern": "Northern York"}
+    found, division = [], None
+    for line in text.splitlines():
+        line = line.strip()
+        if line in divisions:
+            division = divisions[line]
+        match = re.fullmatch(r"(\d+)\.\s+(.+?)\s+(\d+\.\d+)", line)
+        if match:
+            rank, team, score = match.groups()
+            found.append((division, rank, aliases.get(team, team), float(score)))
+    expected = [(row["division"], row["rank"], row["team"], row["score"]) for row in rows if row["inventoryId"] == "d3-complete"]
+    if len(found) != 27 or (expected and sorted(found) != sorted(expected)):
+        raise ValueError("District 3 companion results differ from retained complete standings")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -86,24 +128,14 @@ def main():
     before = DATA.read_bytes()
     data = json.loads(before)
     rows = parse_district3(args.district3_pdf)
-    inventory = {
-        "id": "d3-complete", "districts": [3], "season": "2026-2027",
-        "name": "District III WellSpan Health Competitive Spirit Championship",
-        "eventDate": "2026-12-05", "source": SOURCE,
-        "sourceSha256": hashlib.sha256(args.district3_pdf.read_bytes()).hexdigest(),
-        "rows": len(rows), "divisions": EXPECTED,
-        "notes": [
-            "All five division tables and both AA/AAA ranking columns retained; no round name is published.",
-            "The sheet states SIX AA ADVANCE, TWELVE AAA ADVANCE and DIVISION WINNERS AUTO QUALIFY, and colors some ranking cells yellow or green without a color legend or per-team status field. Rules and highlights are not converted into individual qualification statuses.",
-            "Score 1 = Music Building; Score 2 = Music Overall; Score 3 = Cheer, as labeled on the sheet.",
-            "Original published team names and score precision are retained. The separate order-of-finish PDF uses Central Dauphin East for CD East and Northern for Northern York.",
-            "No same-name school is linked to a Varsity ID or CV scenario."
-        ]
-    }
+    inventory = district3_inventory(args.district3_pdf.read_bytes())
+    old_inventory = next((item for item in data["inventories"] if item["id"] == inventory["id"]), None)
+    if old_inventory and old_inventory.get("sourceSha256") == inventory["sourceSha256"] and "verifiedAt" in old_inventory:
+        inventory["verifiedAt"] = old_inventory["verifiedAt"]
     if args.check:
         if [row for row in data["rows"] if row["inventoryId"] == inventory["id"]] != rows:
             raise ValueError("Published district rows differ from complete official source")
-        if next((item for item in data["inventories"] if item["id"] == inventory["id"]), None) != inventory:
+        if old_inventory != inventory:
             raise ValueError("Published source inventory/hash differs")
         validate(DATA)
         return

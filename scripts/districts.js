@@ -10,12 +10,27 @@
   const text=value=>typeof value==='string'&&value.trim().length>0;
   const url=value=>text(value)&&/^https:\/\/[^\s]+$/.test(value);
   const date=value=>text(value)&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&value>='2026-07-01'&&value<='2027-06-30'&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+  const timestamp=value=>text(value)&&/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&Number.isFinite(Date.parse(value));
   function validate(data){
     if(!data||data.version!==1||data.season!=='2026-2027'||!text(data.checkedAt)||!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(data.checkedAt)||!Number.isFinite(Date.parse(data.checkedAt))||!text(data.scope))fail('unsupported contract, season or check date');
     for(const key of ['districts','inventories','rows'])if(!Array.isArray(data[key]))fail('missing '+key);
     if(data.districts.length!==12||!data.inventories.length||!data.rows.length)fail('missing district/source coverage');
     const districts=new Map(),inventories=new Map(),ids=new Set(),orders=new Set();
     const asOf=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(data.checkedAt));
+    if(data.automation!==undefined){
+      const auto=data.automation;
+      if(!auto||auto.version!==1||!text(auto.policy)||!Array.isArray(auto.districts)||auto.districts.length!==12||new Set(auto.districts.map(item=>item?.number)).size!==12)fail('invalid automatic discovery coverage');
+      for(const item of auto.districts){
+        if(!item||!Number.isInteger(item.number)||item.number<1||item.number>12||!['pending','captured','unchanged','needs-review','error'].includes(item.status)||!text(item.reason)||!timestamp(item.recordedAt)||!Array.isArray(item.indexes)||!item.indexes.length||item.indexes.some(value=>!url(value)))fail('invalid automatic discovery status');
+        for(const key of ['candidates','documents']){
+          if(!Array.isArray(item[key]))fail('missing automatic source metadata');
+          for(const source of item[key]){
+            if(!source||!text(source.url)||!/^https?:\/\/[^\s]+$/.test(source.url)||!text(source.label)||!['current','unknown'].includes(source.season))fail('invalid automatic source metadata');
+            if(key==='candidates'&&(!['captured','unchanged','verified-companion','verified-information','prior-season','needs-review'].includes(source.status)||(source.sha256!==null&&!/^[a-f0-9]{64}$/.test(source.sha256))||(source.detail!==undefined&&!text(source.detail))))fail('invalid automatic candidate state');
+          }
+        }
+      }
+    }
     for(const district of data.districts){
       if(!district||!Number.isInteger(district.number)||district.number<1||district.number>12||districts.has(district.number)||!text(district.name)||!Object.hasOwn(statuses,district.status)||!text(district.note)||!Array.isArray(district.evidence)||!district.evidence.length)fail('invalid/duplicate district coverage');
       if(district.eventDate!==null&&!date(district.eventDate)||district.location!==null&&!text(district.location))fail('invalid district date/location');
@@ -25,7 +40,9 @@
       districts.set(district.number,district);
     }
     for(const item of data.inventories){
-      if(!item||!text(item.id)||inventories.has(item.id)||item.season!==data.season||!date(item.eventDate)||item.eventDate>asOf||!text(item.name)||!url(item.source)||!/^[a-f0-9]{64}$/.test(item.sourceSha256)||!Number.isInteger(item.rows)||item.rows<1)fail('invalid result source inventory');
+      if(item?.verifiedAt!==undefined&&!timestamp(item.verifiedAt))fail('invalid source verification date');
+      const sourceAsOf=item?.verifiedAt?new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(item.verifiedAt)):asOf;
+      if(!item||!text(item.id)||inventories.has(item.id)||item.season!==data.season||!date(item.eventDate)||item.eventDate>sourceAsOf||!text(item.name)||!url(item.source)||!/^[a-f0-9]{64}$/.test(item.sourceSha256)||!Number.isInteger(item.rows)||item.rows<1)fail('invalid result source inventory');
       if(!Array.isArray(item.districts)||!item.districts.length||new Set(item.districts).size!==item.districts.length||item.districts.some(number=>districts.get(number)?.status!=='published'))fail('result source belongs to an unpublished/unknown district');
       if(!item.divisions||Array.isArray(item.divisions)||typeof item.divisions!=='object'||!Object.keys(item.divisions).length||Object.entries(item.divisions).some(([key,value])=>!text(key)||!Number.isInteger(value)||value<1)||!Array.isArray(item.notes)||!item.notes.length||item.notes.some(note=>!text(note)))fail('invalid source division coverage/notes');
       inventories.set(item.id,item);
@@ -86,7 +103,11 @@
     const evidence=district=>`<ul>${district.evidence.map(source=>`<li>${link(source.url,source.label)}<span class="sub">${esc(source.finding)}</span></li>`).join('')}</ul>`;
     function renderCoverage(){
       $('district-scope-note').textContent=data.scope+' Statuses describe the dated source check, not an automatically updated event calendar. A missing result is not nonparticipation; a scheduled date alone does not prove an event was held.'+(data.inventories.some(item=>item.districts.length>1)?' Joint source inventories are shared without duplicating observations.':' No current-season joint event was verified in this snapshot.');
-      $('district-directory').innerHTML=data.districts.map(district=>`<article class="district-coverage-item"><h3><a href="${districtLink(district)}">${esc(district.name)}</a></h3><p><strong>${esc(statuses[district.status])}</strong>${district.eventDate?' · '+dateLabel(district.eventDate):' · Date not verified'}${district.location?' · '+esc(district.location):''}</p><p>${esc(district.note)}</p>${evidence(district)}</article>`).join('')+
+      $('district-directory').innerHTML=data.districts.map(district=>{
+        const auto=data.automation?.districts.find(item=>item.number===district.number);
+        const automatic=auto?`<p><strong>Monday source monitor: ${esc(auto.status)}</strong> · state recorded ${esc(new Date(auto.recordedAt).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'long',timeStyle:'short'}))} Eastern. This is not a completeness or last-job checkpoint.</p><p>${esc(auto.reason)}</p>${auto.candidates.length?'<ul>'+auto.candidates.map(item=>'<li>'+link(item.url,item.label)+' · '+esc(item.status)+(item.detail?' · '+esc(item.detail):'')+'</li>').join('')+'</ul>':''}`:'';
+        return `<article class="district-coverage-item"><h3><a href="${districtLink(district)}">${esc(district.name)}</a></h3><p><strong>${esc(statuses[district.status])}</strong>${district.eventDate?' · '+dateLabel(district.eventDate):' · Date not verified'}${district.location?' · '+esc(district.location):''}</p><p>${esc(district.note)}</p>${automatic}${evidence(district)}</article>`;
+      }).join('')+
         data.inventories.map(item=>`<article class="district-coverage-item"><h3>${esc(item.name)} · source inventory</h3><p>${item.rows} published observations · ${Object.keys(item.divisions).length} divisions · ${link(item.source,'Complete official source')}</p><ul>${Object.entries(item.divisions).map(([division,count])=>`<li>${esc(division)}: ${count} observations</li>`).join('')}${item.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></article>`).join('');
     }
     function options(){

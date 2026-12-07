@@ -36,7 +36,36 @@ District 3 includes the entire 27-row, five-division complete sheet. Its separat
 AA/AAA rankings are retained rather than recalculated; an unlabeled round stays
 null, not invented Finals. Deliberate source import validates all tables before
 atomic replacement, preserves other districts and rejects concurrent disk edits.
-Weekly regional refresh must leave this file untouched.
+The regional collector must leave this file untouched. The existing Monday
+workflow runs the separate district collector and stages either dataset only
+after validation; neither collector changes the other model.
+
+Optional `automation` v1 records bounded official-source monitoring separately
+from manual coverage evidence. It contains a policy and exactly 12 district
+records with `number`, `status` (`pending`, `captured`, `unchanged`, `needs-review`
+or `error`), reason, HTTPS index URLs, candidate/document metadata and an
+offset-bearing `recordedAt`. Candidate states distinguish captured/unchanged
+results, verified companion/information documents, prior-season content and
+review-required sources. Discovered metadata may retain an original HTTP link,
+but automatic downloads require an approved HTTPS host. SHA-256 fingerprints
+refer to actual downloaded bytes; inaccessible candidates keep a null hash.
+
+`recordedAt` changes only when the represented source state changes, not on
+every attempt. A successful capture remains recorded when subsequent checks
+find the exact same source. Equivalent runs preserve the JSON bytes. Failed or
+unsupported sources return a nonzero collector exit and keep all previous
+standings; source-state metadata may still be saved atomically to make failures
+visible. Independent successful changes can publish despite the failed collector
+outcome. This metadata never advances `checkedAt`, infers event completion,
+deletes a published inventory or claims statewide completeness.
+
+An automatically captured complete inventory may have its own `verifiedAt`.
+Its event date is checked against that inventory's verification date rather than
+the older manual global `checkedAt`; this date persists through later source
+failures. Only the reviewed District 3 complete-sheet adapter currently imports
+rows. Other new formats, changed published sources, new hosts and ambiguous
+seasons require review. The District 4 Drive handbook has a reviewed
+information-only fingerprint, not a results inventory.
 
 ## Regional model
 

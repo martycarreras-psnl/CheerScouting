@@ -4,3 +4,4 @@ node_modules/
 test-results/
 .impeccable/hook.cache.json
 data/.refresh.lock
+.district-refresh.lock
