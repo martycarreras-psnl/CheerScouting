@@ -28,6 +28,64 @@ python -m http.server 8080 --bind 127.0.0.1
 Open `http://127.0.0.1:8080/`. Fetching local JSON through `file://` is not
 supported; use HTTP. Stop the server with Ctrl-C.
 
+### 2026/2027 PIAA district results
+
+Results has three separate source areas, with the requested literal labels:
+**2026/2027 Regionals**, **2026/2026 Championships**, and **2026/2027 Districts**.
+The middle label does not change the historical archive's 2026 season.
+Existing `#results` and `#championships` links are unchanged; Districts uses
+`#districts`, with optional `district`, `division`, `round` and `q` parameters.
+For example, `#districts?district=3&division=AAA+Small&q=Cumberland`.
+
+The independent `data/district-results-2026-2027.json` snapshot includes all
+**27 District 3 observations across five divisions** from the official
+[complete results PDF](https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf).
+Division places, separate published class ranks, original component-score text,
+deductions and Final Total are preserved. No round name or individual qualifier
+is asserted when the source does not publish one. General qualification rules
+and the presence of colored ranking cells without a legend are retained as
+source notes, not converted to team advancement statuses.
+
+All 12 districts have dated source-review evidence and direct official links.
+At the December 7 check, Districts **1, 2, 4, 6, 7, 10 and 11** have upcoming
+official dates. Districts **5, 8, 9 and 12** have no verified current-season
+result/date; this does not establish nonparticipation. No current-season joint
+event was verified. Prior-season joint District 5-6 information, old district
+results, UCA regionals and ticket-reseller dates are not imported as current facts.
+These are reviewed coverage findings, **not statewide completeness** or a live
+event-status feed. The UI distinguishes published, upcoming-at-check,
+verified-completed-but-unpublished, and not-verified states.
+
+Districts loads and validates its own JSON only when opened, with explicit
+loading/failure/retry states. Filter by district, division, round and team name;
+expand a result for original components and qualification provenance. Names
+are source observations, not school-ID matches, and are never merged across
+districts/divisions. Coverage includes checked links, source caveats and table
+counts. Regional weekly/manual refresh, its watermark, CV scenarios, school
+overrides and the fixed 2026 championships remain untouched.
+
+There is **no new automation**. For a deliberate reviewed District 3 re-import,
+download the actual PDF using the official page's Download/View Full Screen link
+(the `.pdf` page itself may return an HTML viewer), then:
+
+```sh
+python scripts/collect_district_results.py --validate
+python scripts/collect_district_results.py --district3-pdf /path/to/complete.pdf --check
+# Only for an intentionally reviewed source update:
+python scripts/collect_district_results.py --district3-pdf /path/to/complete.pdf
+```
+
+`--check` proves every imported row and source hash matches without writing.
+Import fails on a wrong season, changed page/division inventory or partial parse;
+it validates a temporary candidate before atomic replacement and rejects
+concurrent disk edits. Adding another district requires reviewing its entire
+official source and inventory, preserving original labels/ranks/precision/ties,
+and updating only the independent dataset and its dated coverage findings.
+Do not advance the all-district `checkedAt` for a single-district recheck.
+The versioned [district contract](data/district-results-2026-2027.schema.json)
+and runtime validator reject partial/inconsistent inventories; Pages validates
+and stages the independent district files with the existing site.
+
 ```sh
 python scripts/refresh.py --check-live  # non-writing incremental source check
 python scripts/refresh.py               # new/pending events and new programs only

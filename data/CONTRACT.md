@@ -1,5 +1,45 @@
 # CheerScouting JSON contract v4
 
+## Independent district results contract v1
+
+`district-results-2026-2027.json` is separate from this v4 regional model and
+both 2026 championship files. Its draft-2020-12 schema is
+`district-results-2026-2027.schema.json`; `scripts/districts.js` validates
+relationships before rendering, and `collect_district_results.py --validate`
+checks both the runtime contract and schema before Pages publication.
+
+`season` is exactly `2026-2027`; `checkedAt` is the actual offset-bearing
+all-district source-review timestamp, not a regional refresh checkpoint.
+`districts` documents exactly districts 1-12, each with explicit `published`,
+`upcoming`, `completed-unpublished` or `not-verified` status, nullable date/location,
+limitations and labeled official evidence/finding URLs. Statuses are as of
+that review; never infer that an event occurred from a past schedule date.
+
+`inventories` describes each complete reviewed official source, its SHA-256,
+season/date, exact per-division counts and source notes. `districts` on an
+inventory is an array so a verified joint event can reference several districts
+without duplicating observations. No such current-season joint event is yet
+verified. A published district must reference a complete inventory; unpublished
+districts cannot own result rows.
+
+`rows` retains source-scoped IDs/order, team, division, nullable original round,
+group, judging panel, division rank, explicit tie marker, separate published class
+rank and qualification status. Null means not published/verified, not zero,
+elimination or failure to qualify. `scores` maps original column labels to original
+numeric strings (retaining printed decimal precision) or null. `scoreLabel`
+selects the original final-score column, with numeric `score` required to match.
+General qualification rules belong in notes, never inferred row statuses.
+Source links retain PDF page anchors. No Varsity IDs, inferred aliases, cross-event
+school merges, normalized scores or CV simulation inputs are added.
+
+District 3 includes the entire 27-row, five-division complete sheet. Its separate
+AA/AAA rankings are retained rather than recalculated; an unlabeled round stays
+null, not invented Finals. Deliberate source import validates all tables before
+atomic replacement, preserves other districts and rejects concurrent disk edits.
+Weekly regional refresh must leave this file untouched.
+
+## Regional model
+
 `scouting.json` is the authoritative current UI model. `schemaVersion: 4` selects
 `scouting.schema.json` (JSON Schema draft 2020-12). The browser validates both
 shape and relationships with `scripts/model.js`; the refresh/publish command

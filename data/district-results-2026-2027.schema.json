@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CheerScouting independent 2026-2027 PIAA district results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "season", "checkedAt", "scope", "districts", "inventories", "rows"],
+  "properties": {
+    "version": {"const": 1},
+    "season": {"const": "2026-2027"},
+    "checkedAt": {"type": "string", "format": "date-time"},
+    "scope": {"type": "string", "minLength": 1},
+    "districts": {
+      "type": "array", "minItems": 12, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["number", "name", "status", "eventDate", "location", "note", "evidence"],
+        "properties": {
+          "number": {"type": "integer", "minimum": 1, "maximum": 12},
+          "name": {"type": "string", "minLength": 1},
+          "status": {"enum": ["published", "upcoming", "completed-unpublished", "not-verified"]},
+          "eventDate": {"type": ["string", "null"], "format": "date"},
+          "location": {"type": ["string", "null"]},
+          "note": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["label", "url", "finding"],
+              "properties": {
+                "label": {"type": "string", "minLength": 1},
+                "url": {"$ref": "#/$defs/url"},
+                "finding": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "inventories": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "districts", "season", "name", "eventDate", "source", "sourceSha256", "rows", "divisions", "notes"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "districts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 12}},
+          "season": {"const": "2026-2027"},
+          "name": {"type": "string", "minLength": 1},
+          "eventDate": {"type": "string", "format": "date"},
+          "source": {"$ref": "#/$defs/url"},
+          "sourceSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "rows": {"type": "integer", "minimum": 1},
+          "divisions": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "integer", "minimum": 1}},
+          "notes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "rows": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "inventoryId", "team", "division", "round", "group", "panel", "rank", "tie", "classRank", "qualification", "scores", "scoreLabel", "score", "source", "sourceOrder"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "inventoryId": {"type": "string", "minLength": 1},
+          "team": {"type": "string", "minLength": 1},
+          "division": {"type": "string", "minLength": 1},
+          "round": {"type": ["string", "null"]},
+          "group": {"type": ["string", "null"]},
+          "panel": {"type": ["string", "null"]},
+          "rank": {"type": ["string", "null"]},
+          "tie": {"type": ["boolean", "null"]},
+          "classRank": {"type": ["string", "null"]},
+          "qualification": {"type": ["string", "null"]},
+          "scores": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "null"], "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"}},
+          "scoreLabel": {"type": "string", "minLength": 1},
+          "score": {"type": ["number", "null"]},
+          "source": {"$ref": "#/$defs/url"},
+          "sourceOrder": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  },
+  "$defs": {"url": {"type": "string", "pattern": "^https://[^\\s]+$"}}
+}

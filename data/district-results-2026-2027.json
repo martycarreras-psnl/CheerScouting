@@ -1,0 +1,973 @@
+{
+  "version": 1,
+  "season": "2026-2027",
+  "checkedAt": "2026-12-07T09:15:35-05:00",
+  "scope": "Publicly posted 2026-2027 PIAA district Competitive Spirit championships only. This is a manually reviewed snapshot, not an automatic feed or a claim that every district has published results.",
+  "districts": [
+    {
+      "number": 1,
+      "name": "District 1",
+      "status": "upcoming",
+      "eventDate": "2026-12-12",
+      "location": "Central Bucks South High School",
+      "note": "Official current-season information schedules December 12. No current-season result table was posted on the checked competition information page.",
+      "evidence": [
+        {
+          "label": "District 1 current-season information",
+          "url": "https://www.piaad1.org/sports/winter-sports/competitive-spirit/general-information/",
+          "finding": "DISTRICT ONE CHAMPIONSHIPS: December 12, 2026 at C.B. South; PIAA championships January 8-9, 2027."
+        },
+        {
+          "label": "District 1 competition documents",
+          "url": "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championship-competition-information/",
+          "finding": "Links the 2026 schedule, directives and championship handbook, not a current results table."
+        },
+        {
+          "label": "Official December 12 performance schedule",
+          "url": "https://www.piaad1.org/assets/Uploads/D1-Schedlue-26-27.pdf",
+          "finding": "District One 15th Competitive Spirit Championship: Saturday, December 12, 2026."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "District 2",
+      "status": "upcoming",
+      "eventDate": "2026-12-13",
+      "location": "Wilkes-Barre Area High School",
+      "note": "The official information PDF schedules December 13, 2026. It also contains stale references to 2025 and Sunday the 14th; those contradictions are not silently treated as results or a second event.",
+      "evidence": [
+        {
+          "label": "District 2 championship page",
+          "url": "https://piaad2.org/sports/2026-district-ii-competitive-cheer-championships/",
+          "finding": "Current championship information only; information will be added as available."
+        },
+        {
+          "label": "Official championship information PDF",
+          "url": "https://piaad2.org/wp-content/uploads/Sports/CompetitiveSpirit/2026/2026-DISTRICT-II-COMPETITIVE-CHEER-CHAMPIONSHIP-INFORMATION.pdf#page=1",
+          "finding": "Opening schedule: Sunday, December 13, 2026 at 12 p.m.; Wilkes-Barre Area High School. State competition January 8-9, 2027."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "District 3",
+      "status": "published",
+      "eventDate": "2026-12-05",
+      "location": "Central Dauphin East High School",
+      "note": "All 27 observations in the complete results PDF are included: AA Large, AA Small, AAA Small, AAA Large and AAA CO-ED. Division Place and the separately published AA/AAA class rankings are distinct. The sheet has general advancement rules and colored ranking cells, but no color legend, per-team status field or round name; no Finals label or advancement is inferred.",
+      "evidence": [
+        {
+          "label": "District 3 official results index",
+          "url": "https://piaad3.org/sports/cheerleading",
+          "finding": "2026 RESULTS links both 2026 ORDER OF FINISH and 2026 COMPLETE RESULTS."
+        },
+        {
+          "label": "Complete official results PDF",
+          "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+          "finding": "2026-27 PIAA District III WellSpan Health Competitive Spirit Championship Results: original judging scores, Total, Deductions, Final Total, Place and separate AA/AAA rankings."
+        },
+        {
+          "label": "Official division order of finish",
+          "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Results.pdf#page=1",
+          "finding": "Five division lists agree with the complete sheet's placements and final scores. Published name variants include CD East / Central Dauphin East and Northern York / Northern."
+        },
+        {
+          "label": "Official event information",
+          "url": "https://piaad3.org/documents/2026/12/3/12-3_rev_D3_Cheer_Information-Memo_26-27.pdf#page=1",
+          "finding": "CD East High School, December 5, 2026, 9:00 AM; make-up December 6. Five varsity divisions."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "District 4",
+      "status": "upcoming",
+      "eventDate": "2026-12-19",
+      "location": "Shamokin High School",
+      "note": "The official 2026-27 championship calendar schedules December 19; no current-season result table was found. The sport navigation links an official Google Drive document, but a loading-only viewer was not treated as a result source.",
+      "evidence": [
+        {
+          "label": "District 4 current-season championship calendar",
+          "url": "https://piaad4.net/championships/2026-27/",
+          "finding": "Competitive Spirit, All, December 19, Shamokin HS; Champion column blank."
+        },
+        {
+          "label": "Officially linked Competitive Spirit document",
+          "url": "https://drive.google.com/file/d/1o919qWw3hGQfPz-8nPwDj1xTzq34Zs8m/view",
+          "finding": "Linked by District 4's Competitive Spirit navigation. Viewer showed loading only; results contents not verified."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "District 5",
+      "status": "not-verified",
+      "eventDate": null,
+      "location": null,
+      "note": "No current-season district result or event date was verified. The official sports index links only a 2021-22 District 5-6 joint-event document and older score sheets. That historical joint arrangement is not assumed to apply in 2026-27.",
+      "evidence": [
+        {
+          "label": "District 5 official sports reports",
+          "url": "https://district5.piaa.org/sports/index.html",
+          "finding": "Competitive Cheer section links District 5-6 Competitive Cheer Regional information 2021-22 and 2019/2012-13 judging documents, not current-season results."
+        },
+        {
+          "label": "District 5 official homepage",
+          "url": "https://district5.piaa.org/",
+          "finding": "Current news and sports resources checked; no 2026-27 Competitive Spirit results located."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "District 6",
+      "status": "upcoming",
+      "eventDate": "2026-12-12",
+      "location": "Altoona Area High School Fieldhouse",
+      "note": "The official 2026-27 handbook schedules December 12, subject to change. Sport page and its official embedded sport-chair page expose no current results. Current participation in a joint District 5 event was not verified.",
+      "evidence": [
+        {
+          "label": "District 6 Competitive Spirit",
+          "url": "https://piaad6.org/cheer/",
+          "finding": "Current clothing information and embedded sport-chair page; no result standings."
+        },
+        {
+          "label": "Official 2026-27 handbook, PDF page 28",
+          "url": "https://piaad6.org/wp-content/uploads/2026/09/PIAA-District-6-Handbook-26-27.pdf#page=28",
+          "finding": "2026-2027 Tournament Competitive Spirit: Altoona Area High School Fieldhouse; Dec. 12, 2026; 10:30 AM; subject to change."
+        },
+        {
+          "label": "Official embedded sport-chair page",
+          "url": "https://apps.piaad6.org/d6/webapi/sportChair.action?sportChairId=19",
+          "finding": "Sport chairs and empty participating-schools section; no result table."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "District 7 / WPIAL",
+      "status": "upcoming",
+      "eventDate": "2026-12-19",
+      "location": "Bethel Park High School",
+      "note": "Current tournament page schedules December 19 and has unlinked Results placeholders, not published standings. Its old January 2026 title story is a prior-season event and is excluded.",
+      "evidence": [
+        {
+          "label": "WPIAL official current championship page",
+          "url": "https://wpial.org/tournaments/?id=9",
+          "finding": "2026 WPIAL Competitive Spirit Championships: Saturday, December 19 at Bethel Park; performance schedule linked, Results cells have no links. Page contains some stale State Championship copy."
+        },
+        {
+          "label": "Official December 19 performance schedule",
+          "url": "https://wpial.org/documents/2026/12/4/Copy_of_WPIAL_Schedule_Dec_19_2026_002_.pdf?id=8741",
+          "finding": "Current performance schedule linked from the tournament page; not a result table."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "District 8 / Pittsburgh City League",
+      "status": "not-verified",
+      "eventDate": null,
+      "location": null,
+      "note": "No current-season district Competitive Spirit championship results, date or joint-event arrangement were verified. This is not a statement that no teams participate.",
+      "evidence": [
+        {
+          "label": "Official Pittsburgh Public Schools athletics",
+          "url": "https://www.pghschools.org/departments/athletics/athletics-homepage",
+          "finding": "Athletics homepage and available district news checked; no 2026-27 district Competitive Spirit result or schedule located."
+        },
+        {
+          "label": "PIAA official district directory",
+          "url": "https://www.piaa.org/districts/default.aspx",
+          "finding": "District VIII routes to Pittsburgh Public Schools; district identity only, not championship participation evidence."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "name": "District 9",
+      "status": "not-verified",
+      "eventDate": null,
+      "location": null,
+      "note": "The official sport archive's latest located district title report is December 20, 2025, explicitly a prior-season event. No 2026-27 result or event date was verified; prior results are excluded.",
+      "evidence": [
+        {
+          "label": "District 9 official Competitive Spirit archive",
+          "url": "https://piaad9.org/category/sports/competitive-spirit/",
+          "finding": "Latest located title story: ECC, Karns City, DuBois, Union/ACV Win D9 Competitive Spirit Titles, dated December 20, 2025."
+        },
+        {
+          "label": "District 9 official homepage",
+          "url": "https://piaad9.org/",
+          "finding": "Current 2026 news checked; no in-season Competitive Spirit result located. Direct collector requests returned 403; public page contents were readable through the web fetch."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "District 10",
+      "status": "upcoming",
+      "eventDate": "2026-12-12",
+      "location": "McDowell High School",
+      "note": "The current handbook linked by the official tournaments page schedules December 12 at 5 p.m.; no current-season result table was linked. Prior-year competition documents are excluded.",
+      "evidence": [
+        {
+          "label": "District 10 official tournaments",
+          "url": "https://www.piaadistrict10.org/tournaments",
+          "finding": "Current Competitive Spirit button links the 2026-2027 Competitive Spirit Competition Handbook.pdf on the site's official storage host."
+        },
+        {
+          "label": "Officially linked 2026-27 handbook",
+          "url": "https://storage.googleapis.com/wzukusers/user-27645184/documents/56d90f4ca9be4e36a39b3ef662d4ec31/2026-2027%20Competitive%20Spirit%20Competition%20Handbook.pdf#page=1",
+          "finding": "District 10 Competitive Spirit Competition: McDowell High School, December 12, 2026, 5:00 p.m."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "District 11",
+      "status": "upcoming",
+      "eventDate": "2026-12-30",
+      "location": "Easton Area Middle School",
+      "note": "Current handbook schedules December 30 at 4 p.m., snow date January 2. The sport page's 2025-26 Championship Results link is prior season and excluded.",
+      "evidence": [
+        {
+          "label": "District 11 official Competitive Spirit",
+          "url": "https://districtxi.com/winter/competitive-spirit",
+          "finding": "Links 2026-2027 handbook updated November 24, 2026; results link is explicitly 2025-26."
+        },
+        {
+          "label": "Official 2026-27 championship handbook",
+          "url": "https://districtxi.com/uploads/26-27/Competitive%20Spirit/DXI%20Competitive%20Spirit%20Handbook%20-%20Navy%20Headings.pdf#page=1",
+          "finding": "December 30, 2026: District XI Championship, Easton Area Middle School at 4:00 PM. January 2, 2027 snow date."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "District 12",
+      "status": "not-verified",
+      "eventDate": null,
+      "location": null,
+      "note": "Official Competitive Cheer page has a sport chair but no current-season standings or date. Non-official ticket-reseller listings suggest December 20; that date was not verified on the official district or venue calendar and is not asserted here.",
+      "evidence": [
+        {
+          "label": "District 12 official Competitive Cheer",
+          "url": "https://www.piaad12.org/competitive-cheer/",
+          "finding": "Sport chair listed; no 2026-27 result or championship schedule posted on this page."
+        },
+        {
+          "label": "Official venue event calendar checked",
+          "url": "https://www.liacourascenter.com/events",
+          "finding": "Public December 2026 venue calendar does not list the suggested district event; no date adopted from ticket-reseller listings."
+        }
+      ]
+    }
+  ],
+  "inventories": [
+    {
+      "id": "d3-complete",
+      "districts": [
+        3
+      ],
+      "season": "2026-2027",
+      "name": "District III WellSpan Health Competitive Spirit Championship",
+      "eventDate": "2026-12-05",
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf",
+      "sourceSha256": "7cd8eae1b026aeff99b7161b24842ca7a5bd7772cf2927bb7ba7af2ff0621d04",
+      "rows": 27,
+      "divisions": {
+        "AA Large": 1,
+        "AA Small": 7,
+        "AAA Small": 9,
+        "AAA Large": 5,
+        "AAA CO-ED": 5
+      },
+      "notes": [
+        "All five division tables and both AA/AAA ranking columns retained; no round name is published.",
+        "The sheet states SIX AA ADVANCE, TWELVE AAA ADVANCE and DIVISION WINNERS AUTO QUALIFY, and colors some ranking cells yellow or green without a color legend or per-team status field. Rules and highlights are not converted into individual qualification statuses.",
+        "Score 1 = Music Building; Score 2 = Music Overall; Score 3 = Cheer, as labeled on the sheet.",
+        "Original published team names and score precision are retained. The separate order-of-finish PDF uses Central Dauphin East for CD East and Northern for Northern York.",
+        "No same-name school is linked to a Varsity ID or CV scenario."
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "d3:page:1:row:1",
+      "inventoryId": "d3-complete",
+      "team": "Fleetwood",
+      "division": "AA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "1",
+      "tie": null,
+      "classRank": "3",
+      "qualification": null,
+      "scores": {
+        "Score 1": "35.4",
+        "Score 2": "23.5",
+        "Score 3": "24.2",
+        "Total": "83.1",
+        "Deductions": "0",
+        "Final Total": "83.1"
+      },
+      "scoreLabel": "Final Total",
+      "score": 83.1,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 1
+    },
+    {
+      "id": "d3:page:1:row:2",
+      "inventoryId": "d3-complete",
+      "team": "Halifax",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "6",
+      "tie": null,
+      "classRank": "7",
+      "qualification": null,
+      "scores": {
+        "Score 1": "34.6",
+        "Score 2": "19.2",
+        "Score 3": "19.6",
+        "Total": "73.4",
+        "Deductions": "2",
+        "Final Total": "71.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 71.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 2
+    },
+    {
+      "id": "d3:page:1:row:3",
+      "inventoryId": "d3-complete",
+      "team": "Newport",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "4",
+      "tie": null,
+      "classRank": "5",
+      "qualification": null,
+      "scores": {
+        "Score 1": "34.7",
+        "Score 2": "20.8",
+        "Score 3": "23.4",
+        "Total": "78.9",
+        "Deductions": "0",
+        "Final Total": "78.9"
+      },
+      "scoreLabel": "Final Total",
+      "score": 78.9,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 3
+    },
+    {
+      "id": "d3:page:1:row:4",
+      "inventoryId": "d3-complete",
+      "team": "York Catholic",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "2",
+      "tie": null,
+      "classRank": "2",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.4",
+        "Score 2": "22.4",
+        "Score 3": "25.2",
+        "Total": "84",
+        "Deductions": "0",
+        "Final Total": "84"
+      },
+      "scoreLabel": "Final Total",
+      "score": 84.0,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 4
+    },
+    {
+      "id": "d3:page:1:row:5",
+      "inventoryId": "d3-complete",
+      "team": "Susquenita",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "3",
+      "tie": null,
+      "classRank": "4",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.9",
+        "Score 2": "22.5",
+        "Score 3": "23",
+        "Total": "82.4",
+        "Deductions": "1",
+        "Final Total": "81.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 81.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 5
+    },
+    {
+      "id": "d3:page:1:row:6",
+      "inventoryId": "d3-complete",
+      "team": "Oley Valley",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "7",
+      "tie": null,
+      "classRank": "8",
+      "qualification": null,
+      "scores": {
+        "Score 1": "33.3",
+        "Score 2": "18.7",
+        "Score 3": "18.8",
+        "Total": "70.8",
+        "Deductions": "3",
+        "Final Total": "67.8"
+      },
+      "scoreLabel": "Final Total",
+      "score": 67.8,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 6
+    },
+    {
+      "id": "d3:page:1:row:7",
+      "inventoryId": "d3-complete",
+      "team": "Bermudian Springs",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "5",
+      "tie": null,
+      "classRank": "6",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.4",
+        "Score 2": "21.9",
+        "Score 3": "20.3",
+        "Total": "78.6",
+        "Deductions": "0",
+        "Final Total": "78.6"
+      },
+      "scoreLabel": "Final Total",
+      "score": 78.6,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 7
+    },
+    {
+      "id": "d3:page:1:row:8",
+      "inventoryId": "d3-complete",
+      "team": "Brandywine Heights",
+      "division": "AA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "1",
+      "tie": null,
+      "classRank": "1",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.8",
+        "Score 2": "22.9",
+        "Score 3": "26",
+        "Total": "85.7",
+        "Deductions": "0",
+        "Final Total": "85.7"
+      },
+      "scoreLabel": "Final Total",
+      "score": 85.7,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 8
+    },
+    {
+      "id": "d3:page:1:row:9",
+      "inventoryId": "d3-complete",
+      "team": "Spring Grove",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "5",
+      "tie": null,
+      "classRank": "12",
+      "qualification": null,
+      "scores": {
+        "Score 1": "34.5",
+        "Score 2": "22.1",
+        "Score 3": "25",
+        "Total": "81.6",
+        "Deductions": "2",
+        "Final Total": "79.6"
+      },
+      "scoreLabel": "Final Total",
+      "score": 79.6,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 9
+    },
+    {
+      "id": "d3:page:1:row:10",
+      "inventoryId": "d3-complete",
+      "team": "Cedar Crest",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "4",
+      "tie": null,
+      "classRank": "10",
+      "qualification": null,
+      "scores": {
+        "Score 1": "34.8",
+        "Score 2": "21.1",
+        "Score 3": "26.9",
+        "Total": "82.8",
+        "Deductions": "2",
+        "Final Total": "80.8"
+      },
+      "scoreLabel": "Final Total",
+      "score": 80.8,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 10
+    },
+    {
+      "id": "d3:page:1:row:11",
+      "inventoryId": "d3-complete",
+      "team": "Central York",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "7",
+      "tie": null,
+      "classRank": "16",
+      "qualification": null,
+      "scores": {
+        "Score 1": "29.1",
+        "Score 2": "24.7",
+        "Score 3": "25.2",
+        "Total": "79",
+        "Deductions": "4",
+        "Final Total": "75"
+      },
+      "scoreLabel": "Final Total",
+      "score": 75.0,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 11
+    },
+    {
+      "id": "d3:page:1:row:12",
+      "inventoryId": "d3-complete",
+      "team": "Dover",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "3",
+      "tie": null,
+      "classRank": "9",
+      "qualification": null,
+      "scores": {
+        "Score 1": "35.7",
+        "Score 2": "22.4",
+        "Score 3": "23.9",
+        "Total": "82",
+        "Deductions": "1",
+        "Final Total": "81"
+      },
+      "scoreLabel": "Final Total",
+      "score": 81.0,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 12
+    },
+    {
+      "id": "d3:page:1:row:13",
+      "inventoryId": "d3-complete",
+      "team": "Cumberland Valley",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "1",
+      "tie": null,
+      "classRank": "1",
+      "qualification": null,
+      "scores": {
+        "Score 1": "37.3",
+        "Score 2": "26.9",
+        "Score 3": "29.2",
+        "Total": "93.4",
+        "Deductions": "0",
+        "Final Total": "93.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 93.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 13
+    },
+    {
+      "id": "d3:page:1:row:14",
+      "inventoryId": "d3-complete",
+      "team": "CD East",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "2",
+      "tie": null,
+      "classRank": "2",
+      "qualification": null,
+      "scores": {
+        "Score 1": "37.3",
+        "Score 2": "24.9",
+        "Score 3": "27.7",
+        "Total": "89.9",
+        "Deductions": "0",
+        "Final Total": "89.9"
+      },
+      "scoreLabel": "Final Total",
+      "score": 89.9,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 14
+    },
+    {
+      "id": "d3:page:1:row:15",
+      "inventoryId": "d3-complete",
+      "team": "Hershey",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "9",
+      "tie": null,
+      "classRank": "19",
+      "qualification": null,
+      "scores": {
+        "Score 1": "33.6",
+        "Score 2": "12.9",
+        "Score 3": "23.7",
+        "Total": "70.2",
+        "Deductions": "2",
+        "Final Total": "68.2"
+      },
+      "scoreLabel": "Final Total",
+      "score": 68.2,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 15
+    },
+    {
+      "id": "d3:page:1:row:16",
+      "inventoryId": "d3-complete",
+      "team": "Carlisle",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "8",
+      "tie": null,
+      "classRank": "17",
+      "qualification": null,
+      "scores": {
+        "Score 1": "34.2",
+        "Score 2": "19.1",
+        "Score 3": "22.3",
+        "Total": "75.6",
+        "Deductions": "3",
+        "Final Total": "72.6"
+      },
+      "scoreLabel": "Final Total",
+      "score": 72.6,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 16
+    },
+    {
+      "id": "d3:page:1:row:17",
+      "inventoryId": "d3-complete",
+      "team": "Daniel Boone",
+      "division": "AAA Small",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "6",
+      "tie": null,
+      "classRank": "14",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.5",
+        "Score 2": "19.9",
+        "Score 3": "23.9",
+        "Total": "80.3",
+        "Deductions": "2",
+        "Final Total": "78.3"
+      },
+      "scoreLabel": "Final Total",
+      "score": 78.3,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 17
+    },
+    {
+      "id": "d3:page:1:row:18",
+      "inventoryId": "d3-complete",
+      "team": "Exeter Township",
+      "division": "AAA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "3",
+      "tie": null,
+      "classRank": "8",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.6",
+        "Score 2": "21.5",
+        "Score 3": "23.6",
+        "Total": "81.7",
+        "Deductions": "0",
+        "Final Total": "81.7"
+      },
+      "scoreLabel": "Final Total",
+      "score": 81.7,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 18
+    },
+    {
+      "id": "d3:page:1:row:19",
+      "inventoryId": "d3-complete",
+      "team": "Elizabethtown",
+      "division": "AAA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "4",
+      "tie": null,
+      "classRank": "11",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.8",
+        "Score 2": "21.8",
+        "Score 3": "23.7",
+        "Total": "82.3",
+        "Deductions": "2",
+        "Final Total": "80.3"
+      },
+      "scoreLabel": "Final Total",
+      "score": 80.3,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 19
+    },
+    {
+      "id": "d3:page:1:row:20",
+      "inventoryId": "d3-complete",
+      "team": "Dallastown",
+      "division": "AAA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "2",
+      "tie": null,
+      "classRank": "7",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.4",
+        "Score 2": "24.3",
+        "Score 3": "27.4",
+        "Total": "88.1",
+        "Deductions": "6",
+        "Final Total": "82.1"
+      },
+      "scoreLabel": "Final Total",
+      "score": 82.1,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 20
+    },
+    {
+      "id": "d3:page:1:row:21",
+      "inventoryId": "d3-complete",
+      "team": "Schuylkill Valley",
+      "division": "AAA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "5",
+      "tie": null,
+      "classRank": "13",
+      "qualification": null,
+      "scores": {
+        "Score 1": "35.9",
+        "Score 2": "23.1",
+        "Score 3": "24.6",
+        "Total": "83.6",
+        "Deductions": "5",
+        "Final Total": "78.6"
+      },
+      "scoreLabel": "Final Total",
+      "score": 78.6,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 21
+    },
+    {
+      "id": "d3:page:1:row:22",
+      "inventoryId": "d3-complete",
+      "team": "Wilson",
+      "division": "AAA Large",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "1",
+      "tie": null,
+      "classRank": "3",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.9",
+        "Score 2": "23.8",
+        "Score 3": "27.2",
+        "Total": "87.9",
+        "Deductions": "1",
+        "Final Total": "86.9"
+      },
+      "scoreLabel": "Final Total",
+      "score": 86.9,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 22
+    },
+    {
+      "id": "d3:page:1:row:23",
+      "inventoryId": "d3-complete",
+      "team": "Conrad Weiser",
+      "division": "AAA CO-ED",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "5",
+      "tie": null,
+      "classRank": "18",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.4",
+        "Score 2": "13.9",
+        "Score 3": "23.1",
+        "Total": "73.4",
+        "Deductions": "5",
+        "Final Total": "68.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 68.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 23
+    },
+    {
+      "id": "d3:page:1:row:24",
+      "inventoryId": "d3-complete",
+      "team": "Red Lion",
+      "division": "AAA CO-ED",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "3",
+      "tie": null,
+      "classRank": "6",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.8",
+        "Score 2": "22.6",
+        "Score 3": "23.4",
+        "Total": "82.8",
+        "Deductions": "0",
+        "Final Total": "82.8"
+      },
+      "scoreLabel": "Final Total",
+      "score": 82.8,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 24
+    },
+    {
+      "id": "d3:page:1:row:25",
+      "inventoryId": "d3-complete",
+      "team": "New Oxford",
+      "division": "AAA CO-ED",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "2",
+      "tie": null,
+      "classRank": "5",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.8",
+        "Score 2": "24.9",
+        "Score 3": "23.7",
+        "Total": "85.4",
+        "Deductions": "2",
+        "Final Total": "83.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 83.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 25
+    },
+    {
+      "id": "d3:page:1:row:26",
+      "inventoryId": "d3-complete",
+      "team": "Central Dauphin",
+      "division": "AAA CO-ED",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "1",
+      "tie": null,
+      "classRank": "4",
+      "qualification": null,
+      "scores": {
+        "Score 1": "36.6",
+        "Score 2": "27",
+        "Score 3": "22.8",
+        "Total": "86.4",
+        "Deductions": "2",
+        "Final Total": "84.4"
+      },
+      "scoreLabel": "Final Total",
+      "score": 84.4,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 26
+    },
+    {
+      "id": "d3:page:1:row:27",
+      "inventoryId": "d3-complete",
+      "team": "Northern York",
+      "division": "AAA CO-ED",
+      "round": null,
+      "group": null,
+      "panel": "A",
+      "rank": "4",
+      "tie": null,
+      "classRank": "15",
+      "qualification": null,
+      "scores": {
+        "Score 1": "35.2",
+        "Score 2": "21.7",
+        "Score 3": "24.6",
+        "Total": "81.5",
+        "Deductions": "5.5",
+        "Final Total": "76"
+      },
+      "scoreLabel": "Final Total",
+      "score": 76.0,
+      "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
+      "sourceOrder": 27
+    }
+  ]
+}
