@@ -22,7 +22,7 @@ for(const width of [1440,320]){
         await expect(page.locator('#outlook-context')).toContainText(context);
         await expect(page.locator('#outlook-reference')).toContainText(reference);
         await expect(page.locator('#simulation-warning')).toBeHidden();
-        await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(1);
+        await expect(page.getByRole('tablist',{name:'Main destinations'}).getByRole('tab',{selected:true})).toHaveCount(1);
         expect(page.url()).toContain('#outlook-'+value);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
       }

@@ -30,9 +30,10 @@ supported; use HTTP. Stop the server with Ctrl-C.
 
 ### 2026/2027 PIAA district results
 
-Results has three separate source areas, with the requested literal labels:
-**2026/2027 Regionals**, **2026/2026 Championships**, and **2026/2027 Districts**.
-The middle label does not change the historical archive's 2026 season.
+Results has three source tabs, in order: **2025/2026 Championships**,
+**2026/2027 Regionals**, and **2026/2027 Districts**. Championships retains the
+2026 historical archive. Tabs support Left/Right (wrapping), Home/End and
+Enter/Space activation, with one selected tab in the keyboard tab order.
 Existing `#results` and `#championships` links are unchanged; Districts uses
 `#districts`, with optional `district`, `division`, `round` and `q` parameters.
 For example, `#districts?district=3&division=AAA+Small&q=Cumberland`.
@@ -58,7 +59,16 @@ verified-completed-but-unpublished, and not-verified states.
 
 Districts loads and validates its own JSON only when opened, with explicit
 loading/failure/retry states. Filter by district, division, round and team name;
-expand a result for original components and qualification provenance. Names
+compare teams in clearly separated division/round/group tables, with original
+Score 1/2/3 (where published), totals, deductions, placements, class ranks and
+qualification provenance visible side-by-side. Columns come from each source's
+actual score fields; unlike sources/scoring columns are not combined. Missing
+values remain **Not published**, and zeros/printed precision/ties are retained.
+Each page keeps up to five complete tables, without splitting teams from one
+comparison table across pages. On mobile, focus or swipe the labeled horizontal table
+area to reach all columns; team names remain visible while scrolling. Scoring
+notes preserve the source's definitions (District 3: Score 1 Music Building,
+Score 2 Music Overall, Score 3 Cheer). Names
 are source observations, not school-ID matches, and are never merged across
 districts/divisions. Coverage includes checked links, source caveats and table
 counts. Regional weekly/manual refresh, its watermark, CV scenarios, school

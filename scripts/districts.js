@@ -65,6 +65,15 @@
       a.inventoryId.localeCompare(b.inventoryId)||a.division.localeCompare(b.division)||
       (Number.parseFloat(a.rank)-Number.parseFloat(b.rank)||0)||a.sourceOrder-b.sourceOrder);
   }
+  function groupRows(rows){
+    const groups=new Map();
+    for(const row of rows){
+      const key=JSON.stringify([row.inventoryId,row.division,row.round,row.group,row.scoreLabel,Object.keys(row.scores).sort()]);
+      if(!groups.has(key))groups.set(key,{inventoryId:row.inventoryId,division:row.division,round:row.round,group:row.group,scoreLabel:row.scoreLabel,columns:Object.keys(row.scores),rows:[]});
+      groups.get(key).rows.push(row);
+    }
+    return [...groups.values()];
+  }
   function mount(element){
     const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const link=(href,label)=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
@@ -100,15 +109,26 @@
       const district=data.districts.find(item=>item.number===Number(current.district));
       const inventoryMap=new Map(data.inventories.map(item=>[item.id,item]));
       $('district-context').innerHTML=district?`<section class="district-context"><h2>${esc(district.name)} · ${esc(statuses[district.status])}</h2><p>${district.eventDate?dateLabel(district.eventDate)+' · ':''}${esc(district.location||'Event location not verified')}</p><p>${esc(district.note)}</p><details><summary>District evidence &amp; official links</summary>${evidence(district)}</details></section>`:'';
-      page=Math.min(page,Math.max(0,Math.ceil(rows.length/25)-1));
+      const groups=groupRows(rows),perPage=5;
+      page=Math.min(page,Math.max(0,Math.ceil(groups.length/perPage)-1));
       $('district-count').textContent=`${rows.length} published result observation${rows.length===1?'':'s'}${district?' · '+district.name:''}.`;
-      $('district-rows').innerHTML=rows.length?rows.slice(page*25,(page+1)*25).map(row=>{
-        const item=inventoryMap.get(row.inventoryId);
+      $('district-rows').innerHTML=rows.length?groups.slice(page*perPage,(page+1)*perPage).map((group,index)=>{
+        const item=inventoryMap.get(group.inventoryId);
         const sourceDistricts=item.districts.map(number=>'District '+number).join(' / ');
-        return `<article class="champ-result district-result" data-district-row="${esc(row.id)}"><div><h2>${esc(row.team)}</h2><p>${esc(sourceDistricts)} · ${dateLabel(item.eventDate)}</p><p>${esc(row.division)} · ${esc(row.round||'Round not labeled by source')}${row.group?' · '+esc(row.group):''}</p><strong>Place ${esc(row.rank||'not published')}${row.tie===true?' (published tie)':''}</strong>${row.classRank?`<span class="sub">Published ${esc(row.division.split(' ')[0])} class rank: ${esc(row.classRank)} (separate from division place)</span>`:''}</div><div class="champ-score"><strong>${esc(row.scores[row.scoreLabel]??'Not published')}</strong><span>${esc(row.scoreLabel)}</span></div><details><summary>Scores, qualification &amp; source</summary><dl class="district-scores">${Object.entries(row.scores).map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value??'Not published')}</dd></div>`).join('')}</dl><p>Qualification: ${esc(row.qualification||'Individual status not published; not inferred')}</p>${row.panel?'<p>Judging panel '+esc(row.panel)+'</p>':''}<p>${link(row.source,'Official results PDF / source')}</p></details><div>${link(row.source,'Official result')}</div></article>`;
+        const id='district-group-'+index,hasClass=group.rows.some(row=>row.classRank!==null),hasPanel=group.rows.some(row=>row.panel!==null);
+        const title=group.division+(group.round?' · '+group.round:'')+(group.group?' · Group '+group.group:'');
+        return `<section class="district-group" aria-labelledby="${id}-title" data-district-group>
+          <header class="district-group-heading"><h2 id="${id}-title">${esc(title)}</h2><p>${esc(sourceDistricts)} · ${dateLabel(item.eventDate)} · ${esc(group.round||'Round not labeled by source')}</p><p>${esc(item.name)} · ${link(item.source,'Complete official source')}</p></header>
+          <p id="${id}-hint" class="district-scroll-hint">Scroll horizontally to compare all columns; team names stay visible. Keyboard: focus the table area, then use Left/Right.</p>
+          <div class="district-table-scroll" role="region" tabindex="0" aria-labelledby="${id}-title" aria-describedby="${id}-hint">
+          <table class="district-table"><caption>${group.rows.length} published observation${group.rows.length===1?'':'s'}. Original column labels and printed precision.${hasClass?' Class rank is the separate published AA/AAA ranking, not division Place.':''} Missing values are labeled Not published.</caption>
+          <thead><tr><th scope="col" class="district-team">Team</th><th scope="col" class="num">Place</th>${hasClass?'<th scope="col" class="num">Class rank</th>':''}${group.columns.map(label=>`<th scope="col" class="num${label===group.scoreLabel?' district-final':''}">${esc(label)}</th>`).join('')}${hasPanel?'<th scope="col">Judging panel</th>':''}<th scope="col">Qualification</th><th scope="col">Source</th></tr></thead>
+          <tbody>${group.rows.map(row=>`<tr data-district-row="${esc(row.id)}"><th scope="row" class="district-team">${esc(row.team)}</th><td class="num" data-district-rank>${esc(row.rank??'Not published')}${row.tie===true?' (published tie)':''}</td>${hasClass?`<td class="num">${esc(row.classRank??'Not published')}</td>`:''}${group.columns.map(label=>`<td class="num${label===group.scoreLabel?' district-final':''}" data-district-score="${esc(label)}">${esc(row.scores[label]??'Not published')}</td>`).join('')}${hasPanel?`<td>${esc(row.panel??'Not published')}</td>`:''}<td>${esc(row.qualification??'Individual status not published; not inferred')}</td><td class="district-source">${link(row.source,'Official result')}</td></tr>`).join('')}</tbody></table></div>
+          <details class="district-group-notes"><summary>Scoring notes &amp; source context</summary><ul>${item.notes.map(note=>'<li>'+esc(note)+'</li>').join('')}</ul><p>Selected published score column: <strong>${esc(group.scoreLabel)}</strong>. No score conversion or inferred advancement.</p></details>
+        </section>`;
       }).join(''):`<div class="empty"><h2>No published results in this selection</h2><p>${district&&district.status!=='published'?esc(statuses[district.status])+'. See the district evidence above.':'Try another team, division or district. Missing results do not imply nonparticipation.'}</p></div>`;
-      $('district-prev').disabled=page===0;$('district-next').disabled=(page+1)*25>=rows.length;
-      $('district-page').textContent=rows.length?`${page*25+1}-${Math.min((page+1)*25,rows.length)} of ${rows.length}`:'0 observations';
+      $('district-prev').disabled=page===0;$('district-next').disabled=(page+1)*perPage>=groups.length;
+      $('district-page').textContent=rows.length?`Tables ${page*perPage+1}-${Math.min((page+1)*perPage,groups.length)} of ${groups.length} · complete comparison tables stay together`:'0 observations';
     }
     async function load(){
       $('district-status').hidden=false;$('district-status').setAttribute('role','status');$('district-status').textContent='Loading and validating the independent district snapshot...';$('district-retry').hidden=true;$('district-content').hidden=true;
@@ -146,7 +166,7 @@
     $('district-retry').onclick=()=>open(params);
     return {open};
   }
-  const api={validate,select,statuses,mount};
+  const api={validate,select,groupRows,statuses,mount};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.CheerDistricts=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

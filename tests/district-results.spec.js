@@ -48,32 +48,127 @@ test('district selection keeps ties, rounds, groups, zero/null and joint source 
   expect(model.select(changed,{district:'5',q:base.team,round:'Finals'})).toEqual([missing]);
   expect(model.select(changed,{district:'1'})).toHaveLength(0);
 });
+test('comparison tables isolate source, division, round, group and unlike score columns',()=>{
+  const base=data.rows[0];
+  const rows=[
+    base,
+    {...base,id:'second-team',team:'Another team',scores:Object.fromEntries(Object.entries(base.scores).reverse())},
+    {...base,id:'different-source',inventoryId:'other'},
+    {...base,id:'different-division',division:'AAA Large'},
+    {...base,id:'different-round',round:'Finals'},
+    {...base,id:'different-group',group:'B'},
+    {...base,id:'different-columns',scores:{'Other Total':'0'},scoreLabel:'Other Total',score:0},
+    {...base,id:'different-selected-score',scoreLabel:'Total'}
+  ];
+  const grouped=model.groupRows(rows);
+  expect(grouped).toHaveLength(7);
+  expect(grouped[0].rows.map(row=>row.id)).toEqual([base.id,'second-team']);
+  expect(grouped[0].columns).toEqual(Object.keys(base.scores));
+  expect(grouped.flatMap(group=>group.rows)).toHaveLength(rows.length);
+});
+test('comparison pages retain complete tables, original missing values, zeros and published ties',async({page})=>{
+  const changed=cloned(),base=changed.rows[0];
+  for(let index=0;index<6;index++){
+    const scores=index===0?{'Raw':'0','Published Total':'0'}:{'Score 1':null,'Final Total':null};
+    changed.rows.push({...base,id:'additional-'+index,round:'Published round '+index,rank:'1',tie:true,sourceOrder:28+index,scores,scoreLabel:index===0?'Published Total':'Final Total',score:index===0?0:null});
+  }
+  changed.inventories[0].rows+=6;changed.inventories[0].divisions[base.division]+=6;
+  model.validate(changed);
+  await page.route('**/data/district-results-2026-2027.json',route=>route.fulfill({json:changed}));
+  await page.goto('/#districts?district=3&division=AA+Large');
+  await expect(page.locator('[data-district-group]')).toHaveCount(5);
+  await expect(page.locator('#district-count')).toContainText('7 published result observations');
+  const zero=page.locator('[data-district-row="additional-0"]');
+  await expect(zero.locator('[data-district-score]')).toHaveText(['0','0']);
+  await expect(zero.locator('[data-district-rank]')).toHaveText('1 (published tie)');
+  const missing=page.locator('[data-district-row="additional-1"]');
+  await expect(missing.locator('[data-district-score]')).toHaveText(['Not published','Not published']);
+  await page.locator('#district-next').click();
+  await expect(page.locator('#district-count')).toBeFocused();
+  await expect(page.locator('[data-district-group]')).toHaveCount(2);
+  await expect(page.locator('[data-district-row]')).toHaveCount(2);
+  await page.locator('#district-prev').click();
+  await expect(page.locator('[data-district-group]')).toHaveCount(5);
+});
+for(const width of [320,768,1440]){
+  test(`Results tabs retain routed selected panels, roving focus and keyboard order at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height:950});
+    await page.goto('/#districts?district=3&division=AAA+Small&q=Cumberland');
+    await expect(page.locator('#district-content')).toBeVisible();
+    expect(await page.locator('#district-scope').evaluate(element=>{const rect=element.getBoundingClientRect(),parent=element.parentElement.getBoundingClientRect();return rect.left>=parent.left-1&&rect.right<=parent.right+1})).toBeTruthy();
+    const list=page.getByRole('tablist',{name:'Results competition'}),tabs=list.getByRole('tab');
+    const ids=['championship-scope','regional-scope','district-scope'];
+    const check=async index=>{
+      const tab=page.locator('#'+ids[index]);
+      await expect(tab).toHaveAttribute('aria-selected','true');await expect(tab).toBeFocused();
+      expect(await tabs.evaluateAll(elements=>elements.map(element=>element.tabIndex))).toEqual(ids.map((_,i)=>i===index?0:-1));
+      expect(await tabs.evaluateAll(elements=>elements.filter(element=>element.getAttribute('aria-selected')==='true').length)).toBe(1);
+      await expect(page.locator('#'+await tab.getAttribute('aria-controls'))).toBeVisible();
+      const contained=await tab.evaluate(element=>{const rect=element.getBoundingClientRect(),parent=element.parentElement.getBoundingClientRect();return rect.left>=parent.left-1&&rect.right<=parent.right+1});
+      expect(contained).toBeTruthy();
+    };
+    await page.locator('#district-scope').focus();
+    await page.keyboard.press('ArrowRight');await check(0);await expect(page).toHaveURL(/#championships$/);
+    await page.keyboard.press('ArrowRight');await check(1);await expect(page).toHaveURL(/#results$/);
+    await page.keyboard.press('End');await check(2);
+    await page.keyboard.press('Home');await check(0);
+    await page.keyboard.press('ArrowLeft');await check(2);
+    await page.keyboard.press('Space');await check(2);
+    await page.keyboard.press('Enter');await check(2);
+    await page.keyboard.press('Tab');expect(await page.locator('#district-results').evaluate(element=>element.contains(document.activeElement))).toBeTruthy();
+    await page.locator('#regional-scope').click();await check(1);
+    await page.goBack();await expect(page.locator('#district-scope')).toHaveAttribute('aria-selected','true');
+    await page.goto('/#districts?district=3&division=AAA+Small&q=Cumberland');
+    await page.reload();await expect(page.locator('[data-district-row]')).toHaveCount(1);
+    await expect(page.locator('#district-search')).toHaveValue('Cumberland');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  });
+}
 for(const width of [320,768,1440]){
   test(`district filters, sources, pagination, coverage and existing navigation at ${width}px`,async({page})=>{
     await page.setViewportSize({width,height:950});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto('/#districts');
     await expect(page.locator('#district-content')).toBeVisible();
-    await expect(page.locator('#district-scope')).toHaveAttribute('aria-current','page');
-    await expect(page.locator('.results-scope a')).toHaveText(['2026/2027 Regionals','2026/2026 Championships','2026/2027 Districts']);
+    await expect(page.locator('#district-scope')).toHaveAttribute('aria-selected','true');
+    await expect(page.getByRole('tablist',{name:'Results competition'}).getByRole('tab')).toHaveText(['2025/2026 Championships','2026/2027 Regionals','2026/2027 Districts']);
     await expect(page.locator('#regional-results')).toBeHidden();await expect(page.locator('#championship-results')).toBeHidden();
     await expect(page.locator('#district-count')).toContainText('27 published result observations');
-    await expect(page.locator('[data-district-row]')).toHaveCount(25);
-    await page.getByRole('button',{name:'Next district page',exact:true}).click();
-    await expect(page.locator('[data-district-row]')).toHaveCount(2);
-    await expect(page.locator('#district-count')).toBeFocused();
+    await expect(page.locator('[data-district-row]')).toHaveCount(27);
+    await expect(page.locator('[data-district-group]')).toHaveCount(5);
+    await expect(page.getByRole('button',{name:'Next district page',exact:true})).toBeDisabled();
+    for(const group of await page.locator('[data-district-group]').all()){
+      const observed=await group.locator('[data-district-row]').evaluateAll(elements=>elements.map(element=>element.dataset.districtRow));
+      const original=data.rows.filter(row=>observed.includes(row.id));
+      expect(new Set(original.map(row=>row.division)).size).toBe(1);
+      expect(original).toHaveLength(data.inventories[0].divisions[original[0].division]);
+      await expect(group.locator('thead th')).toHaveText(['Team','Place','Class rank','Score 1','Score 2','Score 3','Total','Deductions','Final Total','Judging panel','Qualification','Source']);
+      for(const row of original){
+        const rendered=page.locator(`[data-district-row="${row.id}"]`);
+        await expect(rendered.locator('th[scope=row]')).toHaveText(row.team);
+        await expect(rendered.locator('[data-district-rank]')).toHaveText(row.rank);
+        await expect(rendered.locator('[data-district-score]')).toHaveText(Object.values(row.scores));
+      }
+    }
     await page.getByLabel('District',{exact:true}).selectOption('3');
     await page.getByLabel('District division',{exact:true}).selectOption('AAA Small');
     await expect(page.locator('[data-district-row]')).toHaveCount(9);
     await page.getByLabel('Find a district team').fill('Cumberland');
     await expect(page.locator('[data-district-row]')).toHaveCount(1);
     const cv=page.locator('[data-district-row]');
-    await expect(cv).toContainText('Place 1');await expect(cv.locator('.champ-score')).toContainText('93.4');
-    await expect(cv).toContainText('Round not labeled by source');
-    await cv.getByText('Scores, qualification & source',{exact:true}).focus();await page.keyboard.press('Enter');
-    await expect(cv.locator('.district-scores')).toBeVisible();
+    await expect(cv.locator('[data-district-rank]')).toHaveText('1');await expect(cv.locator('[data-district-score="Final Total"]')).toHaveText('93.4');
+    await expect(page.locator('.district-group-heading')).toContainText('Round not labeled by source');
+    await expect(cv.locator('[data-district-score="Score 1"]')).toBeVisible();
     await expect(cv).toContainText('Individual status not published; not inferred');
-    await expect(cv.getByRole('link',{name:'Official results PDF / source'})).toHaveAttribute('href',/2026-27_D3_Complete_Results\.pdf#page=1$/);
+    await expect(cv.getByRole('link',{name:'Official result'})).toHaveAttribute('href',/2026-27_D3_Complete_Results\.pdf#page=1$/);
+    const scroll=page.locator('.district-table-scroll');
+    await scroll.focus();
+    if(await scroll.evaluate(element=>element.scrollWidth>element.clientWidth)){
+      await page.keyboard.press('ArrowRight');
+      await expect.poll(()=>scroll.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
+    }
+    expect(await cv.locator('.district-team').evaluate(element=>getComputedStyle(element).position)).toBe('sticky');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
     await page.getByLabel('District',{exact:true}).selectOption('1');
     await expect(page.locator('#district-context')).toContainText('December 12, 2026');
     await expect(page.locator('#district-rows')).toContainText('Upcoming at source check');
@@ -106,7 +201,7 @@ test('separate live JSON changes render without changing protected models or CV 
   await page.route('**/data/district-results-2026-2027.json',route=>route.fulfill({json:changed}));
   await page.goto('/#districts?district=3&division=AAA+Small&q=Cumberland');
   await expect(page.locator('#district-content')).toBeVisible();
-  await expect(page.locator('[data-district-row] .champ-score')).toContainText('94.123');
+  await expect(page.locator('[data-district-score="Final Total"]')).toHaveText('94.123');
   expect(outlook.simulate(regional,audit,'highest','states')).toEqual(before);
   protectedPaths.forEach((path,index)=>expect(fs.readFileSync(path).equals(baseline[index])).toBeTruthy());
 });
@@ -127,11 +222,10 @@ test('district screenshot batch',async({page})=>{
   fs.mkdirSync(process.env.DISTRICT_SCREENSHOTS,{recursive:true});
   for(const width of [320,1440]){
     await page.setViewportSize({width,height:1050});
-    await page.goto('/#districts?district=3&division=AAA+Small&q=Cumberland');
+    await page.goto('/#districts?district=3');
     await page.reload();
-    await expect(page.locator('#district-content')).toBeVisible();
-    await page.locator('[data-district-row]>details>summary').click();
-    await expect(page.locator('[data-district-row] .district-scores')).toBeVisible();
+    await expect(page.locator('[data-district-group]')).toHaveCount(5);
+    await expect(page.locator('[data-district-score="Score 1"]').first()).toBeVisible();
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:process.env.DISTRICT_SCREENSHOTS+`/district-${width}.png`,fullPage:true});
   }

@@ -47,7 +47,7 @@ for(const width of [320,768,1440]){
     await page.setViewportSize({width,height:900});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await ready(page);
-    await expect(page.locator('#championship-scope')).toHaveAttribute('aria-current','page');
+    await expect(page.locator('#championship-scope')).toHaveAttribute('aria-selected','true');
     await expect(page.locator('#regional-results')).toBeHidden();
     const first=await page.locator('[data-champ-row]').first().getAttribute('data-champ-row');
     await page.locator('#champ-next').click();await expect(page.locator('#champ-page')).toContainText('26–50');
