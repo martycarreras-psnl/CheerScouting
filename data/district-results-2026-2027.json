@@ -969,5 +969,299 @@
       "source": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf#page=1",
       "sourceOrder": 27
     }
-  ]
+  ],
+  "automation": {
+    "version": 1,
+    "policy": "Official-source discovery, not a statewide completeness check. Only the reviewed District 3 complete-sheet adapter imports standings. New formats, changed published results, inaccessible pages and ambiguous seasons require review. Existing rows and the manual all-district checkedAt are preserved.",
+    "districts": [
+      {
+        "number": 1,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/general-information/",
+          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championship-competition-information/",
+          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championships-history/"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "https://drive.google.com/file/d/1imi7DJ7YuFv1iUAF_gFCXKUyYlp5-QY7/view",
+            "label": "PIAA COACH TRAINING VIDEO",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/26-27-D1-Master-SCORES.pdf",
+            "label": "2026-2027",
+            "season": "current"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/CB-SOUTH-MAP-D1Cheer.pdf",
+            "label": "CB South Campus Map",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/CHEER-HANDBOOK-2026.pdf",
+            "label": "Competitive Spirit Handbook",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/D1-Schedlue-26-27.pdf",
+            "label": "2026 SCHEDULE OF EVENTS",
+            "season": "current"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-CHAMPIONSHIP-MEMO.pdf",
+            "label": "PIAA State Championship Memo",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-CHEER-HANDBOOK.pdf",
+            "label": "PIAA CHEER HANDBOOK",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-DEDUCTIN-SHEET.pdf",
+            "label": "PIAA Deduction Sheet",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-DEDUCTION-DESCRIPTIONS.pdf",
+            "label": "Deduction Descriptions",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-SCORES-SHEET.pdf",
+            "label": "PIAA Score Sheet",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/pyramid-stunt-progressions.pdf",
+            "label": "Pyramid Stunt Progressions",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/tumbling-jump-progressions.pdf",
+            "label": "Tumbling / Jump Progressions",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 2,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://piaad2.org/sports/2026-district-ii-competitive-cheer-championships/",
+          "https://piaad2.org/category/sports/competitivespirit/"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "https://piaad2.org/wp-content/uploads/Sports/CompetitiveSpirit/2026/2026-DISTRICT-II-COMPETITIVE-CHEER-CHAMPIONSHIP-INFORMATION.pdf",
+            "label": "Download",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 3,
+        "status": "unchanged",
+        "reason": "Published supported source unchanged; no additional results captured.",
+        "indexes": [
+          "https://piaad3.org/sports/cheerleading"
+        ],
+        "candidates": [
+          {
+            "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf",
+            "label": "2026 COMPLETE RESULTS",
+            "season": "current",
+            "sha256": "7cd8eae1b026aeff99b7161b24842ca7a5bd7772cf2927bb7ba7af2ff0621d04",
+            "status": "unchanged"
+          },
+          {
+            "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Results.pdf",
+            "label": "2026 ORDER OF FINISH",
+            "season": "current",
+            "sha256": "d7e5d92e329eace57e889037687dbba826203a0834f6e43a216491f504e10600",
+            "status": "verified-companion"
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://piaad3.org/documents/2026/11/10/District_III_Competitive_spirit_Entry_Form_2026-27.pdf",
+            "label": "2026 ENTRY FORM",
+            "season": "current"
+          },
+          {
+            "url": "https://piaad3.org/documents/2026/12/3/12-3_rev_D3_Cheer_Information-Memo_26-27.pdf",
+            "label": "2026 MEMO",
+            "season": "current"
+          },
+          {
+            "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Complete_Results.pdf",
+            "label": "2026 COMPLETE RESULTS",
+            "season": "current"
+          },
+          {
+            "url": "https://piaad3.org/documents/2026/12/5/2026-27_D3_Results.pdf",
+            "label": "2026 ORDER OF FINISH",
+            "season": "current"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 4,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search. The fingerprint-verified Drive document is a championship handbook, not results; changed contents require review.",
+        "indexes": [
+          "https://piaad4.net/championships/2026-27/"
+        ],
+        "candidates": [
+          {
+            "url": "https://drive.google.com/file/d/1o919qWw3hGQfPz-8nPwDj1xTzq34Zs8m/view",
+            "label": "Competitive Spirit",
+            "season": "unknown",
+            "sha256": "933b34da9a1c44b6883affe381a65311269fe7922a3df26223262aaa3adbafc1",
+            "status": "verified-information"
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://drive.google.com/file/d/1o919qWw3hGQfPz-8nPwDj1xTzq34Zs8m/view",
+            "label": "Competitive Spirit",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 5,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://district5.piaa.org/sports/index.html"
+        ],
+        "candidates": [],
+        "documents": [],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 6,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://piaad6.org/cheer/",
+          "https://apps.piaad6.org/d6/webapi/sportChair.action?sportChairId=19"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "https://piaad6.org/wp-content/uploads/2026/10/D6-Competitive-Spirit-Clothing-Informational-Guide-2026.pdf",
+            "label": "Informational Guide",
+            "season": "unknown"
+          },
+          {
+            "url": "https://piaad6.org/wp-content/uploads/2026/10/District-6-Competitive-Spirit-Championship-Clothing-Order-Form-2026.pdf",
+            "label": "ORDER FORM",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 7,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://wpial.org/tournaments/?id=9"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "https://wpial.org/documents/2026/12/4//Copy_of_WPIAL_Schedule_Dec_19_2026_002_.pdf?id=8741",
+            "label": "Performance Schedule",
+            "season": "current"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 8,
+        "status": "error",
+        "reason": "HTTP Error 403: Forbidden",
+        "indexes": [
+          "https://www.pghschools.org/departments/athletics/athletics-homepage"
+        ],
+        "candidates": [],
+        "documents": [],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 9,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://piaad9.org/category/sports/competitive-spirit/"
+        ],
+        "candidates": [],
+        "documents": [],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 10,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://www.piaadistrict10.org/tournaments",
+          "https://storage.googleapis.com/wzukusers/user-27645184/sites/45096496/58ece7b995aadzdKakmr/7363657335204c00b28b5f0e8d2b4d89.js"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "https://storage.googleapis.com/wzukusers/user-27645184/documents/56d90f4ca9be4e36a39b3ef662d4ec31/2026-2027%20Competitive%20Spirit%20Competition%20Handbook.pdf",
+            "label": "2026-2027 Competitive Spirit Competition Handbook.pdf",
+            "season": "current"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 11,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://districtxi.com/winter/competitive-spirit"
+        ],
+        "candidates": [],
+        "documents": [
+          {
+            "url": "http://districtxi.com/uploads/pdfs/Spirit-Reg-Form2015.pdf",
+            "label": "http://districtxi.com/uploads/pdfs/Spirit-Reg-Form2015.pdf",
+            "season": "unknown"
+          },
+          {
+            "url": "https://districtxi.com/uploads/26-27/Competitive%20Spirit/DXI%20Competitive%20Spirit%20Handbook%20-%20Navy%20Headings.pdf",
+            "label": "2026-2027 Competitive Spirit Handbook",
+            "season": "current"
+          }
+        ],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      },
+      {
+        "number": 12,
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "indexes": [
+          "https://www.piaad12.org/competitive-cheer/"
+        ],
+        "candidates": [],
+        "documents": [],
+        "recordedAt": "2026-12-14T22:26:24-05:00"
+      }
+    ]
+  }
 }
