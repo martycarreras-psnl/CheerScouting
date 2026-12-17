@@ -976,27 +976,95 @@
     "districts": [
       {
         "number": 1,
-        "status": "error",
-        "reason": "Expected Competitive Spirit/Cheer content missing: https://www.piaad1.org/sports/winter-sports/competitive-spirit/general-information/",
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
         "indexes": [
           "https://www.piaad1.org/sports/winter-sports/competitive-spirit/general-information/",
-          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championship-competition-information/"
+          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championship-competition-information/",
+          "https://www.piaad1.org/sports/winter-sports/competitive-spirit/championships-history/"
         ],
         "candidates": [],
-        "documents": [],
-        "recordedAt": "2026-12-14T23:47:16-05:00"
+        "documents": [
+          {
+            "url": "https://drive.google.com/file/d/1imi7DJ7YuFv1iUAF_gFCXKUyYlp5-QY7/view",
+            "label": "PIAA COACH TRAINING VIDEO",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/26-27-D1-Master-SCORES.pdf",
+            "label": "2026-2027",
+            "season": "current"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/CB-SOUTH-MAP-D1Cheer.pdf",
+            "label": "CB South Campus Map",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/CHEER-HANDBOOK-2026.pdf",
+            "label": "Competitive Spirit Handbook",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/D1-Schedlue-26-27.pdf",
+            "label": "2026 SCHEDULE OF EVENTS",
+            "season": "current"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-CHAMPIONSHIP-MEMO.pdf",
+            "label": "PIAA State Championship Memo",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-CHEER-HANDBOOK.pdf",
+            "label": "PIAA CHEER HANDBOOK",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-DEDUCTIN-SHEET.pdf",
+            "label": "PIAA Deduction Sheet",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-DEDUCTION-DESCRIPTIONS.pdf",
+            "label": "Deduction Descriptions",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/PIAA-SCORES-SHEET.pdf",
+            "label": "PIAA Score Sheet",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/pyramid-stunt-progressions.pdf",
+            "label": "Pyramid Stunt Progressions",
+            "season": "unknown"
+          },
+          {
+            "url": "https://www.piaad1.org/assets/Uploads/tumbling-jump-progressions.pdf",
+            "label": "Tumbling / Jump Progressions",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-17T00:38:01-05:00"
       },
       {
         "number": 2,
-        "status": "error",
-        "reason": "Expected Competitive Spirit/Cheer content missing: https://piaad2.org/sports/2026-district-ii-competitive-cheer-championships/",
+        "status": "pending",
+        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
         "indexes": [
           "https://piaad2.org/sports/2026-district-ii-competitive-cheer-championships/",
           "https://piaad2.org/category/sports/competitivespirit/"
         ],
         "candidates": [],
-        "documents": [],
-        "recordedAt": "2026-12-14T23:47:16-05:00"
+        "documents": [
+          {
+            "url": "https://piaad2.org/wp-content/uploads/Sports/CompetitiveSpirit/2026/2026-DISTRICT-II-COMPETITIVE-CHEER-CHAMPIONSHIP-INFORMATION.pdf",
+            "label": "Download",
+            "season": "unknown"
+          }
+        ],
+        "recordedAt": "2026-12-17T00:38:01-05:00"
       },
       {
         "number": 3,
@@ -1145,21 +1213,14 @@
       },
       {
         "number": 10,
-        "status": "pending",
-        "reason": "No supported new results captured on the bounded official indexes. This is not proof of absence, completion or a complete statewide search.",
+        "status": "error",
+        "reason": "HTTP Error 500: Cannot find server.",
         "indexes": [
-          "https://www.piaadistrict10.org/tournaments",
-          "https://storage.googleapis.com/wzukusers/user-27645184/sites/45096496/58ece7b995aadzdKakmr/7363657335204c00b28b5f0e8d2b4d89.js"
+          "https://www.piaadistrict10.org/tournaments"
         ],
         "candidates": [],
-        "documents": [
-          {
-            "url": "https://storage.googleapis.com/wzukusers/user-27645184/documents/56d90f4ca9be4e36a39b3ef662d4ec31/2026-2027%20Competitive%20Spirit%20Competition%20Handbook.pdf",
-            "label": "2026-2027 Competitive Spirit Competition Handbook.pdf",
-            "season": "current"
-          }
-        ],
-        "recordedAt": "2026-12-14T22:26:24-05:00"
+        "documents": [],
+        "recordedAt": "2026-12-17T00:38:01-05:00"
       },
       {
         "number": 11,
